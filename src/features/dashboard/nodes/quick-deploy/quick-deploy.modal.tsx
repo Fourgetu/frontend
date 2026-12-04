@@ -8,6 +8,7 @@ import {
     REALITY_MIN_CLIENT_VERSION_COMPAT
 } from '@features/dashboard/config-profiles/protocol-presets'
 import {
+    Accordion,
     Alert,
     Badge,
     Button,
@@ -16,30 +17,44 @@ import {
     Divider,
     Group,
     Modal,
-    Progress,
+    MultiSelect,
     Select,
     SegmentedControl,
     SimpleGrid,
     Stack,
+    Stepper,
     Table,
     Text,
     TextInput,
     ThemeIcon
 } from '@mantine/core'
 import { notifications } from '@mantine/notifications'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { TbAlertTriangle, TbArrowLeft, TbArrowRight, TbRocket } from 'react-icons/tb'
+import {
+    TbAlertTriangle,
+    TbArrowLeft,
+    TbArrowRight,
+    TbRocket,
+    TbRoute,
+    TbSettings
+} from 'react-icons/tb'
 
+import { showModal } from '@shared/_modals/show-modal'
 import { useNiceMantineModal } from '@shared/_modals/use-nice-modal'
 import { queryClient } from '@shared/api'
 import {
     QueryKeys,
     configProfilesQueryKeys,
+    internalSquadsQueryKeys,
+    useCreatePortHoppingConfig,
     useGetConfigProfiles,
     useGetHosts,
+    useGetInternalSquads,
     useGetNodes,
-    useGetPanelTlsCertificate
+    useGetPanelTlsCertificate,
+    useGetPortHoppingConfigs,
+    useUpdateInternalSquad
 } from '@shared/api/hooks'
 import { LoadingScreen } from '@shared/ui'
 import { BaseOverlayHeader } from '@shared/ui/overlays/base-overlay-header'
@@ -66,6 +81,11 @@ import {
     type QuickDeployParameters,
     type QuickDeployProfile
 } from './model/quick-deploy.ts'
+
+interface QuickDeployNodeModalProps {
+    initialCoreType?: ProxyCoreType
+    initialNodeUuid?: string
+}
 
 const DEFAULT_PARAMETERS: QuickDeployParameters = {
     coreType: 'xray',
@@ -126,7 +146,8 @@ const ResultRow = ({
     </Card>
 )
 
-export const QuickDeployNodeModal = NiceModal.create(() => {
+export const QuickDeployNodeModal = NiceModal.create<QuickDeployNodeModalProps>((props) => {
+    const { initialNodeUuid, initialCoreType } = props ?? {}
     const { t } = useTranslation()
     const modal = useModal()
     const { modalProps, hide } = useNiceMantineModal({
@@ -137,6 +158,9 @@ export const QuickDeployNodeModal = NiceModal.create(() => {
             queryClient.invalidateQueries({
                 queryKey: configProfilesQueryKeys.getConfigProfiles.queryKey
             })
+            queryClient.invalidateQueries({
+                queryKey: internalSquadsQueryKeys.getInternalSquads.queryKey
+            })
         }
     })
 
@@ -144,12 +168,65 @@ export const QuickDeployNodeModal = NiceModal.create(() => {
     const { data: profilesResponse, isLoading: profilesLoading } = useGetConfigProfiles()
     const { data: hosts, isLoading: hostsLoading } = useGetHosts()
     const { data: panelTlsCertificate } = useGetPanelTlsCertificate()
+    const { data: internalSquadsResponse } = useGetInternalSquads()
+    const { data: existingHoppingConfigs } = useGetPortHoppingConfigs()
+    const updateInternalSquad = useUpdateInternalSquad()
+    const createPortHopping = useCreatePortHoppingConfig()
 
     const [activeStep, setActiveStep] = useState(0)
-    const [parameters, setParameters] = useState<QuickDeployParameters>(DEFAULT_PARAMETERS)
+    const [parameters, setParameters] = useState<QuickDeployParameters>(() => {
+        const coreType = initialCoreType ?? 'xray'
+        return {
+            ...DEFAULT_PARAMETERS,
+            coreType,
+            presetIds: getRecommendedQuickDeployProtocolIds(coreType),
+            tls: {
+                ...DEFAULT_PARAMETERS.tls,
+                source: coreType === 'singbox' ? 'panel' : 'manual'
+            }
+        }
+    })
+    const [selectedSquadUuids, setSelectedSquadUuids] = useState<string[]>([])
+    const [createDefaultHy2Hopping, setCreateDefaultHy2Hopping] = useState(true)
     const [plan, setPlan] = useState<QuickDeploymentPlan>()
     const [result, setResult] = useState<DeploymentResult>()
+    const [squadResult, setSquadResult] = useState<{
+        message?: string
+        status: DeploymentItemStatus
+    } | null>(null)
+    const [hoppingResult, setHoppingResult] = useState<{
+        message?: string
+        status: DeploymentItemStatus
+    } | null>(null)
     const [isDeploying, setIsDeploying] = useState(false)
+    const initializedNodeRef = useRef(false)
+
+    const profiles = profilesResponse?.configProfiles
+    const internalSquads = internalSquadsResponse?.internalSquads ?? []
+
+    useEffect(() => {
+        if (initializedNodeRef.current || !nodes || !profiles) return
+        const targetNode =
+            (initialNodeUuid ? nodes.find((node) => node.uuid === initialNodeUuid) : undefined) ??
+            (nodes.length === 1 ? nodes[0] : undefined)
+        if (!targetNode) return
+        initializedNodeRef.current = true
+        const coreType = initialCoreType ?? parameters.coreType
+        const activeProfileUuid =
+            coreType === 'xray'
+                ? targetNode.configProfile.activeConfigProfileUuid
+                : targetNode.configProfile.activeSingBoxConfigProfileUuid
+        const nextProfileUuid =
+            activeProfileUuid ??
+            profiles.find((profile) => profile.coreType === coreType)?.uuid ??
+            AUTO_PROFILE_UUID
+        setParameters((current) => ({
+            ...current,
+            nodeUuid: targetNode.uuid,
+            profileUuid: nextProfileUuid,
+            hostAddress: targetNode.address
+        }))
+    }, [initialCoreType, initialNodeUuid, nodes, parameters.coreType, profiles])
 
     useEffect(() => {
         if (
@@ -166,7 +243,6 @@ export const QuickDeployNodeModal = NiceModal.create(() => {
         }
     }, [panelTlsCertificate, parameters.coreType, parameters.tls.domain, parameters.tls.source])
 
-    const profiles = profilesResponse?.configProfiles
     const selectedNode = nodes?.find((node) => node.uuid === parameters.nodeUuid)
     const availableProfiles = profiles?.filter(
         (profile) => profile.coreType === parameters.coreType
@@ -195,6 +271,7 @@ export const QuickDeployNodeModal = NiceModal.create(() => {
     )
     const needsTls = selectedPresets.some((preset) => preset.needsCertificate)
     const needsReality = selectedPresets.some((preset) => preset.security === 'Reality')
+    const hasSingBoxHy2 = parameters.presetIds.includes('singbox-hysteria2')
     const hasOptionalHosts = selectedPresets.some((preset) => preset.createsHostByDefault === false)
     const needsHostAddress = selectedPresets.some(
         (preset) => preset.createsHostByDefault !== false || parameters.createOptionalHosts
@@ -310,7 +387,7 @@ export const QuickDeployNodeModal = NiceModal.create(() => {
                 parameters
             })
             setPlan(nextPlan)
-            setActiveStep(3)
+            setActiveStep(1)
         } catch (error) {
             notifications.show({
                 color: 'red',
@@ -323,6 +400,8 @@ export const QuickDeployNodeModal = NiceModal.create(() => {
     const deploy = async () => {
         if (!plan) return
         setIsDeploying(true)
+        setSquadResult(null)
+        setHoppingResult(null)
 
         try {
             const deploymentResult = await executeQuickDeployment(plan, quickDeployApi)
@@ -336,13 +415,109 @@ export const QuickDeployNodeModal = NiceModal.create(() => {
                 return
             }
 
+            const deployedProfileUuid =
+                deploymentResult.configProfile.resourceUuid ??
+                (!plan.profile.isVirtual ? plan.profile.uuid : undefined)
+
+            if (
+                deployedProfileUuid &&
+                deploymentResult.outcome !== 'failed' &&
+                (selectedSquadUuids.length > 0 || (hasSingBoxHy2 && createDefaultHy2Hopping))
+            ) {
+                try {
+                    const latestProfile = await quickDeployApi.getProfile(deployedProfileUuid)
+                    const deployedTags = new Set(plan.inbounds.map((item) => item.inbound.tag))
+                    const deployedInbounds = latestProfile.inbounds.filter((inbound) =>
+                        deployedTags.has(inbound.tag)
+                    )
+                    const deployedInboundUuids = deployedInbounds.map((inbound) => inbound.uuid)
+
+                    if (selectedSquadUuids.length > 0 && deployedInboundUuids.length > 0) {
+                        try {
+                            let updatedCount = 0
+                            for (const squadUuid of selectedSquadUuids) {
+                                const squad = internalSquads.find((item) => item.uuid === squadUuid)
+                                if (!squad) continue
+                                const merged = Array.from(
+                                    new Set([
+                                        ...squad.inbounds.map((inbound) => inbound.uuid),
+                                        ...deployedInboundUuids
+                                    ])
+                                )
+                                await updateInternalSquad.mutateAsync({
+                                    variables: { uuid: squad.uuid, inbounds: merged }
+                                })
+                                updatedCount += 1
+                            }
+                            setSquadResult({
+                                status: 'success',
+                                message: t('quick-deploy.squad-authorized-count', {
+                                    count: updatedCount,
+                                    inbounds: deployedInboundUuids.length
+                                })
+                            })
+                        } catch (error) {
+                            setSquadResult({
+                                status: 'failed',
+                                message: error instanceof Error ? error.message : String(error)
+                            })
+                        }
+                    }
+
+                    if (hasSingBoxHy2 && createDefaultHy2Hopping) {
+                        const hy2Inbound = deployedInbounds.find(
+                            (inbound) => inbound.type === 'hysteria2'
+                        )
+                        if (hy2Inbound) {
+                            const alreadyHasPool = existingHoppingConfigs?.some(
+                                (cfg) => cfg.configProfileInboundUuid === hy2Inbound.uuid
+                            )
+                            if (alreadyHasPool) {
+                                setHoppingResult({
+                                    status: 'skipped',
+                                    message: t('quick-deploy.hopping-pool-exists')
+                                })
+                            } else {
+                                try {
+                                    await createPortHopping.mutateAsync({
+                                        variables: {
+                                            configProfileInboundUuid: hy2Inbound.uuid,
+                                            poolStart: 20_000,
+                                            poolEnd: 29_999,
+                                            portsPerUser: 20,
+                                            hopIntervalSeconds: 30,
+                                            enabled: true
+                                        }
+                                    })
+                                    setHoppingResult({
+                                        status: 'success',
+                                        message: t('quick-deploy.hopping-pool-created')
+                                    })
+                                } catch (error) {
+                                    setHoppingResult({
+                                        status: 'failed',
+                                        message:
+                                            error instanceof Error ? error.message : String(error)
+                                    })
+                                }
+                            }
+                        }
+                    }
+                } catch {
+                    // Post-deploy helper lookup failed; core deployment result is still intact.
+                }
+            }
+
             setResult(deploymentResult)
-            setActiveStep(4)
+            setActiveStep(2)
             await Promise.all([
                 queryClient.refetchQueries({ queryKey: QueryKeys.nodes.getAllNodes.queryKey }),
                 queryClient.refetchQueries({ queryKey: QueryKeys.hosts.getAllHosts.queryKey }),
                 queryClient.refetchQueries({
                     queryKey: configProfilesQueryKeys.getConfigProfiles.queryKey
+                }),
+                queryClient.refetchQueries({
+                    queryKey: internalSquadsQueryKeys.getInternalSquads.queryKey
                 })
             ])
         } catch (error) {
@@ -356,15 +531,12 @@ export const QuickDeployNodeModal = NiceModal.create(() => {
         }
     }
 
-    const goNext = () => {
-        if (activeStep === 0 && (!parameters.nodeUuid || !parameters.profileUuid)) return
-        if (activeStep === 1 && parameters.presetIds.length === 0) return
-        if (activeStep === 2) {
-            createPreview()
-            return
-        }
-        setActiveStep((current) => Math.min(current + 1, 3))
-    }
+    const canPreview =
+        Boolean(parameters.nodeUuid) &&
+        Boolean(parameters.profileUuid) &&
+        parameters.presetIds.length > 0 &&
+        (!needsHostAddress || Boolean(parameters.hostAddress.trim())) &&
+        (!needsTls || Boolean(parameters.tls.domain.trim()))
 
     const isLoading = nodesLoading || profilesLoading || hostsLoading
 
@@ -386,481 +558,572 @@ export const QuickDeployNodeModal = NiceModal.create(() => {
             {isLoading || !nodes || !profiles || !hosts ? (
                 <LoadingScreen />
             ) : (
-                <Stack gap="lg">
-                    <Group gap="xs" grow>
-                        {[0, 1, 2, 3].map((step) => (
-                            <Progress
-                                color="teal"
-                                key={step}
-                                radius="sm"
-                                size="sm"
-                                value={activeStep >= step ? 100 : 0}
-                            />
-                        ))}
-                    </Group>
+                <Stack gap="md">
+                    <Stepper
+                        active={activeStep}
+                        onStepClick={(step) => {
+                            if (isDeploying || activeStep === 2) return
+                            if (step === 0) setActiveStep(0)
+                            if (step === 1 && plan) setActiveStep(1)
+                        }}
+                        size="sm"
+                    >
+                        <Stepper.Step label={t('quick-deploy.compact-step-setup')} />
+                        <Stepper.Step label={t('quick-deploy.steps.preview')} />
+                        <Stepper.Completed>{t('quick-deploy.compact-step-done')}</Stepper.Completed>
+                    </Stepper>
 
                     {activeStep === 0 && (
-                        <Stack>
-                            <Text fw={600}>{t('quick-deploy.steps.node')}</Text>
-                            <Select
-                                data={nodes.map((node) => ({
-                                    value: node.uuid,
-                                    label: `${node.name} · ${node.address} · ${
-                                        node.isConnected
-                                            ? t('quick-deploy.online')
-                                            : t('quick-deploy.offline')
-                                    }`
-                                }))}
-                                label={t('quick-deploy.node')}
-                                onChange={selectNode}
-                                placeholder={t('quick-deploy.select-node')}
-                                searchable
-                                value={parameters.nodeUuid}
-                            />
-
-                            {selectedNode && (
-                                <Card padding="sm" withBorder>
-                                    <Group justify="space-between">
-                                        <Stack gap={2}>
-                                            <Text fw={600} size="sm">
-                                                {selectedNode.name}
-                                            </Text>
-                                            <Text c="dimmed" size="xs">
-                                                {selectedNode.address}
-                                            </Text>
-                                        </Stack>
-                                        <Badge color={selectedNode.isConnected ? 'teal' : 'gray'}>
-                                            {selectedNode.isConnected
-                                                ? t('quick-deploy.online')
-                                                : t('quick-deploy.offline')}
-                                        </Badge>
-                                    </Group>
-                                    <Divider my="sm" />
-                                    <Text size="sm">
-                                        {t('quick-deploy.current-profile')}:{' '}
-                                        {currentProfile?.name ?? t('quick-deploy.no-profile')}
-                                    </Text>
-                                </Card>
-                            )}
-
-                            <SegmentedControl
-                                data={[
-                                    { value: 'xray', label: 'Xray' },
-                                    { value: 'singbox', label: 'sing-box' }
-                                ]}
-                                fullWidth
-                                onChange={(value) => selectCore(value as ProxyCoreType)}
-                                value={parameters.coreType}
-                            />
-
-                            <Select
-                                data={[
-                                    ...(availableProfiles ?? []).map((profile) => ({
-                                        value: profile.uuid,
-                                        label: profile.name
-                                    })),
-                                    {
-                                        value: AUTO_PROFILE_UUID,
-                                        label: `Auto-create ${parameters.coreType === 'xray' ? 'Xray' : 'sing-box'} Profile`
-                                    }
-                                ]}
-                                disabled={!selectedNode}
-                                label={t('quick-deploy.config-profile')}
-                                onChange={(value) => value && setParameter('profileUuid', value)}
-                                placeholder={t('quick-deploy.select-profile')}
-                                searchable
-                                value={parameters.profileUuid}
-                            />
-
-                            {selectedNode && !currentProfileUuid && (
-                                <Alert color="yellow" icon={<TbAlertTriangle />}>
-                                    {t('quick-deploy.node-has-no-profile')}
-                                </Alert>
-                            )}
-                            {selectedNode &&
-                                currentProfileUuid &&
-                                parameters.profileUuid !== currentProfileUuid && (
-                                    <Alert color="yellow" icon={<TbAlertTriangle />}>
-                                        {t('quick-deploy.profile-switch-warning')}
-                                    </Alert>
-                                )}
-                        </Stack>
-                    )}
-
-                    {activeStep === 1 && (
-                        <Stack>
-                            <Group justify="space-between">
-                                <Text fw={600}>{t('quick-deploy.steps.protocols')}</Text>
-                                <Button
-                                    onClick={() =>
-                                        setParameter(
-                                            'presetIds',
-                                            getRecommendedQuickDeployProtocolIds(
-                                                parameters.coreType
-                                            )
-                                        )
-                                    }
-                                    size="xs"
-                                    variant="light"
-                                >
-                                    {t('quick-deploy.select-all-recommended')}
-                                </Button>
-                            </Group>
-                            <SimpleGrid cols={{ base: 1, sm: 2 }}>
-                                {capabilities.map((preset) => (
-                                    <Card key={preset.id} padding="md" withBorder>
-                                        <Group
-                                            align="flex-start"
-                                            justify="space-between"
-                                            wrap="nowrap"
-                                        >
-                                            <Checkbox
-                                                checked={parameters.presetIds.includes(preset.id)}
-                                                disabled={preset.availability !== 'enabled'}
-                                                label={preset.title}
-                                                onChange={(event) =>
-                                                    togglePreset(
-                                                        preset.id,
-                                                        event.currentTarget.checked
-                                                    )
-                                                }
-                                            />
-                                            <Badge
-                                                color={
-                                                    preset.status === 'supported'
-                                                        ? 'teal'
-                                                        : preset.status === 'experimental'
-                                                          ? 'yellow'
-                                                          : 'gray'
-                                                }
-                                            >
-                                                {preset.availability === 'enabled'
-                                                    ? t('quick-deploy.available')
-                                                    : preset.status.toUpperCase()}
-                                            </Badge>
-                                        </Group>
-                                        <Text c="dimmed" mt="xs" size="xs">
-                                            {preset.transport} · {preset.security}
-                                        </Text>
-                                        {preset.udpStatus && (
-                                            <Group gap="xs" mt="xs">
-                                                <Badge
-                                                    color={
-                                                        preset.status === 'supported'
-                                                            ? 'teal'
-                                                            : 'yellow'
-                                                    }
-                                                    size="xs"
-                                                    variant="light"
-                                                >
-                                                    TCP: {preset.status.toUpperCase()}
-                                                </Badge>
-                                                <Badge
-                                                    color={
-                                                        preset.udpStatus === 'supported'
-                                                            ? 'teal'
-                                                            : 'yellow'
-                                                    }
-                                                    size="xs"
-                                                    variant="light"
-                                                >
-                                                    UDP: {preset.udpStatus.toUpperCase()}
-                                                </Badge>
-                                            </Group>
-                                        )}
-                                    </Card>
-                                ))}
-                            </SimpleGrid>
-                            <Alert color="yellow" icon={<TbAlertTriangle />}>
-                                {t('quick-deploy.vmess-disabled')}
-                            </Alert>
-                        </Stack>
-                    )}
-
-                    {activeStep === 2 && (
-                        <Stack>
-                            <Text fw={600}>{t('quick-deploy.steps.parameters')}</Text>
-                            <TextInput
-                                label={t('quick-deploy.host-address')}
-                                onChange={(event) =>
-                                    setParameter('hostAddress', event.currentTarget.value)
-                                }
-                                disabled={!needsHostAddress}
-                                required={needsHostAddress}
-                                value={parameters.hostAddress}
-                            />
-                            {hasOptionalHosts && (
-                                <Checkbox
-                                    checked={Boolean(parameters.createOptionalHosts)}
-                                    label={t('quick-deploy.create-optional-hosts')}
-                                    description={t(
-                                        'quick-deploy.create-optional-hosts-description'
-                                    )}
-                                    onChange={(event) =>
-                                        setParameter(
-                                            'createOptionalHosts',
-                                            event.currentTarget.checked
-                                        )
-                                    }
-                                />
-                            )}
-                            <TextInput
-                                label={t('quick-deploy.server-description')}
-                                maxLength={30}
-                                onChange={(event) =>
-                                    setParameter('serverDescription', event.currentTarget.value)
-                                }
-                                value={parameters.serverDescription}
-                            />
-
-                            {parameters.presetIds.some((id) => id.includes('shadowsocks-2022')) && (
-                                <Ss2022MethodSelect
-                                    value={parameters.ss2022Method}
-                                    onChange={(value) => setParameter('ss2022Method', value)}
-                                />
-                            )}
-                            {needsReality && (
-                                <Card padding="md" withBorder>
-                                    <Stack>
-                                        <Text fw={600} size="sm">
-                                            {t('quick-deploy.reality-settings')}
-                                        </Text>
-                                        <TextInput
-                                            label={t('quick-deploy.reality-target-domain')}
-                                            onChange={(event) =>
-                                                setRealityTargetDomain(event.currentTarget.value)
-                                            }
-                                            required
-                                            value={parameters.reality.targetDomain}
+                        <Stack gap="md">
+                            <Card padding="sm" radius="md" withBorder>
+                                <Stack gap="sm">
+                                    <SimpleGrid cols={{ base: 1, sm: 2 }}>
+                                        <Select
+                                            data={nodes.map((node) => ({
+                                                value: node.uuid,
+                                                label: `${node.name} · ${node.address} · ${
+                                                    node.isConnected
+                                                        ? t('quick-deploy.online')
+                                                        : t('quick-deploy.offline')
+                                                }`
+                                            }))}
+                                            label={t('quick-deploy.node')}
+                                            onChange={selectNode}
+                                            placeholder={t('quick-deploy.select-node')}
+                                            searchable
+                                            value={parameters.nodeUuid}
                                         />
-                                        <TextInput
-                                            inputMode="numeric"
-                                            label={t('quick-deploy.reality-target-port')}
-                                            onChange={(event) =>
-                                                setParameter('reality', {
-                                                    ...parameters.reality,
-                                                    targetPort: event.currentTarget.value
-                                                })
-                                            }
-                                            required
-                                            value={parameters.reality.targetPort}
-                                        />
-                                        <TextInput
-                                            label={t('quick-deploy.server-name')}
-                                            onChange={(event) =>
-                                                setParameter('reality', {
-                                                    ...parameters.reality,
-                                                    serverName: event.currentTarget.value
-                                                })
-                                            }
-                                            required
-                                            value={parameters.reality.serverName}
-                                        />
-                                        {parameters.coreType === 'xray' && (
-                                            <>
-                                                <Select
-                                                    data={[
-                                                        {
-                                                            label: `${t('quick-deploy.compatibility-compatible')} (${REALITY_CLIENT_COMPATIBILITY.compatible})`,
-                                                            value: REALITY_CLIENT_COMPATIBILITY.compatible
-                                                        },
-                                                        {
-                                                            label: `${t('quick-deploy.compatibility-mihomo')} (${REALITY_CLIENT_COMPATIBILITY.mihomo})`,
-                                                            value: REALITY_CLIENT_COMPATIBILITY.mihomo
-                                                        },
-                                                        {
-                                                            label: `${t('quick-deploy.compatibility-xray')} (${REALITY_CLIENT_COMPATIBILITY.xray})`,
-                                                            value: REALITY_CLIENT_COMPATIBILITY.xray
-                                                        },
-                                                        {
-                                                            label: `${t('quick-deploy.compatibility-unrestricted')} (${REALITY_CLIENT_COMPATIBILITY.unrestricted})`,
-                                                            value: REALITY_CLIENT_COMPATIBILITY.unrestricted
-                                                        }
-                                                    ]}
-                                                    description={t(
-                                                        'quick-deploy.reality-compatibility-help'
-                                                    )}
-                                                    label={t(
-                                                        'quick-deploy.reality-min-client-version'
-                                                    )}
-                                                    onChange={(value) =>
-                                                        value &&
-                                                        setParameter('reality', {
-                                                            ...parameters.reality,
-                                                            minClientVer: value
-                                                        })
-                                                    }
-                                                    value={parameters.reality.minClientVer}
-                                                />
-                                                {parameters.reality.minClientVer ===
-                                                    REALITY_CLIENT_COMPATIBILITY.mihomo && (
-                                                    <Alert
-                                                        color="yellow"
-                                                        icon={<TbAlertTriangle />}
-                                                    >
-                                                        {t('quick-deploy.reality-warning-mihomo')}
-                                                    </Alert>
-                                                )}
-                                                {parameters.reality.minClientVer ===
-                                                    REALITY_CLIENT_COMPATIBILITY.xray && (
-                                                    <Alert color="red" icon={<TbAlertTriangle />}>
-                                                        {t('quick-deploy.reality-warning-xray')}
-                                                    </Alert>
-                                                )}
-                                                {parameters.reality.minClientVer ===
-                                                    REALITY_CLIENT_COMPATIBILITY.unrestricted && (
-                                                    <Alert
-                                                        color="orange"
-                                                        icon={<TbAlertTriangle />}
-                                                    >
-                                                        {t(
-                                                            'quick-deploy.reality-warning-unrestricted'
-                                                        )}
-                                                    </Alert>
-                                                )}
-                                                {selectedExistingRealityWithoutVersion?.length ? (
-                                                    <Checkbox
-                                                        checked={Boolean(
-                                                            parameters.updateExistingRealityCompatibility
-                                                        )}
-                                                        label={t(
-                                                            'quick-deploy.apply-existing-reality-compatibility'
-                                                        )}
-                                                        onChange={(event) =>
-                                                            setParameter(
-                                                                'updateExistingRealityCompatibility',
-                                                                event.currentTarget.checked
-                                                            )
-                                                        }
-                                                    />
-                                                ) : null}
-                                                {selectedExistingRealityWithoutVersion?.length ? (
-                                                    <Alert
-                                                        color="orange"
-                                                        icon={<TbAlertTriangle />}
-                                                    >
-                                                        {t(
-                                                            'quick-deploy.existing-reality-missing-version',
-                                                            {
-                                                                tags: selectedExistingRealityWithoutVersion
-                                                                    .map((inbound) => inbound.tag)
-                                                                    .join(', ')
-                                                            }
-                                                        )}
-                                                    </Alert>
-                                                ) : null}
-                                                <Text c="dimmed" size="xs">
-                                                    {t(
-                                                        'quick-deploy.current-reality-compatibility',
-                                                        {
-                                                            mihomo: realityCompatibility.mihomo
-                                                                ? t('quick-deploy.compatible')
-                                                                : t('quick-deploy.may-not-connect'),
-                                                            singbox: realityCompatibility.singbox
-                                                                ? t('quick-deploy.compatible')
-                                                                : t('quick-deploy.may-not-connect')
-                                                        }
-                                                    )}
-                                                </Text>
-                                            </>
-                                        )}
-                                    </Stack>
-                                </Card>
-                            )}
-
-                            {needsTls && (
-                                <Card padding="md" withBorder>
-                                    <Stack>
-                                        <Text fw={600} size="sm">
-                                            {t('quick-deploy.tls-settings')}
-                                        </Text>
-                                        <TextInput
-                                            label={t('quick-deploy.domain')}
-                                            onChange={(event) =>
-                                                setParameter('tls', {
-                                                    ...parameters.tls,
-                                                    domain: event.currentTarget.value
-                                                })
-                                            }
-                                            required
-                                            value={parameters.tls.domain}
-                                        />
-                                        {parameters.coreType === 'singbox' && (
-                                            <Select
-                                                label={t('quick-deploy.certificate-source')}
-                                                data={[
-                                                    {
-                                                        value: 'panel',
-                                                        label: t('quick-deploy.panel-certificate')
-                                                    },
-                                                    {
-                                                        value: 'manual',
-                                                        label: t('quick-deploy.custom-certificate')
-                                                    }
-                                                ]}
-                                                value={parameters.tls.source ?? 'manual'}
-                                                onChange={(value) =>
-                                                    setParameter('tls', {
-                                                        ...parameters.tls,
-                                                        source:
-                                                            value === 'panel' ? 'panel' : 'manual'
+                                        <Select
+                                            data={[
+                                                ...(availableProfiles ?? []).map((profile) => ({
+                                                    value: profile.uuid,
+                                                    label: profile.name
+                                                })),
+                                                {
+                                                    value: AUTO_PROFILE_UUID,
+                                                    label: t('quick-deploy.auto-create-profile', {
+                                                        core:
+                                                            parameters.coreType === 'xray'
+                                                                ? 'Xray'
+                                                                : 'sing-box'
                                                     })
                                                 }
+                                            ]}
+                                            disabled={!selectedNode}
+                                            label={t('quick-deploy.config-profile')}
+                                            onChange={(value) =>
+                                                value && setParameter('profileUuid', value)
+                                            }
+                                            placeholder={t('quick-deploy.select-profile')}
+                                            searchable
+                                            value={parameters.profileUuid}
+                                        />
+                                    </SimpleGrid>
+
+                                    <SegmentedControl
+                                        data={[
+                                            { value: 'xray', label: 'Xray' },
+                                            { value: 'singbox', label: 'sing-box' }
+                                        ]}
+                                        fullWidth
+                                        onChange={(value) => selectCore(value as ProxyCoreType)}
+                                        value={parameters.coreType}
+                                    />
+
+                                    {selectedNode &&
+                                        currentProfileUuid &&
+                                        parameters.profileUuid !== currentProfileUuid && (
+                                            <Alert color="yellow" icon={<TbAlertTriangle />}>
+                                                {t('quick-deploy.profile-switch-warning')}
+                                            </Alert>
+                                        )}
+                                </Stack>
+                            </Card>
+
+                            <Stack gap="xs">
+                                <Group justify="space-between">
+                                    <Text fw={600} size="sm">
+                                        {t('quick-deploy.steps.protocols')}
+                                    </Text>
+                                    <Button
+                                        onClick={() =>
+                                            setParameter(
+                                                'presetIds',
+                                                getRecommendedQuickDeployProtocolIds(
+                                                    parameters.coreType
+                                                )
+                                            )
+                                        }
+                                        size="xs"
+                                        variant="light"
+                                    >
+                                        {t('quick-deploy.select-all-recommended')}
+                                    </Button>
+                                </Group>
+                                <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="xs">
+                                    {capabilities.map((preset) => {
+                                        const enabled = preset.availability === 'enabled'
+                                        const checked = parameters.presetIds.includes(preset.id)
+                                        return (
+                                            <Card
+                                                key={preset.id}
+                                                onClick={() =>
+                                                    enabled && togglePreset(preset.id, !checked)
+                                                }
+                                                padding="sm"
+                                                radius="md"
+                                                style={{
+                                                    cursor: enabled ? 'pointer' : 'not-allowed',
+                                                    opacity: enabled ? 1 : 0.6,
+                                                    borderColor: checked
+                                                        ? 'var(--mantine-color-teal-5)'
+                                                        : undefined,
+                                                    backgroundColor: checked
+                                                        ? 'rgba(45, 212, 191, 0.08)'
+                                                        : undefined
+                                                }}
+                                                withBorder
+                                            >
+                                                <Group
+                                                    align="flex-start"
+                                                    justify="space-between"
+                                                    wrap="nowrap"
+                                                >
+                                                    <Checkbox
+                                                        checked={checked}
+                                                        disabled={!enabled}
+                                                        label={preset.title}
+                                                        onChange={(event) => {
+                                                            event.stopPropagation()
+                                                            togglePreset(
+                                                                preset.id,
+                                                                event.currentTarget.checked
+                                                            )
+                                                        }}
+                                                        onClick={(event) => event.stopPropagation()}
+                                                    />
+                                                    <Badge
+                                                        color={
+                                                            preset.status === 'supported'
+                                                                ? 'teal'
+                                                                : preset.status === 'experimental'
+                                                                  ? 'yellow'
+                                                                  : 'gray'
+                                                        }
+                                                        size="sm"
+                                                    >
+                                                        {enabled
+                                                            ? t('quick-deploy.available')
+                                                            : preset.status.toUpperCase()}
+                                                    </Badge>
+                                                </Group>
+                                                <Text c="dimmed" mt={4} size="xs">
+                                                    {preset.transport} · {preset.security}
+                                                </Text>
+                                            </Card>
+                                        )
+                                    })}
+                                </SimpleGrid>
+                            </Stack>
+
+                            <Card padding="sm" radius="md" withBorder>
+                                <Stack gap="sm">
+                                    <SimpleGrid cols={{ base: 1, sm: 2 }}>
+                                        <TextInput
+                                            disabled={!needsHostAddress}
+                                            label={t('quick-deploy.host-address')}
+                                            onChange={(event) =>
+                                                setParameter(
+                                                    'hostAddress',
+                                                    event.currentTarget.value
+                                                )
+                                            }
+                                            required={needsHostAddress}
+                                            value={parameters.hostAddress}
+                                        />
+                                        {needsTls ? (
+                                            <TextInput
+                                                label={t('quick-deploy.domain')}
+                                                onChange={(event) =>
+                                                    setParameter('tls', {
+                                                        ...parameters.tls,
+                                                        domain: event.currentTarget.value
+                                                    })
+                                                }
+                                                placeholder="node.example.com"
+                                                required
+                                                value={parameters.tls.domain}
+                                            />
+                                        ) : (
+                                            <TextInput
+                                                label={t('quick-deploy.server-description')}
+                                                maxLength={30}
+                                                onChange={(event) =>
+                                                    setParameter(
+                                                        'serverDescription',
+                                                        event.currentTarget.value
+                                                    )
+                                                }
+                                                value={parameters.serverDescription}
                                             />
                                         )}
-                                        {parameters.tls.source === 'panel' &&
-                                        parameters.coreType === 'singbox' ? (
-                                            <Stack gap="xs">
-                                                <Alert color="blue">
-                                                    {t('quick-deploy.panel-certificate-help')}
-                                                </Alert>
-                                                {panelTlsCertificate && (
-                                                    <Text c="dimmed" size="xs">
-                                                        {panelTlsCertificate.status === 'ready'
-                                                            ? `${panelTlsCertificate.primaryDomain ?? '—'} · ${panelTlsCertificate.notAfter ?? '—'}`
-                                                            : (panelTlsCertificate.statusMessage ??
-                                                              t(
-                                                                  'quick-deploy.panel-certificate-unavailable'
-                                                              ))}
+                                    </SimpleGrid>
+
+                                    {internalSquads.length > 0 && (
+                                        <MultiSelect
+                                            clearable
+                                            data={internalSquads.map((squad) => ({
+                                                label: squad.name,
+                                                value: squad.uuid
+                                            }))}
+                                            description={t('quick-deploy.authorize-squads-help')}
+                                            label={t('quick-deploy.authorize-squads')}
+                                            onChange={setSelectedSquadUuids}
+                                            placeholder={t(
+                                                'quick-deploy.authorize-squads-placeholder'
+                                            )}
+                                            searchable
+                                            value={selectedSquadUuids}
+                                        />
+                                    )}
+
+                                    {hasSingBoxHy2 && (
+                                        <Checkbox
+                                            checked={createDefaultHy2Hopping}
+                                            description={t('quick-deploy.create-hy2-hopping-help')}
+                                            label={t('quick-deploy.create-hy2-hopping')}
+                                            onChange={(event) =>
+                                                setCreateDefaultHy2Hopping(
+                                                    event.currentTarget.checked
+                                                )
+                                            }
+                                        />
+                                    )}
+
+                                    {parameters.presetIds.some((id) =>
+                                        id.includes('shadowsocks-2022')
+                                    ) && (
+                                        <Ss2022MethodSelect
+                                            onChange={(value) =>
+                                                setParameter('ss2022Method', value)
+                                            }
+                                            value={parameters.ss2022Method}
+                                        />
+                                    )}
+
+                                    <Accordion variant="separated">
+                                        <Accordion.Item value="advanced">
+                                            <Accordion.Control icon={<TbSettings size={16} />}>
+                                                <Group gap="xs">
+                                                    <Text fw={500} size="sm">
+                                                        {t('quick-deploy.advanced-options')}
                                                     </Text>
-                                                )}
-                                            </Stack>
-                                        ) : (
-                                            <>
-                                                <TextInput
-                                                    label={t('quick-deploy.certificate-file')}
-                                                    onChange={(event) =>
-                                                        setParameter('tls', {
-                                                            ...parameters.tls,
-                                                            certificateFile:
-                                                                event.currentTarget.value
-                                                        })
-                                                    }
-                                                    required
-                                                    value={parameters.tls.certificateFile}
-                                                />
-                                                <TextInput
-                                                    label={t('quick-deploy.key-file')}
-                                                    onChange={(event) =>
-                                                        setParameter('tls', {
-                                                            ...parameters.tls,
-                                                            keyFile: event.currentTarget.value
-                                                        })
-                                                    }
-                                                    required
-                                                    value={parameters.tls.keyFile}
-                                                />
-                                            </>
-                                        )}
-                                    </Stack>
-                                </Card>
-                            )}
+                                                    <Text c="dimmed" size="xs">
+                                                        {needsReality
+                                                            ? `Reality: ${parameters.reality.serverName}`
+                                                            : needsTls &&
+                                                                parameters.coreType === 'singbox'
+                                                              ? parameters.tls.source === 'panel'
+                                                                  ? t(
+                                                                        'quick-deploy.panel-certificate'
+                                                                    )
+                                                                  : t(
+                                                                        'quick-deploy.custom-certificate'
+                                                                    )
+                                                              : t(
+                                                                    'quick-deploy.advanced-defaults-hint'
+                                                                )}
+                                                    </Text>
+                                                </Group>
+                                            </Accordion.Control>
+                                            <Accordion.Panel>
+                                                <Stack gap="sm">
+                                                    {needsTls && (
+                                                        <TextInput
+                                                            label={t(
+                                                                'quick-deploy.server-description'
+                                                            )}
+                                                            maxLength={30}
+                                                            onChange={(event) =>
+                                                                setParameter(
+                                                                    'serverDescription',
+                                                                    event.currentTarget.value
+                                                                )
+                                                            }
+                                                            value={parameters.serverDescription}
+                                                        />
+                                                    )}
+                                                    {hasOptionalHosts && (
+                                                        <Checkbox
+                                                            checked={Boolean(
+                                                                parameters.createOptionalHosts
+                                                            )}
+                                                            description={t(
+                                                                'quick-deploy.create-optional-hosts-description'
+                                                            )}
+                                                            label={t(
+                                                                'quick-deploy.create-optional-hosts'
+                                                            )}
+                                                            onChange={(event) =>
+                                                                setParameter(
+                                                                    'createOptionalHosts',
+                                                                    event.currentTarget.checked
+                                                                )
+                                                            }
+                                                        />
+                                                    )}
+                                                    {needsReality && (
+                                                        <Stack gap="xs">
+                                                            <Text fw={600} size="sm">
+                                                                {t('quick-deploy.reality-settings')}
+                                                            </Text>
+                                                            <SimpleGrid cols={{ base: 1, sm: 3 }}>
+                                                                <TextInput
+                                                                    label={t(
+                                                                        'quick-deploy.reality-target-domain'
+                                                                    )}
+                                                                    onChange={(event) =>
+                                                                        setRealityTargetDomain(
+                                                                            event.currentTarget
+                                                                                .value
+                                                                        )
+                                                                    }
+                                                                    required
+                                                                    value={
+                                                                        parameters.reality
+                                                                            .targetDomain
+                                                                    }
+                                                                />
+                                                                <TextInput
+                                                                    inputMode="numeric"
+                                                                    label={t(
+                                                                        'quick-deploy.reality-target-port'
+                                                                    )}
+                                                                    onChange={(event) =>
+                                                                        setParameter('reality', {
+                                                                            ...parameters.reality,
+                                                                            targetPort:
+                                                                                event.currentTarget
+                                                                                    .value
+                                                                        })
+                                                                    }
+                                                                    required
+                                                                    value={
+                                                                        parameters.reality
+                                                                            .targetPort
+                                                                    }
+                                                                />
+                                                                <TextInput
+                                                                    label={t(
+                                                                        'quick-deploy.server-name'
+                                                                    )}
+                                                                    onChange={(event) =>
+                                                                        setParameter('reality', {
+                                                                            ...parameters.reality,
+                                                                            serverName:
+                                                                                event.currentTarget
+                                                                                    .value
+                                                                        })
+                                                                    }
+                                                                    required
+                                                                    value={
+                                                                        parameters.reality
+                                                                            .serverName
+                                                                    }
+                                                                />
+                                                            </SimpleGrid>
+                                                            {parameters.coreType === 'xray' && (
+                                                                <>
+                                                                    <Select
+                                                                        data={[
+                                                                            {
+                                                                                label: `${t('quick-deploy.compatibility-compatible')} (${REALITY_CLIENT_COMPATIBILITY.compatible})`,
+                                                                                value: REALITY_CLIENT_COMPATIBILITY.compatible
+                                                                            },
+                                                                            {
+                                                                                label: `${t('quick-deploy.compatibility-mihomo')} (${REALITY_CLIENT_COMPATIBILITY.mihomo})`,
+                                                                                value: REALITY_CLIENT_COMPATIBILITY.mihomo
+                                                                            },
+                                                                            {
+                                                                                label: `${t('quick-deploy.compatibility-xray')} (${REALITY_CLIENT_COMPATIBILITY.xray})`,
+                                                                                value: REALITY_CLIENT_COMPATIBILITY.xray
+                                                                            },
+                                                                            {
+                                                                                label: `${t('quick-deploy.compatibility-unrestricted')} (${REALITY_CLIENT_COMPATIBILITY.unrestricted})`,
+                                                                                value: REALITY_CLIENT_COMPATIBILITY.unrestricted
+                                                                            }
+                                                                        ]}
+                                                                        description={t(
+                                                                            'quick-deploy.reality-compatibility-help'
+                                                                        )}
+                                                                        label={t(
+                                                                            'quick-deploy.reality-min-client-version'
+                                                                        )}
+                                                                        onChange={(value) =>
+                                                                            value &&
+                                                                            setParameter(
+                                                                                'reality',
+                                                                                {
+                                                                                    ...parameters.reality,
+                                                                                    minClientVer:
+                                                                                        value
+                                                                                }
+                                                                            )
+                                                                        }
+                                                                        value={
+                                                                            parameters.reality
+                                                                                .minClientVer
+                                                                        }
+                                                                    />
+                                                                    {selectedExistingRealityWithoutVersion?.length ? (
+                                                                        <Checkbox
+                                                                            checked={Boolean(
+                                                                                parameters.updateExistingRealityCompatibility
+                                                                            )}
+                                                                            label={t(
+                                                                                'quick-deploy.apply-existing-reality-compatibility'
+                                                                            )}
+                                                                            onChange={(event) =>
+                                                                                setParameter(
+                                                                                    'updateExistingRealityCompatibility',
+                                                                                    event
+                                                                                        .currentTarget
+                                                                                        .checked
+                                                                                )
+                                                                            }
+                                                                        />
+                                                                    ) : null}
+                                                                    <Text c="dimmed" size="xs">
+                                                                        {t(
+                                                                            'quick-deploy.current-reality-compatibility',
+                                                                            {
+                                                                                mihomo: realityCompatibility.mihomo
+                                                                                    ? t(
+                                                                                          'quick-deploy.compatible'
+                                                                                      )
+                                                                                    : t(
+                                                                                          'quick-deploy.may-not-connect'
+                                                                                      ),
+                                                                                singbox:
+                                                                                    realityCompatibility.singbox
+                                                                                        ? t(
+                                                                                              'quick-deploy.compatible'
+                                                                                          )
+                                                                                        : t(
+                                                                                              'quick-deploy.may-not-connect'
+                                                                                          )
+                                                                            }
+                                                                        )}
+                                                                    </Text>
+                                                                </>
+                                                            )}
+                                                        </Stack>
+                                                    )}
+
+                                                    {needsTls && (
+                                                        <Stack gap="xs">
+                                                            <Text fw={600} size="sm">
+                                                                {t('quick-deploy.tls-settings')}
+                                                            </Text>
+                                                            {parameters.coreType === 'singbox' && (
+                                                                <Select
+                                                                    data={[
+                                                                        {
+                                                                            value: 'panel',
+                                                                            label: t(
+                                                                                'quick-deploy.panel-certificate'
+                                                                            )
+                                                                        },
+                                                                        {
+                                                                            value: 'manual',
+                                                                            label: t(
+                                                                                'quick-deploy.custom-certificate'
+                                                                            )
+                                                                        }
+                                                                    ]}
+                                                                    label={t(
+                                                                        'quick-deploy.certificate-source'
+                                                                    )}
+                                                                    onChange={(value) =>
+                                                                        setParameter('tls', {
+                                                                            ...parameters.tls,
+                                                                            source:
+                                                                                value === 'panel'
+                                                                                    ? 'panel'
+                                                                                    : 'manual'
+                                                                        })
+                                                                    }
+                                                                    value={
+                                                                        parameters.tls.source ??
+                                                                        'manual'
+                                                                    }
+                                                                />
+                                                            )}
+                                                            {parameters.tls.source === 'panel' &&
+                                                            parameters.coreType === 'singbox' ? (
+                                                                <Text c="dimmed" size="xs">
+                                                                    {panelTlsCertificate?.status ===
+                                                                    'ready'
+                                                                        ? `${panelTlsCertificate.primaryDomain ?? '—'} · ${panelTlsCertificate.notAfter ?? '—'}`
+                                                                        : (panelTlsCertificate?.statusMessage ??
+                                                                          t(
+                                                                              'quick-deploy.panel-certificate-unavailable'
+                                                                          ))}
+                                                                </Text>
+                                                            ) : (
+                                                                <SimpleGrid cols={2}>
+                                                                    <TextInput
+                                                                        label={t(
+                                                                            'quick-deploy.certificate-file'
+                                                                        )}
+                                                                        onChange={(event) =>
+                                                                            setParameter('tls', {
+                                                                                ...parameters.tls,
+                                                                                certificateFile:
+                                                                                    event
+                                                                                        .currentTarget
+                                                                                        .value
+                                                                            })
+                                                                        }
+                                                                        required
+                                                                        value={
+                                                                            parameters.tls
+                                                                                .certificateFile
+                                                                        }
+                                                                    />
+                                                                    <TextInput
+                                                                        label={t(
+                                                                            'quick-deploy.key-file'
+                                                                        )}
+                                                                        onChange={(event) =>
+                                                                            setParameter('tls', {
+                                                                                ...parameters.tls,
+                                                                                keyFile:
+                                                                                    event
+                                                                                        .currentTarget
+                                                                                        .value
+                                                                            })
+                                                                        }
+                                                                        required
+                                                                        value={
+                                                                            parameters.tls.keyFile
+                                                                        }
+                                                                    />
+                                                                </SimpleGrid>
+                                                            )}
+                                                        </Stack>
+                                                    )}
+                                                </Stack>
+                                            </Accordion.Panel>
+                                        </Accordion.Item>
+                                    </Accordion>
+                                </Stack>
+                            </Card>
                         </Stack>
                     )}
 
-                    {activeStep === 3 && plan && (
+                    {activeStep === 1 && plan && (
                         <Stack>
-                            <Text fw={600}>{t('quick-deploy.steps.preview')}</Text>
                             <SimpleGrid cols={{ base: 1, sm: 2 }}>
                                 <Card padding="sm" withBorder>
                                     <Text c="dimmed" size="xs">
@@ -880,14 +1143,6 @@ export const QuickDeployNodeModal = NiceModal.create(() => {
                                     {t('quick-deploy.profile-switch-preview')}
                                 </Alert>
                             )}
-                            {parameters.coreType === 'xray' &&
-                                plan.hosts.some((item) => item.security === 'reality') && (
-                                    <Alert color="blue" icon={<TbAlertTriangle />}>
-                                        {t('quick-deploy.preview-reality-compatibility', {
-                                            version: plan.parameters.reality.minClientVer
-                                        })}
-                                    </Alert>
-                                )}
                             <Text size="sm">
                                 {t('quick-deploy.preview-summary', {
                                     inbounds: plan.inbounds.filter((item) => item.willCreateInbound)
@@ -895,7 +1150,7 @@ export const QuickDeployNodeModal = NiceModal.create(() => {
                                     hosts: plan.hosts.filter((item) => item.willCreateHost).length
                                 })}
                             </Text>
-                            <Table.ScrollContainer minWidth={760}>
+                            <Table.ScrollContainer minWidth={720}>
                                 <Table striped withTableBorder>
                                     <Table.Thead>
                                         <Table.Tr>
@@ -904,9 +1159,6 @@ export const QuickDeployNodeModal = NiceModal.create(() => {
                                             <Table.Th>{t('quick-deploy.port')}</Table.Th>
                                             <Table.Th>{t('quick-deploy.transport')}</Table.Th>
                                             <Table.Th>{t('quick-deploy.security')}</Table.Th>
-                                            <Table.Th>
-                                                {t('quick-deploy.reality-min-client-version')}
-                                            </Table.Th>
                                             <Table.Th>{t('quick-deploy.domain-or-sni')}</Table.Th>
                                             <Table.Th>Host</Table.Th>
                                         </Table.Tr>
@@ -919,22 +1171,6 @@ export const QuickDeployNodeModal = NiceModal.create(() => {
                                                 <Table.Td>{plan.hosts[index].port}</Table.Td>
                                                 <Table.Td>{plan.hosts[index].transport}</Table.Td>
                                                 <Table.Td>{plan.hosts[index].security}</Table.Td>
-                                                <Table.Td>
-                                                    {plan.hosts[index].security === 'reality'
-                                                        ? (((
-                                                              item.inbound as {
-                                                                  streamSettings?: {
-                                                                      realitySettings?: {
-                                                                          minClientVer?: string
-                                                                      }
-                                                                  }
-                                                              }
-                                                          ).streamSettings?.realitySettings
-                                                              ?.minClientVer as
-                                                              | string
-                                                              | undefined) ?? '—')
-                                                        : '—'}
-                                                </Table.Td>
                                                 <Table.Td>
                                                     {item.domainOrServerName || '—'}
                                                 </Table.Td>
@@ -958,11 +1194,28 @@ export const QuickDeployNodeModal = NiceModal.create(() => {
                                     </Table.Tbody>
                                 </Table>
                             </Table.ScrollContainer>
-                            <Alert color="blue">{t('quick-deploy.no-runtime-ack-warning')}</Alert>
+                            {selectedSquadUuids.length > 0 && (
+                                <Alert color="teal">
+                                    {t('quick-deploy.preview-squads', {
+                                        names: selectedSquadUuids
+                                            .map(
+                                                (uuid) =>
+                                                    internalSquads.find((s) => s.uuid === uuid)
+                                                        ?.name ?? uuid
+                                            )
+                                            .join('、')
+                                    })}
+                                </Alert>
+                            )}
+                            {hasSingBoxHy2 && createDefaultHy2Hopping && (
+                                <Alert color="blue">
+                                    {t('quick-deploy.preview-hy2-hopping')}
+                                </Alert>
+                            )}
                         </Stack>
                     )}
 
-                    {activeStep === 4 && result && (
+                    {activeStep === 2 && result && (
                         <Stack>
                             <Group>
                                 <ThemeIcon
@@ -998,26 +1251,43 @@ export const QuickDeployNodeModal = NiceModal.create(() => {
                                     result={hostResult}
                                 />
                             ))}
+                            {squadResult && (
+                                <ResultRow
+                                    label={t('quick-deploy.result.squads')}
+                                    result={squadResult}
+                                />
+                            )}
+                            {hoppingResult && (
+                                <ResultRow
+                                    label={t('quick-deploy.result.hopping')}
+                                    result={hoppingResult}
+                                />
+                            )}
                             <ResultRow
                                 label={t('quick-deploy.result.node-apply')}
                                 result={result.nodeApply}
                             />
-                            <ResultRow
-                                label={t('quick-deploy.result.rollback')}
-                                result={result.rollback}
-                            />
-                            <Alert color="yellow" icon={<TbAlertTriangle />}>
-                                {t('quick-deploy.squad-phase-warning')}
-                            </Alert>
+                            {result.rollback.status !== 'skipped' && (
+                                <ResultRow
+                                    label={t('quick-deploy.result.rollback')}
+                                    result={result.rollback}
+                                />
+                            )}
+                            {!squadResult && (
+                                <Alert color="yellow" icon={<TbAlertTriangle />}>
+                                    {t('quick-deploy.squad-reminder-tip')}
+                                </Alert>
+                            )}
                         </Stack>
                     )}
 
+                    <Divider />
                     <Group justify="space-between">
-                        {activeStep > 0 && activeStep < 4 ? (
+                        {activeStep === 1 ? (
                             <Button
                                 disabled={isDeploying}
                                 leftSection={<TbArrowLeft />}
-                                onClick={() => setActiveStep((current) => current - 1)}
+                                onClick={() => setActiveStep(0)}
                                 variant="default"
                             >
                                 {t('quick-deploy.back')}
@@ -1026,28 +1296,39 @@ export const QuickDeployNodeModal = NiceModal.create(() => {
                             <div />
                         )}
 
-                        {activeStep < 3 && (
+                        {activeStep === 0 && (
                             <Button
-                                disabled={
-                                    (activeStep === 0 &&
-                                        (!parameters.nodeUuid || !parameters.profileUuid)) ||
-                                    (activeStep === 1 && parameters.presetIds.length === 0)
-                                }
-                                onClick={goNext}
+                                disabled={!canPreview}
+                                onClick={createPreview}
                                 rightSection={<TbArrowRight />}
                             >
-                                {activeStep === 2
-                                    ? t('quick-deploy.generate-preview')
-                                    : t('common.action.next')}
+                                {t('quick-deploy.generate-preview')}
                             </Button>
                         )}
-                        {activeStep === 3 && (
+                        {activeStep === 1 && (
                             <Button loading={isDeploying} onClick={deploy}>
                                 {t('quick-deploy.confirm-deploy')}
                             </Button>
                         )}
-                        {activeStep === 4 && (
-                            <Button onClick={hide}>{t('common.action.close')}</Button>
+                        {activeStep === 2 && (
+                            <Group gap="xs">
+                                {parameters.coreType === 'xray' && parameters.nodeUuid && (
+                                    <Button
+                                        leftSection={<TbRoute size={16} />}
+                                        onClick={() => {
+                                            const nodeUuid = parameters.nodeUuid
+                                            hide()
+                                            showModal('nodes_relayNodeModal', {
+                                                initialNodeUuid: nodeUuid
+                                            })
+                                        }}
+                                        variant="light"
+                                    >
+                                        {t('quick-deploy.next-configure-relay')}
+                                    </Button>
+                                )}
+                                <Button onClick={hide}>{t('common.action.close')}</Button>
+                            </Group>
                         )}
                     </Group>
                 </Stack>

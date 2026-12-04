@@ -11,11 +11,13 @@ import {
 import {
     RelayRoutingConflictError,
     buildRelayOutbound,
+    extractExistingRelays,
     insertRelayRoutingRule,
     mergeRelayIntoConfig,
     parseRelayUri,
     relayOutboundTag,
     relayTargetFingerprint,
+    removeRelayFromConfig,
     sanitizeRelayUri
 } from './relay.ts'
 
@@ -354,4 +356,26 @@ test('execution queues reload through Profile PATCH and keeps runtime unconfirme
     assert.equal(result.nodeRuntime.status, 'unconfirmed')
     assert.equal(result.connectivity.status, 'skipped')
     assert.deepEqual(calls, ['update'])
+})
+
+test('extractExistingRelays lists active relays and removeRelayFromConfig cleans up unused outbound', () => {
+    const target = targetFrom(`vless://${vlessUuid}@exit.example.com:443?security=tls`)
+    const outbound = buildRelayOutbound(target, 'relay-entry-reality')
+    const rule = {
+        inboundTag: ['entry-reality'],
+        outboundTag: outbound.tag,
+        type: 'field' as const
+    }
+    const merged = mergeRelayIntoConfig({ config: baseConfig, outbound, rule })
+    const entries = extractExistingRelays(merged.config)
+    assert.equal(entries.length, 1)
+    assert.deepEqual(entries[0].inboundTags, ['entry-reality'])
+    assert.equal(entries[0].outboundTag, 'relay-entry-reality')
+    assert.equal(entries[0].address, 'exit.example.com')
+    assert.equal(entries[0].port, 443)
+
+    const removed = removeRelayFromConfig(merged.config, entries[0].ruleIndex, true)
+    assert.equal(extractExistingRelays(removed).length, 0)
+    assert.equal((removed.outbounds as unknown[]).length, 2)
+    assert.equal((removed.routing as { rules: unknown[] }).rules.length, 2)
 })

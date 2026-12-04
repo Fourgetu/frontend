@@ -23,11 +23,11 @@ import {
     Badge,
     Button,
     Card,
-    Checkbox,
     Fieldset,
     Group,
     Modal,
     NumberInput,
+    Paper,
     Progress,
     ScrollArea,
     Select,
@@ -35,15 +35,25 @@ import {
     Stack,
     Switch,
     Table,
+    Tabs,
     Text,
     TextInput,
     Tooltip
 } from '@mantine/core'
 import { useDisclosure } from '@mantine/hooks'
 import { notifications } from '@mantine/notifications'
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { TbGauge, TbPlugConnected, TbRefresh, TbTrash } from 'react-icons/tb'
+import {
+    TbBolt,
+    TbGauge,
+    TbInfoCircle,
+    TbPlugConnected,
+    TbRefresh,
+    TbSearch,
+    TbTrash
+} from 'react-icons/tb'
+import { useSearchParams } from 'react-router'
 
 import {
     PortHoppingConfig,
@@ -74,11 +84,11 @@ import { LoadingScreen, Page, PageHeaderShared } from '@shared/ui'
 const formatRate = (value: number, unlimitedLabel: string) =>
     value === 0 ? unlimitedLabel : `${bytesPerSecondToMbps(value).toLocaleString()} Mbps`
 
-function RuntimeBadge({ nodeUuid }: { nodeUuid: string }) {
+function NodeRuntimeChip({ nodeName, nodeUuid }: { nodeName: string; nodeUuid: string }) {
     const { t } = useTranslation()
     const { data, isFetching, refetch } = useGetUserRouteRuntime({
         route: { nodeUuid },
-        rQueryParams: { enabled: true, refetchInterval: 15_000, staleTime: 5_000 }
+        rQueryParams: { enabled: true, refetchInterval: 30_000, staleTime: 10_000 }
     })
 
     const color = data?.running && data.installed ? 'teal' : data ? 'red' : 'gray'
@@ -90,40 +100,47 @@ function RuntimeBadge({ nodeUuid }: { nodeUuid: string }) {
               : t('speed-limits.runtime.unavailable')
 
     return (
-        <Group gap={4} wrap="nowrap">
-            <Tooltip
-                label={
-                    data?.portHopping.error ??
-                    data?.error ??
-                    data?.gostVersion ??
-                    t('speed-limits.runtime.health-unavailable')
-                }
-            >
-                <Badge color={color} variant="light">
-                    {label}
-                </Badge>
-            </Tooltip>
-            <ActionIcon
-                aria-label={t('speed-limits.runtime.refresh')}
-                onClick={() => void refetch()}
-                size="sm"
-                variant="subtle"
-            >
-                <TbRefresh size={14} />
-            </ActionIcon>
-        </Group>
+        <Paper px="xs" py={4} radius="md" withBorder>
+            <Group gap={6} wrap="nowrap">
+                <Text fw={500} size="xs">
+                    {nodeName}
+                </Text>
+                <Tooltip
+                    label={
+                        data?.portHopping.error ??
+                        data?.error ??
+                        (data
+                            ? `GOST ${data.gostVersion ?? ''} · ${data.services} services · nftables ${data.portHopping.rules}`
+                            : t('speed-limits.runtime.health-unavailable'))
+                    }
+                >
+                    <Badge color={color} size="sm" variant="light">
+                        {label}
+                    </Badge>
+                </Tooltip>
+                <ActionIcon
+                    aria-label={t('speed-limits.runtime.refresh')}
+                    onClick={() => void refetch()}
+                    size="xs"
+                    variant="subtle"
+                >
+                    <TbRefresh size={13} />
+                </ActionIcon>
+            </Group>
+        </Paper>
     )
 }
 
 export function SpeedLimitsPage() {
     const { t } = useTranslation()
+    const [searchParams] = useSearchParams()
     const { data: speedLimits, isLoading: speedsLoading } = useGetSpeedLimits()
     const { data: routes, isLoading: routesLoading } = useGetUserRoutes()
     const { data: hoppingConfigs, isLoading: hoppingLoading } = useGetPortHoppingConfigs()
     const { data: nodes } = useGetNodes()
     const { data: profilesResponse } = useGetConfigProfiles()
     const { data: hosts } = useGetHosts()
-    const { data: usersData } = useGetUsers({ query: { size: 100, start: 0 } })
+    const { data: usersData } = useGetUsers({ query: { size: 500, start: 0 } })
 
     const createSpeed = useCreateSpeedLimit()
     const updateSpeed = useUpdateSpeedLimit()
@@ -135,6 +152,13 @@ export function SpeedLimitsPage() {
     const createHopping = useCreatePortHoppingConfig()
     const updateHopping = useUpdatePortHoppingConfig()
     const deleteHopping = useDeletePortHoppingConfig()
+
+    const [activeTab, setActiveTab] = useState<'routes' | 'policies' | 'hopping'>('routes')
+    const [helpOpened, { toggle: toggleHelp }] = useDisclosure(false)
+    const [routeSearch, setRouteSearch] = useState(() => searchParams.get('q') ?? '')
+    const [routeNodeFilter, setRouteNodeFilter] = useState<string | null>(
+        () => searchParams.get('nodeUuid') ?? null
+    )
 
     const [speedModalOpened, speedModal] = useDisclosure(false)
     const [routeModalOpened, routeModal] = useDisclosure(false)
@@ -190,36 +214,46 @@ export function SpeedLimitsPage() {
             profile.uuid === selectedNode?.configProfile.activeConfigProfileUuid ||
             profile.uuid === selectedNode?.configProfile.activeSingBoxConfigProfileUuid
     )
-    const selectedNodeInbounds =
-        selectedNodeProfiles?.flatMap((profile) =>
-            profile.inbounds.map((inbound) => ({
-                ...inbound,
-                coreType: profile.coreType,
-                profileUuid: profile.uuid
-            }))
-        ) ?? []
+    const selectedNodeInbounds = useMemo(
+        () =>
+            selectedNodeProfiles?.flatMap((profile) =>
+                profile.inbounds.map((inbound) => ({
+                    ...inbound,
+                    coreType: profile.coreType,
+                    profileUuid: profile.uuid
+                }))
+            ) ?? [],
+        [selectedNodeProfiles]
+    )
     const selectedInbound = selectedNodeInbounds.find((inbound) => inbound.uuid === inboundUuid)
     const selectedProfile = selectedNodeProfiles?.find(
         (profile) => profile.uuid === selectedInbound?.profileUuid
     )
-    const inboundOptions = selectedNodeInbounds
-        .filter((inbound) => inbound.port !== null)
-        .map((inbound) => ({
-            label: `${inbound.coreType} · ${inbound.tag} · ${inbound.type} · :${inbound.port}`,
-            value: inbound.uuid
-        }))
-    const hostOptions =
-        hosts
-            ?.filter(
-                (host) =>
-                    nodeUuid &&
-                    selectedInbound &&
-                    isHostCompatibleWithUserRoute(host, nodeUuid, selectedInbound)
-            )
-            .map((host) => ({
-                label: `${host.remark} · ${host.address}:${host.port}`,
-                value: host.uuid
-            })) ?? []
+    const inboundOptions = useMemo(
+        () =>
+            selectedNodeInbounds
+                .filter((inbound) => inbound.port !== null)
+                .map((inbound) => ({
+                    label: `${inbound.coreType} · ${inbound.tag} · ${inbound.type} · :${inbound.port}`,
+                    value: inbound.uuid
+                })),
+        [selectedNodeInbounds]
+    )
+    const hostOptions = useMemo(
+        () =>
+            hosts
+                ?.filter(
+                    (host) =>
+                        nodeUuid &&
+                        selectedInbound &&
+                        isHostCompatibleWithUserRoute(host, nodeUuid, selectedInbound)
+                )
+                .map((host) => ({
+                    label: `${host.remark} · ${host.address}:${host.port}`,
+                    value: host.uuid
+                })) ?? [],
+        [hosts, nodeUuid, selectedInbound]
+    )
     const selectedHost = hosts?.find((host) => host.uuid === hostUuid)
     const internalAddress = resolveInboundListenAddress(
         selectedInbound?.rawInbound,
@@ -237,6 +271,8 @@ export function SpeedLimitsPage() {
         selectedInbound?.coreType,
         usePublicCompatibility
     )
+    const effectiveSafetyConfirmed = inboundIsLoopback ? true : safetyConfirmed
+
     const routeFormReady = isUserRouteFormReady({
         userId: routeUsers[0]?.value ?? null,
         nodeUuid,
@@ -247,7 +283,7 @@ export function SpeedLimitsPage() {
         internalAddress,
         externalPort: routeUsers.length > 1 ? '' : externalPort,
         portHoppingConfigUuid,
-        safetyConfirmed,
+        safetyConfirmed: effectiveSafetyConfirmed,
         coreType: selectedInbound?.coreType,
         allowPublicInbound: usePublicCompatibility
     })
@@ -272,18 +308,109 @@ export function SpeedLimitsPage() {
         () => new Map(hoppingInboundOptions.map((option) => [option.value, option.label])),
         [hoppingInboundOptions]
     )
-    const routeHoppingOptions =
-        hoppingConfigs
-            ?.filter((config) => config.enabled && config.configProfileInboundUuid === inboundUuid)
-            .map((config) => ({
-                label: t('speed-limits.hopping.route-option', {
-                    start: config.poolStart,
-                    end: config.poolEnd,
-                    ports: config.portsPerUser,
-                    seconds: config.hopIntervalSeconds
-                }),
-                value: config.uuid
-            })) ?? []
+    const routeHoppingOptions = useMemo(
+        () =>
+            hoppingConfigs
+                ?.filter(
+                    (config) => config.enabled && config.configProfileInboundUuid === inboundUuid
+                )
+                .map((config) => ({
+                    label: t('speed-limits.hopping.route-option', {
+                        start: config.poolStart,
+                        end: config.poolEnd,
+                        ports: config.portsPerUser,
+                        seconds: config.hopIntervalSeconds
+                    }),
+                    value: config.uuid
+                })) ?? [],
+        [hoppingConfigs, inboundUuid, t]
+    )
+    const isSingBoxHy2Inbound =
+        selectedInbound?.coreType === 'singbox' &&
+        (selectedInbound.rawInbound as { type?: unknown } | null | undefined)?.type === 'hysteria2'
+
+    // Auto-select single compatible Host or single Port Hopping pool to minimize clicks.
+    useEffect(() => {
+        if (!inboundUuid) return
+        if (!hostUuid && hostOptions.length === 1) {
+            setHostUuid(hostOptions[0].value)
+        }
+    }, [hostOptions, hostUuid, inboundUuid])
+
+    useEffect(() => {
+        if (!inboundUuid || !isSingBoxHy2Inbound) return
+        if (!portHoppingConfigUuid && routeHoppingOptions.length === 1) {
+            setPortHoppingConfigUuid(routeHoppingOptions[0].value)
+        }
+    }, [inboundUuid, isSingBoxHy2Inbound, portHoppingConfigUuid, routeHoppingOptions])
+
+    const activeRuntimeNodes = useMemo(() => {
+        const uuids = new Set<string>()
+        for (const route of routes ?? []) uuids.add(route.nodeUuid)
+        for (const node of nodes ?? []) {
+            if (node.isConnected) uuids.add(node.uuid)
+        }
+        return Array.from(uuids)
+            .map((uuid) => ({
+                uuid,
+                name: nodeMap.get(uuid) ?? uuid.slice(0, 8)
+            }))
+            .sort((a, b) => a.name.localeCompare(b.name))
+    }, [nodeMap, nodes, routes])
+
+    const filteredRoutes = useMemo(() => {
+        const query = routeSearch.trim().toLowerCase()
+        return (routes ?? []).filter((route) => {
+            if (routeNodeFilter && route.nodeUuid !== routeNodeFilter) return false
+            if (!query) return true
+            const username = (userMap.get(route.userId) ?? `#${route.userId}`).toLowerCase()
+            const nodeName = (nodeMap.get(route.nodeUuid) ?? route.nodeUuid).toLowerCase()
+            const hostName = (hostMap.get(route.hostUuid) ?? route.hostUuid).toLowerCase()
+            return (
+                username.includes(query) ||
+                nodeName.includes(query) ||
+                hostName.includes(query) ||
+                String(route.externalPort).includes(query) ||
+                String(route.internalPort).includes(query)
+            )
+        })
+    }, [hostMap, nodeMap, routeNodeFilter, routeSearch, routes, userMap])
+
+    const handleSelectRouteNode = (value: string | null) => {
+        setNodeUuid(value)
+        setHostUuid(null)
+        setPortHoppingConfigUuid(null)
+        setAllowPublicInbound(false)
+        setSafetyConfirmed(false)
+
+        if (!value) {
+            setInboundUuid(null)
+            return
+        }
+        const node = nodes?.find((item) => item.uuid === value)
+        const nodeProfiles = profiles?.filter(
+            (profile) =>
+                profile.uuid === node?.configProfile.activeConfigProfileUuid ||
+                profile.uuid === node?.configProfile.activeSingBoxConfigProfileUuid
+        )
+        const inbounds =
+            nodeProfiles?.flatMap((profile) =>
+                profile.inbounds
+                    .filter((inbound) => inbound.port !== null)
+                    .map((inbound) => ({
+                        ...inbound,
+                        coreType: profile.coreType,
+                        profileUuid: profile.uuid
+                    }))
+            ) ?? []
+
+        if (inbounds.length === 1) {
+            setInboundUuid(inbounds[0].uuid)
+            setNetwork(getGostForwardNetwork(inbounds[0].type ?? '', inbounds[0].network))
+        } else {
+            setInboundUuid(null)
+        }
+    }
 
     const openSpeedModal = (speed?: SpeedLimit) => {
         setEditingSpeed(speed ?? null)
@@ -365,10 +492,37 @@ export function SpeedLimitsPage() {
         }
     }
 
+    const quickCreateDefaultHoppingPool = async () => {
+        if (!inboundUuid) return
+        try {
+            const created = await createHopping.mutateAsync({
+                variables: {
+                    configProfileInboundUuid: inboundUuid,
+                    poolStart: 20_000,
+                    poolEnd: 29_999,
+                    portsPerUser: 20,
+                    hopIntervalSeconds: 30,
+                    enabled: true
+                }
+            })
+            setPortHoppingConfigUuid(created.uuid)
+            notifications.show({
+                color: 'teal',
+                title: t('common.message.success'),
+                message: t('speed-limits.hopping.quick-created')
+            })
+        } catch (error) {
+            notifications.show({
+                color: 'red',
+                title: t('common.message.error'),
+                message: error instanceof Error ? error.message : String(error)
+            })
+        }
+    }
+
     const resetRouteForm = () => {
         setRouteUsers([])
         setRouteResults([])
-        setNodeUuid(null)
         setInboundUuid(null)
         setHostUuid(null)
         setSpeedLimitUuid(null)
@@ -377,11 +531,18 @@ export function SpeedLimitsPage() {
         setNetwork('tcp')
         setSafetyConfirmed(false)
         setAllowPublicInbound(false)
+        const initialNode =
+            routeNodeFilter ?? (nodes?.length === 1 ? nodes[0].uuid : null)
+        if (initialNode) {
+            handleSelectRouteNode(initialNode)
+        } else {
+            setNodeUuid(null)
+        }
     }
 
     const saveRoute = async () => {
         if (creatingRoutesRef.current) return
-        if (!gostTargetAddress || !safetyConfirmed) {
+        if (!gostTargetAddress || !effectiveSafetyConfirmed) {
             notifications.show({
                 color: 'red',
                 title: t('speed-limits.notifications.loopback-required-title'),
@@ -437,108 +598,16 @@ export function SpeedLimitsPage() {
         <Page title={t('speed-limits.title')}>
             <PageHeaderShared
                 actions={
-                    <Button onClick={() => openSpeedModal()}>
-                        {t('speed-limits.policies.new')}
-                    </Button>
-                }
-                icon={<TbGauge size={24} />}
-                title={t('speed-limits.title')}
-            />
-
-            <Alert color="orange" mb="lg" title={t('speed-limits.alerts.explicit-title')}>
-                {t('speed-limits.alerts.explicit-description')}
-            </Alert>
-
-            <Alert color="yellow" mb="lg" title={t('speed-limits.alerts.assignment-title')}>
-                {t('speed-limits.alerts.assignment-description')}
-            </Alert>
-
-            <SimpleGrid cols={{ base: 1, xl: 2 }} spacing="lg">
-                <Card withBorder>
-                    <Group justify="space-between" mb="md">
-                        <div>
-                            <Text fw={600}>{t('speed-limits.policies.title')}</Text>
-                            <Text c="dimmed" size="sm">
-                                {t('speed-limits.policies.description')}
-                            </Text>
-                        </div>
-                    </Group>
-                    <Table.ScrollContainer minWidth={620}>
-                        <Table striped withTableBorder>
-                            <Table.Thead>
-                                <Table.Tr>
-                                    <Table.Th>{t('common.field.name')}</Table.Th>
-                                    <Table.Th>{t('speed-limits.fields.download')}</Table.Th>
-                                    <Table.Th>{t('speed-limits.fields.upload')}</Table.Th>
-                                    <Table.Th>{t('common.field.status')}</Table.Th>
-                                    <Table.Th />
-                                </Table.Tr>
-                            </Table.Thead>
-                            <Table.Tbody>
-                                {speedLimits?.map((speed) => (
-                                    <Table.Tr
-                                        key={speed.uuid}
-                                        onDoubleClick={() => openSpeedModal(speed)}
-                                    >
-                                        <Table.Td>{speed.name}</Table.Td>
-                                        <Table.Td>
-                                            {formatRate(
-                                                speed.downloadBytesPerSecond,
-                                                t('speed-limits.common.unlimited')
-                                            )}
-                                        </Table.Td>
-                                        <Table.Td>
-                                            {formatRate(
-                                                speed.uploadBytesPerSecond,
-                                                t('speed-limits.common.unlimited')
-                                            )}
-                                        </Table.Td>
-                                        <Table.Td>
-                                            <Badge color={speed.enabled ? 'teal' : 'gray'}>
-                                                {speed.enabled
-                                                    ? t('speed-limits.common.enabled')
-                                                    : t('speed-limits.policies.unlimited-fallback')}
-                                            </Badge>
-                                        </Table.Td>
-                                        <Table.Td>
-                                            <Group gap="xs" justify="flex-end" wrap="nowrap">
-                                                <Button
-                                                    onClick={() => openSpeedModal(speed)}
-                                                    size="xs"
-                                                    variant="subtle"
-                                                >
-                                                    {t('common.action.edit')}
-                                                </Button>
-                                                <ActionIcon
-                                                    color="red"
-                                                    onClick={() =>
-                                                        deleteSpeed.mutate({
-                                                            route: { uuid: speed.uuid }
-                                                        })
-                                                    }
-                                                    variant="subtle"
-                                                >
-                                                    <TbTrash size={16} />
-                                                </ActionIcon>
-                                            </Group>
-                                        </Table.Td>
-                                    </Table.Tr>
-                                ))}
-                            </Table.Tbody>
-                        </Table>
-                    </Table.ScrollContainer>
-                </Card>
-
-                <Card withBorder>
-                    <Group justify="space-between" mb="md">
-                        <div>
-                            <Text fw={600}>{t('speed-limits.routes.title')}</Text>
-                            <Text c="dimmed" size="sm">
-                                {t('speed-limits.routes.description')}
-                            </Text>
-                        </div>
+                    <Group gap="xs">
                         <Button
-                            leftSection={<TbPlugConnected />}
+                            leftSection={<TbInfoCircle size={16} />}
+                            onClick={toggleHelp}
+                            variant={helpOpened ? 'light' : 'subtle'}
+                        >
+                            {t('speed-limits.help-toggle')}
+                        </Button>
+                        <Button
+                            leftSection={<TbPlugConnected size={16} />}
                             onClick={() => {
                                 resetRouteForm()
                                 routeModal.open()
@@ -547,220 +616,421 @@ export function SpeedLimitsPage() {
                             {t('speed-limits.routes.new')}
                         </Button>
                     </Group>
-                    <Table.ScrollContainer minWidth={980}>
-                        <Table striped withTableBorder>
-                            <Table.Thead>
-                                <Table.Tr>
-                                    <Table.Th>{t('speed-limits.routes.user-node')}</Table.Th>
-                                    <Table.Th>{t('speed-limits.fields.ports')}</Table.Th>
-                                    <Table.Th>{t('speed-limits.fields.policy')}</Table.Th>
-                                    <Table.Th>{t('speed-limits.fields.runtime')}</Table.Th>
-                                    <Table.Th>{t('speed-limits.common.enabled')}</Table.Th>
-                                    <Table.Th />
-                                </Table.Tr>
-                            </Table.Thead>
-                            <Table.Tbody>
-                                {routes?.map((route: UserRoute) => (
-                                    <Table.Tr key={route.uuid}>
-                                        <Table.Td>
-                                            <Text size="sm" fw={500}>
-                                                {userMap.get(route.userId) ??
-                                                    t('speed-limits.routes.user-fallback', {
-                                                        id: route.userId
-                                                    })}
-                                            </Text>
-                                            <Text c="dimmed" size="xs">
-                                                {nodeMap.get(route.nodeUuid) ?? route.nodeUuid} ·{' '}
-                                                {hostMap.get(route.hostUuid) ?? route.hostUuid}
-                                            </Text>
-                                        </Table.Td>
-                                        <Table.Td>
-                                            <Text size="sm">
-                                                :{route.externalPort} → {route.internalAddress}:
-                                                {route.internalPort}/{route.network}
-                                            </Text>
-                                            {route.hopStartPort !== null &&
-                                                route.hopEndPort !== null && (
-                                                    <Text c="dimmed" size="xs">
-                                                        {t('speed-limits.routes.hy2-hopping', {
-                                                            start: route.hopStartPort,
-                                                            end: route.hopEndPort
-                                                        })}
+                }
+                icon={<TbGauge size={24} />}
+                title={t('speed-limits.title')}
+            />
+
+            {helpOpened && (
+                <SimpleGrid cols={{ base: 1, lg: 2 }} mb="md" spacing="sm">
+                    <Alert color="orange" title={t('speed-limits.alerts.explicit-title')}>
+                        {t('speed-limits.alerts.explicit-description')}
+                    </Alert>
+                    <Alert color="yellow" title={t('speed-limits.alerts.assignment-title')}>
+                        {t('speed-limits.alerts.assignment-description')}
+                    </Alert>
+                </SimpleGrid>
+            )}
+
+            {activeRuntimeNodes.length > 0 && (
+                <Card mb="md" padding="sm" radius="md" withBorder>
+                    <Group gap="xs" wrap="wrap">
+                        <Text c="dimmed" fw={600} size="xs">
+                            {t('speed-limits.runtime.node-bar-title')}
+                        </Text>
+                        {activeRuntimeNodes.map((node) => (
+                            <NodeRuntimeChip
+                                key={node.uuid}
+                                nodeName={node.name}
+                                nodeUuid={node.uuid}
+                            />
+                        ))}
+                    </Group>
+                </Card>
+            )}
+
+            <Tabs
+                onChange={(value) =>
+                    value && setActiveTab(value as 'routes' | 'policies' | 'hopping')
+                }
+                value={activeTab}
+            >
+                <Tabs.List mb="md">
+                    <Tabs.Tab
+                        rightSection={
+                            <Badge color="teal" size="xs" variant="light">
+                                {routes?.length ?? 0}
+                            </Badge>
+                        }
+                        value="routes"
+                    >
+                        {t('speed-limits.routes.title')}
+                    </Tabs.Tab>
+                    <Tabs.Tab
+                        rightSection={
+                            <Badge color="blue" size="xs" variant="light">
+                                {speedLimits?.length ?? 0}
+                            </Badge>
+                        }
+                        value="policies"
+                    >
+                        {t('speed-limits.policies.title')}
+                    </Tabs.Tab>
+                    <Tabs.Tab
+                        rightSection={
+                            <Badge color="violet" size="xs" variant="light">
+                                {hoppingConfigs?.length ?? 0}
+                            </Badge>
+                        }
+                        value="hopping"
+                    >
+                        {t('speed-limits.hopping.title')}
+                    </Tabs.Tab>
+                </Tabs.List>
+
+                <Tabs.Panel value="routes">
+                    <Card withBorder>
+                        <Group justify="space-between" mb="md" wrap="wrap">
+                            <Group gap="xs" style={{ flex: 1 }} wrap="wrap">
+                                <TextInput
+                                    leftSection={<TbSearch size={15} />}
+                                    onChange={(event) => setRouteSearch(event.currentTarget.value)}
+                                    placeholder={t('speed-limits.routes.search-placeholder')}
+                                    style={{ minWidth: 220, flex: '1 1 240px', maxWidth: 360 }}
+                                    value={routeSearch}
+                                />
+                                <Select
+                                    clearable
+                                    data={
+                                        nodes?.map((node) => ({
+                                            label: node.name,
+                                            value: node.uuid
+                                        })) ?? []
+                                    }
+                                    onChange={setRouteNodeFilter}
+                                    placeholder={t('speed-limits.routes.filter-node')}
+                                    style={{ minWidth: 180 }}
+                                    value={routeNodeFilter}
+                                />
+                            </Group>
+                            <Text c="dimmed" size="xs">
+                                {t('speed-limits.routes.count-summary', {
+                                    shown: filteredRoutes.length,
+                                    total: routes?.length ?? 0
+                                })}
+                            </Text>
+                        </Group>
+                        <Table.ScrollContainer minWidth={780}>
+                            <Table striped withTableBorder>
+                                <Table.Thead>
+                                    <Table.Tr>
+                                        <Table.Th>{t('speed-limits.routes.user-node')}</Table.Th>
+                                        <Table.Th>{t('speed-limits.fields.ports')}</Table.Th>
+                                        <Table.Th>{t('speed-limits.fields.policy')}</Table.Th>
+                                        <Table.Th>{t('speed-limits.common.enabled')}</Table.Th>
+                                        <Table.Th />
+                                    </Table.Tr>
+                                </Table.Thead>
+                                <Table.Tbody>
+                                    {filteredRoutes.map((route: UserRoute) => (
+                                        <Table.Tr key={route.uuid}>
+                                            <Table.Td>
+                                                <Group gap="xs">
+                                                    <Text fw={600} size="sm">
+                                                        {userMap.get(route.userId) ??
+                                                            t('speed-limits.routes.user-fallback', {
+                                                                id: route.userId
+                                                            })}
                                                     </Text>
-                                                )}
-                                        </Table.Td>
-                                        <Table.Td>
-                                            <Select
-                                                allowDeselect
-                                                data={[
-                                                    {
-                                                        label: t('speed-limits.common.unlimited'),
-                                                        value: ''
-                                                    },
-                                                    ...(speedLimits?.map((speed) => ({
-                                                        label: speed.name,
-                                                        value: speed.uuid
-                                                    })) ?? [])
-                                                ]}
-                                                onChange={(value) =>
-                                                    updateRoute.mutate({
-                                                        variables: {
-                                                            uuid: route.uuid,
-                                                            speedLimitUuid: value || null
-                                                        }
-                                                    })
-                                                }
-                                                size="xs"
-                                                value={route.speedLimitUuid ?? ''}
-                                            />
-                                        </Table.Td>
-                                        <Table.Td>
-                                            <RuntimeBadge nodeUuid={route.nodeUuid} />
-                                        </Table.Td>
-                                        <Table.Td>
-                                            <Switch
-                                                checked={route.enabled}
-                                                onChange={(event) =>
-                                                    updateRoute.mutate({
-                                                        variables: {
-                                                            uuid: route.uuid,
-                                                            enabled: event.currentTarget.checked
-                                                        }
-                                                    })
-                                                }
-                                            />
-                                        </Table.Td>
-                                        <Table.Td>
-                                            <Group gap={2} justify="flex-end" wrap="nowrap">
-                                                <Button
-                                                    onClick={() => setEditingRoute(route)}
+                                                    {route.hopStartPort !== null && (
+                                                        <Badge
+                                                            color="violet"
+                                                            size="xs"
+                                                            variant="light"
+                                                        >
+                                                            HY2 Hopping
+                                                        </Badge>
+                                                    )}
+                                                </Group>
+                                                <Text c="dimmed" size="xs">
+                                                    {nodeMap.get(route.nodeUuid) ?? route.nodeUuid}{' '}
+                                                    ·{' '}
+                                                    {hostMap.get(route.hostUuid) ?? route.hostUuid}
+                                                </Text>
+                                            </Table.Td>
+                                            <Table.Td>
+                                                <Text ff="monospace" size="sm">
+                                                    :{route.externalPort} → {route.internalAddress}:
+                                                    {route.internalPort}/{route.network}
+                                                </Text>
+                                                {route.hopStartPort !== null &&
+                                                    route.hopEndPort !== null && (
+                                                        <Text c="violet" size="xs">
+                                                            {t('speed-limits.routes.hy2-hopping', {
+                                                                start: route.hopStartPort,
+                                                                end: route.hopEndPort
+                                                            })}
+                                                        </Text>
+                                                    )}
+                                            </Table.Td>
+                                            <Table.Td>
+                                                <Select
+                                                    allowDeselect
+                                                    data={[
+                                                        {
+                                                            label: t(
+                                                                'speed-limits.common.unlimited'
+                                                            ),
+                                                            value: ''
+                                                        },
+                                                        ...(speedLimits?.map((speed) => ({
+                                                            label: speed.name,
+                                                            value: speed.uuid
+                                                        })) ?? [])
+                                                    ]}
+                                                    onChange={(value) =>
+                                                        updateRoute.mutate({
+                                                            variables: {
+                                                                uuid: route.uuid,
+                                                                speedLimitUuid: value || null
+                                                            }
+                                                        })
+                                                    }
                                                     size="xs"
-                                                    variant="subtle"
-                                                >
-                                                    {t('common.action.edit')}
-                                                </Button>
-                                                <Tooltip
-                                                    label={t('speed-limits.routes.reallocate-port')}
-                                                >
-                                                    <ActionIcon
-                                                        onClick={() =>
-                                                            reallocatePort.mutate({
-                                                                route: { uuid: route.uuid }
-                                                            })
-                                                        }
+                                                    value={route.speedLimitUuid ?? ''}
+                                                />
+                                            </Table.Td>
+                                            <Table.Td>
+                                                <Switch
+                                                    checked={route.enabled}
+                                                    onChange={(event) =>
+                                                        updateRoute.mutate({
+                                                            variables: {
+                                                                uuid: route.uuid,
+                                                                enabled: event.currentTarget.checked
+                                                            }
+                                                        })
+                                                    }
+                                                />
+                                            </Table.Td>
+                                            <Table.Td>
+                                                <Group gap={2} justify="flex-end" wrap="nowrap">
+                                                    <Button
+                                                        onClick={() => setEditingRoute(route)}
+                                                        size="xs"
                                                         variant="subtle"
                                                     >
-                                                        <TbRefresh size={16} />
-                                                    </ActionIcon>
-                                                </Tooltip>
-                                                <Tooltip
-                                                    label={t(
-                                                        'speed-limits.routes.remove-and-restore'
-                                                    )}
-                                                >
+                                                        {t('common.action.edit')}
+                                                    </Button>
+                                                    <Tooltip
+                                                        label={t(
+                                                            'speed-limits.routes.reallocate-port'
+                                                        )}
+                                                    >
+                                                        <ActionIcon
+                                                            onClick={() =>
+                                                                reallocatePort.mutate({
+                                                                    route: { uuid: route.uuid }
+                                                                })
+                                                            }
+                                                            variant="subtle"
+                                                        >
+                                                            <TbRefresh size={16} />
+                                                        </ActionIcon>
+                                                    </Tooltip>
+                                                    <Tooltip
+                                                        label={t(
+                                                            'speed-limits.routes.remove-and-restore'
+                                                        )}
+                                                    >
+                                                        <ActionIcon
+                                                            color="red"
+                                                            onClick={() =>
+                                                                deleteRoute.mutate({
+                                                                    route: { uuid: route.uuid }
+                                                                })
+                                                            }
+                                                            variant="subtle"
+                                                        >
+                                                            <TbTrash size={16} />
+                                                        </ActionIcon>
+                                                    </Tooltip>
+                                                </Group>
+                                            </Table.Td>
+                                        </Table.Tr>
+                                    ))}
+                                </Table.Tbody>
+                            </Table>
+                        </Table.ScrollContainer>
+                    </Card>
+                </Tabs.Panel>
+
+                <Tabs.Panel value="policies">
+                    <Card withBorder>
+                        <Group justify="space-between" mb="md">
+                            <div>
+                                <Text fw={600}>{t('speed-limits.policies.title')}</Text>
+                                <Text c="dimmed" size="sm">
+                                    {t('speed-limits.policies.description')}
+                                </Text>
+                            </div>
+                            <Button onClick={() => openSpeedModal()}>
+                                {t('speed-limits.policies.new')}
+                            </Button>
+                        </Group>
+                        <Table.ScrollContainer minWidth={620}>
+                            <Table striped withTableBorder>
+                                <Table.Thead>
+                                    <Table.Tr>
+                                        <Table.Th>{t('common.field.name')}</Table.Th>
+                                        <Table.Th>{t('speed-limits.fields.download')}</Table.Th>
+                                        <Table.Th>{t('speed-limits.fields.upload')}</Table.Th>
+                                        <Table.Th>{t('common.field.status')}</Table.Th>
+                                        <Table.Th />
+                                    </Table.Tr>
+                                </Table.Thead>
+                                <Table.Tbody>
+                                    {speedLimits?.map((speed) => (
+                                        <Table.Tr
+                                            key={speed.uuid}
+                                            onDoubleClick={() => openSpeedModal(speed)}
+                                        >
+                                            <Table.Td>{speed.name}</Table.Td>
+                                            <Table.Td>
+                                                {formatRate(
+                                                    speed.downloadBytesPerSecond,
+                                                    t('speed-limits.common.unlimited')
+                                                )}
+                                            </Table.Td>
+                                            <Table.Td>
+                                                {formatRate(
+                                                    speed.uploadBytesPerSecond,
+                                                    t('speed-limits.common.unlimited')
+                                                )}
+                                            </Table.Td>
+                                            <Table.Td>
+                                                <Badge color={speed.enabled ? 'teal' : 'gray'}>
+                                                    {speed.enabled
+                                                        ? t('speed-limits.common.enabled')
+                                                        : t(
+                                                              'speed-limits.policies.unlimited-fallback'
+                                                          )}
+                                                </Badge>
+                                            </Table.Td>
+                                            <Table.Td>
+                                                <Group gap="xs" justify="flex-end" wrap="nowrap">
+                                                    <Button
+                                                        onClick={() => openSpeedModal(speed)}
+                                                        size="xs"
+                                                        variant="subtle"
+                                                    >
+                                                        {t('common.action.edit')}
+                                                    </Button>
                                                     <ActionIcon
                                                         color="red"
                                                         onClick={() =>
-                                                            deleteRoute.mutate({
-                                                                route: { uuid: route.uuid }
+                                                            deleteSpeed.mutate({
+                                                                route: { uuid: speed.uuid }
                                                             })
                                                         }
                                                         variant="subtle"
                                                     >
                                                         <TbTrash size={16} />
                                                     </ActionIcon>
-                                                </Tooltip>
-                                            </Group>
-                                        </Table.Td>
-                                    </Table.Tr>
-                                ))}
-                            </Table.Tbody>
-                        </Table>
-                    </Table.ScrollContainer>
-                </Card>
-            </SimpleGrid>
+                                                </Group>
+                                            </Table.Td>
+                                        </Table.Tr>
+                                    ))}
+                                </Table.Tbody>
+                            </Table>
+                        </Table.ScrollContainer>
+                    </Card>
+                </Tabs.Panel>
 
-            <Card mt="lg" withBorder>
-                <Group justify="space-between" mb="md">
-                    <div>
-                        <Text fw={600}>{t('speed-limits.hopping.title')}</Text>
-                        <Text c="dimmed" size="sm">
-                            {t('speed-limits.hopping.description')}
-                        </Text>
-                    </div>
-                    <Button onClick={() => openHoppingModal()}>
-                        {t('speed-limits.hopping.new')}
-                    </Button>
-                </Group>
-                <Alert color="blue" mb="md" title={t('speed-limits.hopping.ingress-title')}>
-                    {t('speed-limits.hopping.ingress-description')}
-                </Alert>
-                <Table.ScrollContainer minWidth={760}>
-                    <Table striped withTableBorder>
-                        <Table.Thead>
-                            <Table.Tr>
-                                <Table.Th>{t('speed-limits.hopping.inbound')}</Table.Th>
-                                <Table.Th>{t('speed-limits.hopping.pool')}</Table.Th>
-                                <Table.Th>{t('speed-limits.hopping.allocation')}</Table.Th>
-                                <Table.Th>{t('common.field.status')}</Table.Th>
-                                <Table.Th />
-                            </Table.Tr>
-                        </Table.Thead>
-                        <Table.Tbody>
-                            {hoppingConfigs?.map((config) => (
-                                <Table.Tr key={config.uuid}>
-                                    <Table.Td>
-                                        {hoppingInboundMap.get(config.configProfileInboundUuid) ??
-                                            config.configProfileInboundUuid}
-                                    </Table.Td>
-                                    <Table.Td>
-                                        {config.poolStart}–{config.poolEnd} UDP
-                                    </Table.Td>
-                                    <Table.Td>
-                                        {t('speed-limits.hopping.allocation-value', {
-                                            ports: config.portsPerUser,
-                                            seconds: config.hopIntervalSeconds
-                                        })}
-                                    </Table.Td>
-                                    <Table.Td>
-                                        <Badge color={config.enabled ? 'teal' : 'gray'}>
-                                            {config.enabled
-                                                ? t('speed-limits.common.enabled')
-                                                : t('speed-limits.common.disabled')}
-                                        </Badge>
-                                    </Table.Td>
-                                    <Table.Td>
-                                        <Group gap="xs" justify="flex-end" wrap="nowrap">
-                                            <Button
-                                                onClick={() => openHoppingModal(config)}
-                                                size="xs"
-                                                variant="subtle"
-                                            >
-                                                {t('common.action.edit')}
-                                            </Button>
-                                            <Tooltip
-                                                label={t('speed-limits.hopping.delete-tooltip')}
-                                            >
-                                                <ActionIcon
-                                                    color="red"
-                                                    onClick={() =>
-                                                        deleteHopping.mutate({
-                                                            route: { uuid: config.uuid }
-                                                        })
-                                                    }
-                                                    variant="subtle"
-                                                >
-                                                    <TbTrash size={16} />
-                                                </ActionIcon>
-                                            </Tooltip>
-                                        </Group>
-                                    </Table.Td>
-                                </Table.Tr>
-                            ))}
-                        </Table.Tbody>
-                    </Table>
-                </Table.ScrollContainer>
-            </Card>
+                <Tabs.Panel value="hopping">
+                    <Card withBorder>
+                        <Group justify="space-between" mb="md">
+                            <div>
+                                <Text fw={600}>{t('speed-limits.hopping.title')}</Text>
+                                <Text c="dimmed" size="sm">
+                                    {t('speed-limits.hopping.description')}
+                                </Text>
+                            </div>
+                            <Button onClick={() => openHoppingModal()}>
+                                {t('speed-limits.hopping.new')}
+                            </Button>
+                        </Group>
+                        <Table.ScrollContainer minWidth={720}>
+                            <Table striped withTableBorder>
+                                <Table.Thead>
+                                    <Table.Tr>
+                                        <Table.Th>{t('speed-limits.hopping.inbound')}</Table.Th>
+                                        <Table.Th>{t('speed-limits.hopping.pool')}</Table.Th>
+                                        <Table.Th>{t('speed-limits.hopping.allocation')}</Table.Th>
+                                        <Table.Th>{t('common.field.status')}</Table.Th>
+                                        <Table.Th />
+                                    </Table.Tr>
+                                </Table.Thead>
+                                <Table.Tbody>
+                                    {hoppingConfigs?.map((config) => (
+                                        <Table.Tr key={config.uuid}>
+                                            <Table.Td>
+                                                {hoppingInboundMap.get(
+                                                    config.configProfileInboundUuid
+                                                ) ?? config.configProfileInboundUuid}
+                                            </Table.Td>
+                                            <Table.Td>
+                                                {config.poolStart}–{config.poolEnd} UDP
+                                            </Table.Td>
+                                            <Table.Td>
+                                                {t('speed-limits.hopping.allocation-value', {
+                                                    ports: config.portsPerUser,
+                                                    seconds: config.hopIntervalSeconds
+                                                })}
+                                            </Table.Td>
+                                            <Table.Td>
+                                                <Badge color={config.enabled ? 'teal' : 'gray'}>
+                                                    {config.enabled
+                                                        ? t('speed-limits.common.enabled')
+                                                        : t('speed-limits.common.disabled')}
+                                                </Badge>
+                                            </Table.Td>
+                                            <Table.Td>
+                                                <Group gap="xs" justify="flex-end" wrap="nowrap">
+                                                    <Button
+                                                        onClick={() => openHoppingModal(config)}
+                                                        size="xs"
+                                                        variant="subtle"
+                                                    >
+                                                        {t('common.action.edit')}
+                                                    </Button>
+                                                    <Tooltip
+                                                        label={t(
+                                                            'speed-limits.hopping.delete-tooltip'
+                                                        )}
+                                                    >
+                                                        <ActionIcon
+                                                            color="red"
+                                                            onClick={() =>
+                                                                deleteHopping.mutate({
+                                                                    route: { uuid: config.uuid }
+                                                                })
+                                                            }
+                                                            variant="subtle"
+                                                        >
+                                                            <TbTrash size={16} />
+                                                        </ActionIcon>
+                                                    </Tooltip>
+                                                </Group>
+                                            </Table.Td>
+                                        </Table.Tr>
+                                    ))}
+                                </Table.Tbody>
+                            </Table>
+                        </Table.ScrollContainer>
+                    </Card>
+                </Tabs.Panel>
+            </Tabs>
 
             {editingRoute && (
                 <EditUserRouteModal
@@ -839,7 +1109,7 @@ export function SpeedLimitsPage() {
             >
                 <Stack>
                     <Fieldset disabled={creatingRoutes} variant="unstyled">
-                        <Stack>
+                        <Stack gap="sm">
                             <RouteUserSelect
                                 disabled={creatingRoutes}
                                 onChange={(users) => {
@@ -853,45 +1123,60 @@ export function SpeedLimitsPage() {
                                     {t('speed-limits.batch.automatic-ports')}
                                 </Alert>
                             )}
-                            <Select
-                                data={
-                                    nodes?.map((node) => ({
-                                        label: node.name,
-                                        value: node.uuid
-                                    })) ?? []
-                                }
-                                label={t('speed-limits.fields.node')}
-                                onChange={(value) => {
-                                    setNodeUuid(value)
-                                    setInboundUuid(null)
-                                    setHostUuid(null)
-                                    setPortHoppingConfigUuid(null)
-                                    setAllowPublicInbound(false)
-                                    setSafetyConfirmed(false)
-                                }}
-                                required
-                                searchable
-                                value={nodeUuid}
-                            />
-                            <Select
-                                data={inboundOptions}
-                                label={t('speed-limits.fields.proxy-core-inbound')}
-                                onChange={(value) => {
-                                    setInboundUuid(value)
-                                    setHostUuid(null)
-                                    setPortHoppingConfigUuid(null)
-                                    setAllowPublicInbound(false)
-                                    setSafetyConfirmed(false)
-                                    const inbound = selectedNodeInbounds.find(
-                                        (item) => item.uuid === value
-                                    )
-                                    setNetwork(
-                                        getGostForwardNetwork(inbound?.type ?? '', inbound?.network)
-                                    )
-                                }}
-                                required
-                                value={inboundUuid}
-                            />
+                            <SimpleGrid cols={{ base: 1, sm: 2 }}>
+                                <Select
+                                    data={
+                                        nodes?.map((node) => ({
+                                            label: node.name,
+                                            value: node.uuid
+                                        })) ?? []
+                                    }
+                                    label={t('speed-limits.fields.node')}
+                                    onChange={handleSelectRouteNode}
+                                    required
+                                    searchable
+                                    value={nodeUuid}
+                                />
+                                <Select
+                                    data={inboundOptions}
+                                    label={
+                                        <Group gap={6}>
+                                            <span>{t('speed-limits.fields.proxy-core-inbound')}</span>
+                                            {selectedInbound && (
+                                                <Badge color="gray" size="xs" variant="light">
+                                                    {network.toUpperCase()}
+                                                </Badge>
+                                            )}
+                                        </Group>
+                                    }
+                                    onChange={(value) => {
+                                        setInboundUuid(value)
+                                        setHostUuid(null)
+                                        setPortHoppingConfigUuid(null)
+                                        setAllowPublicInbound(false)
+                                        setSafetyConfirmed(false)
+                                        const inbound = selectedNodeInbounds.find(
+                                            (item) => item.uuid === value
+                                        )
+                                        setNetwork(
+                                            getGostForwardNetwork(
+                                                inbound?.type ?? '',
+                                                inbound?.network
+                                            )
+                                        )
+                                    }}
+                                    required
+                                    value={inboundUuid}
+                                />
+                            </SimpleGrid>
+
+                            {selectedInbound && inboundIsLoopback && (
+                                <Badge color="teal" variant="light">
+                                    {t('speed-limits.routes.loopback-ready-badge', {
+                                        address: String(internalAddress)
+                                    })}
+                                </Badge>
+                            )}
                             {selectedInbound &&
                                 !inboundIsLoopback &&
                                 !publicCompatibilityAvailable && (
@@ -900,93 +1185,98 @@ export function SpeedLimitsPage() {
                                     </Alert>
                                 )}
                             {publicCompatibilityAvailable && (
-                                <Stack gap="xs">
-                                    <Switch
-                                        checked={allowPublicInbound}
-                                        label={t('speed-limits.routes.public-compatibility')}
-                                        onChange={(event) => {
-                                            setAllowPublicInbound(event.currentTarget.checked)
-                                            setSafetyConfirmed(false)
-                                        }}
-                                    />
-                                    <Alert color="yellow">
-                                        {t('speed-limits.routes.public-compatibility-warning')}
-                                    </Alert>
-                                </Stack>
+                                <Alert color="yellow">
+                                    <Stack gap="xs">
+                                        <Switch
+                                            checked={allowPublicInbound && safetyConfirmed}
+                                            label={t(
+                                                'speed-limits.routes.public-compatibility-one-step'
+                                            )}
+                                            onChange={(event) => {
+                                                const checked = event.currentTarget.checked
+                                                setAllowPublicInbound(checked)
+                                                setSafetyConfirmed(checked)
+                                            }}
+                                        />
+                                        <Text c="dimmed" size="xs">
+                                            {t('speed-limits.routes.public-compatibility-warning')}
+                                        </Text>
+                                    </Stack>
+                                </Alert>
                             )}
-                            <Select
-                                data={hostOptions}
-                                disabled={!inboundUuid}
-                                label={t('speed-limits.fields.host')}
-                                onChange={setHostUuid}
-                                required
-                                searchable
-                                value={hostUuid}
-                            />
-                            <Select
-                                clearable
-                                data={
-                                    speedLimits?.map((speed) => ({
-                                        label: speed.name,
-                                        value: speed.uuid
-                                    })) ?? []
-                                }
-                                label={t('speed-limits.fields.speed-policy')}
-                                onChange={setSpeedLimitUuid}
-                                placeholder={t('speed-limits.common.unlimited')}
-                                value={speedLimitUuid}
-                            />
-                            <Select
-                                clearable
-                                data={routeHoppingOptions}
-                                description={
-                                    routeHoppingOptions.length > 0
-                                        ? t('speed-limits.routes.hopping-available-description')
-                                        : t('speed-limits.routes.hopping-unavailable-description')
-                                }
-                                disabled={routeHoppingOptions.length === 0}
-                                label={t('speed-limits.hopping.title')}
-                                onChange={setPortHoppingConfigUuid}
-                                placeholder={t('speed-limits.routes.canonical-port-only')}
-                                value={portHoppingConfigUuid}
-                            />
-                            <SimpleGrid cols={2}>
+
+                            <SimpleGrid cols={{ base: 1, sm: 2 }}>
                                 <Select
-                                    data={[
-                                        { label: 'TCP', value: 'tcp' },
-                                        { label: 'UDP', value: 'udp' },
-                                        { label: 'TCP + UDP', value: 'tcp,udp' }
-                                    ]}
-                                    description={t('speed-limits.routes.network-derived')}
-                                    disabled
-                                    label={t('speed-limits.fields.forward-network')}
-                                    value={network}
+                                    data={hostOptions}
+                                    disabled={!inboundUuid}
+                                    label={t('speed-limits.fields.host')}
+                                    onChange={setHostUuid}
+                                    required
+                                    searchable
+                                    value={hostUuid}
                                 />
-                                <NumberInput
-                                    disabled={routeUsers.length > 1}
-                                    label={t('speed-limits.fields.external-port')}
-                                    max={65535}
-                                    min={1}
-                                    onChange={setExternalPort}
-                                    placeholder={t('speed-limits.routes.automatic-port')}
-                                    value={externalPort}
+                                <Select
+                                    clearable
+                                    data={
+                                        speedLimits?.map((speed) => ({
+                                            label: speed.name,
+                                            value: speed.uuid
+                                        })) ?? []
+                                    }
+                                    label={t('speed-limits.fields.speed-policy')}
+                                    onChange={setSpeedLimitUuid}
+                                    placeholder={t('speed-limits.common.unlimited')}
+                                    value={speedLimitUuid}
                                 />
                             </SimpleGrid>
-                            <Checkbox
-                                checked={safetyConfirmed}
-                                label={t(
-                                    usePublicCompatibility
-                                        ? 'speed-limits.routes.public-compatibility-confirmation'
-                                        : 'speed-limits.routes.safety-confirmation'
-                                )}
-                                onChange={(event) =>
-                                    setSafetyConfirmed(event.currentTarget.checked)
-                                }
+
+                            {(routeHoppingOptions.length > 0 || isSingBoxHy2Inbound) && (
+                                <Stack gap="xs">
+                                    <Select
+                                        clearable
+                                        data={routeHoppingOptions}
+                                        description={
+                                            routeHoppingOptions.length > 0
+                                                ? t(
+                                                      'speed-limits.routes.hopping-available-description'
+                                                  )
+                                                : t(
+                                                      'speed-limits.routes.hopping-unavailable-description'
+                                                  )
+                                        }
+                                        disabled={routeHoppingOptions.length === 0}
+                                        label={t('speed-limits.hopping.title')}
+                                        onChange={setPortHoppingConfigUuid}
+                                        placeholder={t('speed-limits.routes.canonical-port-only')}
+                                        value={portHoppingConfigUuid}
+                                    />
+                                    {isSingBoxHy2Inbound && routeHoppingOptions.length === 0 && (
+                                        <Button
+                                            leftSection={<TbBolt size={15} />}
+                                            loading={createHopping.isPending}
+                                            onClick={() => void quickCreateDefaultHoppingPool()}
+                                            size="xs"
+                                            variant="light"
+                                        >
+                                            {t('speed-limits.hopping.quick-create-default')}
+                                        </Button>
+                                    )}
+                                </Stack>
+                            )}
+
+                            <NumberInput
+                                disabled={routeUsers.length > 1}
+                                label={t('speed-limits.fields.external-port')}
+                                max={65535}
+                                min={1}
+                                onChange={setExternalPort}
+                                placeholder={t('speed-limits.routes.automatic-port')}
+                                value={externalPort}
                             />
                         </Stack>
                     </Fieldset>
                     {routeResults.length > 0 && (
-                        <Stack gap="xs" aria-live="polite" role="status">
+                        <Stack aria-live="polite" gap="xs" role="status">
                             <Text fw={600} size="sm">
                                 {t('speed-limits.batch.progress', {
                                     completed: routeSuccessCount + routeFailureCount,

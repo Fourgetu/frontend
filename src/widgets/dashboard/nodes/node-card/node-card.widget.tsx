@@ -118,9 +118,13 @@ export const NodeCardWidget = memo((props: IProps) => {
                   node.runtimeHealth.gost.status
               ].includes('running')
             : node.xrayUptime !== 0)
+    const singBoxProfileUuid = (
+        node.configProfile as { activeSingBoxConfigProfileUuid?: string | null }
+    ).activeSingBoxConfigProfileUuid
+    const hasActiveProfile =
+        node.configProfile.activeConfigProfileUuid !== null || Boolean(singBoxProfileUuid)
     const isConfigMissing =
-        node.configProfile.activeConfigProfileUuid === null ||
-        node.configProfile.activeInbounds.length === 0
+        !hasActiveProfile || node.configProfile.activeInbounds.length === 0
     const { backgroundColor, borderColor, boxShadow } = getNodeColors(node)
     const progressColor = getProgressColor(percentage, fallbackProgress)
 

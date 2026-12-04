@@ -14,2565 +14,2641 @@
         "cipher-change": "更改加密方法后，需要重新生成长度匹配的服务端密钥。",
         "generate-key": "生成服务端密钥"
     },
-  "constants": {
-    "home": "首页",
-    "hosts": "主机",
-    "nodes": "节点",
-    "nodes-statistics": "统计数据",
-    "nodes-metrics": "指标",
-    "users": "用户",
-    "overview": "概述",
-    "management": "管理",
-    "subscription-settings": "订阅设置",
-    "templates": "模板",
-    "subscription": "订阅",
-    "subscription-page": "订阅页面",
-    "config-profiles": "配置文件",
-    "internal-squads": "内部分组",
-    "external-squads": "外部分组",
-    "infra-billing": "网络供应商计费",
-    "hwid-inspector": "HWID 视图",
-    "tools": "工具",
-    "srh-inspector": "SRH 检查",
-    "response-rules": "请求订阅的应用",
-    "remnawave-settings": "Remnawave 设置",
-    "node-plugins": "插件",
-    "quick-open": "快捷方式",
-    "tb-reports": "Torrent 屏蔽报告",
-    "sessions-explorer": "会话管理器",
-    "http-stats": "HTTP 状态",
-    "quick-launcher": "开始菜单"
-  },
-  "common": {
-    "action": {
-      "actions": "操作",
-      "add": "添加",
-      "add-users": "添加用户",
-      "bulk-actions": "批量操作",
-      "bulk-edit": "批量编辑",
-      "cancel": "取消",
-      "change": "更改",
-      "clear": "清除",
-      "clear-selection": "清除选择",
-      "clone": "克隆",
-      "close": "关闭",
-      "confirm-action": "确认操作",
-      "continue": "继续",
-      "copy": "复制",
-      "copy-link": "复制链接",
-      "copy-uuid": "复制 UUID",
-      "create": "创建",
-      "delete": "删除",
-      "disable": "禁用",
-      "documentation": "文档",
-      "download": "下载",
-      "edit": "编辑",
-      "enable": "启用",
-      "load-from-github": "从 GitHub 加载",
-      "more-actions": "更多操作",
-      "next": "下一步",
-      "open": "打开",
-      "paste": "粘贴",
-      "paste-default": "粘贴默认值",
-      "refresh": "刷新",
-      "remove": "删除",
-      "remove-users": "删除用户",
-      "rename": "重命名",
-      "reset": "重置",
-      "reset-traffic": "重置流量",
-      "save": "保存",
-      "search": "搜索",
-      "select": "选择",
-      "select-all": "全选",
-      "try-again": "重试",
-      "update": "更新",
-      "view": "查看"
-    },
-    "field": {
-      "active-sessions": "活跃会话",
-      "address": "地址",
-      "all": "全部",
-      "billing-node": "计费节点",
-      "color": "颜色",
-      "created-at": "创建时间",
-      "creation": "创建",
-      "description": "备注",
-      "first-connected-at": "首次连接时间",
-      "inbounds": "入站",
-      "inbounds-hosts": "入站 & 主机",
-      "interface": "接口",
-      "internal-squads": "内部分组",
-      "ip-address": "IP 地址",
-      "ip-addresses": "IP 地址",
-      "logo-url": "Logo 网址链接",
-      "name": "名称",
-      "os-version": "操作系统版本",
-      "password": "密码",
-      "platform": "平台",
-      "port": "端口",
-      "request-at": "请求时间",
-      "shared-lists": "共享列表",
-      "status": "状态",
-      "subscription-request-history": "订阅请求历史",
-      "subscription-url": "订阅 URL",
-      "svg-icon": "SVG 图标",
-      "system": "系统",
-      "tag": "标签",
-      "tags": "标签",
-      "untagged": "无标签",
-      "today": "今天",
-      "total": "总计",
-      "total-traffic": "流量总计",
-      "updated-at": "更新时间",
-      "usage-stats": "流量使用统计",
-      "user-agent": "User Agent",
-      "user-status": "用户状态",
-      "username": "用户名"
-    },
-    "message": {
-      "click-to-see-all": "点击查看全部",
-      "configured": "已配置",
-      "confirm-action-description": "您确定要执行此操作吗？此操作不能撤消。",
-      "copied": "已复制",
-      "error": "错误",
-      "event-sent": "发送事件",
-      "invalid-json": "无效的 JSON",
-      "last-error-message": "最后的错误消息",
-      "loading": "正在加载",
-      "no-config-profiles-available": "暂无可用配置文件",
-      "no-data-available": "无可用数据",
-      "no-data-available-for-the-selected-period": "所选时段无可用数据",
-      "no-inbound-selected": "未选择入站配置",
-      "no-profile-selected": "未选择配置文件",
-      "no-profiles-or-inbounds-found": "未找到配置文件或入站配置",
-      "not-set": "未设置",
-      "nothing-found": "未找到",
-      "operation-completed": "操作已完成",
-      "overdue": "已过期",
-      "processing": "处理中",
-      "search-profiles-or-inbounds": "搜索配置文件或入站配置……",
-      "selected": "已选 {{count}} 项",
-      "success": "成功",
-      "warning": "警告"
-    }
-  },
-  "bandwidth-metrics": {
-    "current-year": "今年",
-    "from-last-year": "对比去年",
-    "calendar-month": "日历月",
-    "last-30-days": "最近 30 天",
-    "from-last-month": "对比上月",
-    "last-7-days": "最近 7 天",
-    "from-last-week": "对比上周",
-    "from-yesterday": "对比昨日"
-  },
-  "online-metrics": {
-    "never-online": "从未在线",
-    "online-this-week": "最近一周上线",
-    "online-today": "今天在线过",
-    "online-now": "当前在线用户"
-  },
-  "simple-metrics": {
-    "ram-usage": "内存使用率",
-    "total-online-on-nodes": "所有节点在线用户总数"
-  },
-  "config-editor-actions": {
-    "feature": {
-      "format": "格式化",
-      "failed-to-save-invalid-json": "保存失败，无效的 JSON。",
-      "save-anyway": "仍然保存",
-      "save-anyway-description": "您确定要保存无效的 Xray 配置吗？ 此操作可能导致意外问题。请您清楚自己在做什么。",
-      "tools": "工具",
-      "copy-all-content": "复制全部内容",
-      "cut-selection": "剪切选中项",
-      "paste-from-clipboard": "从剪切板中粘贴",
-      "generate-keypair": "生成密钥"
-    }
-  },
-  "protocol-presets": {
-    "title": "快速添加协议",
-    "quick-add": "快速添加协议",
-    "intro": "生成符合 Remnawave 原生结构的 Inbound，先在这里预览，再插入当前编辑器。不会自动保存。",
-    "tls-settings": "TLS 设置",
-    "tls-settings-help": "仅 TLS 模板需要；路径必须在 Remnawave 容器内真实存在。",
-    "domain": "域名 / SNI",
-    "reality-settings": "REALITY 目标与 SNI",
-    "reality-settings-help": "仅用于新生成的 REALITY Inbound，不需要 TLS 证书。",
-    "reality-target-domain": "REALITY 目标域名",
-    "reality-target-port": "REALITY 目标端口",
-    "reality-target": "REALITY 目标",
-    "server-name": "Server Name / SNI",
-    "certificate-file": "证书文件",
-    "key-file": "私钥文件",
-    "invalid-domain": "请输入不含协议和路径的有效域名。",
-    "invalid-port": "请输入 1 到 65535 之间的端口。",
-    "required-field": "TLS 模板必须填写此字段。",
-    "available-presets": "协议模板",
-    "add-all-recommended": "一键添加全部推荐",
-    "recommended": "推荐",
-    "unsupported": "暂不支持",
-    "needs-domain": "需要域名",
-    "no-domain-required": "无需域名",
-    "needs-certificate": "需要 TLS 证书",
-    "no-certificate-required": "无需证书",
-    "preview-this-preset": "预览此模板",
-    "configuration-preview": "配置预览",
-    "will-add-count": "将新增 {{count}} 个 Inbound",
-    "protocol": "协议",
-    "tag": "Tag",
-    "port": "端口",
-    "transport": "传输方式",
-    "security": "安全方式",
-    "confirm-add": "添加到编辑器",
-    "invalid-current-config": "添加模板前，当前编辑器内容必须是有效的 JSON 对象。",
-    "generation-successful": "协议生成成功",
-    "generation-failed": "协议生成失败。",
-    "added-count": "已向编辑器添加 {{count}} 个 Inbound，请检查并在确认后保存。",
-    "compatibility-updated": "已应用 REALITY 兼容设置，请检查并在确认后保存。",
-    "vmess-compatibility": "Remnawave backend 3.4.x 不管理 VMess Inbound，也不能生成 VMess Host/订阅。此卡片用于显示后续规划，但已禁用生成，避免保存一个实际不可用的 Profile。",
-    "reality-min-client-version": "REALITY 最低客户端版本",
-    "reality-compatibility-help": "新生成 REALITY 服务端 Inbound 使用的当前兼容策略。",
-    "compatibility-compatible": "兼容 Mihomo + Sing-box（推荐）",
-    "compatibility-mihomo": "Mihomo 兼容",
-    "compatibility-xray": "Xray 原生安全默认",
-    "compatibility-unrestricted": "不限制版本",
-    "reality-warning-mihomo": "此设置可能兼容 Mihomo，但上报 1.8.1 的当前 Sing-box REALITY 客户端可能被拒绝。",
-    "reality-warning-xray": "当前 Mihomo/OpenClash 和 Sing-box REALITY 客户端可能会被这个 Xray 原生最低版本拒绝。",
-    "reality-warning-unrestricted": "不限制版本可以最大化兼容性，但移除了显式的服务端版本下限，请结合安全策略审核。",
-    "reality-missing-version-warning": "此已有 REALITY Inbound 未显式设置 minClientVer。Xray-core 26.7.11+ 可能使用更高默认值，导致当前 Mihomo/OpenClash 或 Sing-box 客户端无法连接。",
-    "apply-compatibility-setting": "应用兼容设置（1.8.1）",
-    "description": {
-      "vless-reality-vision": "主力 TCP 方案，带 Vision flow，并自动生成 X25519 密钥对。",
-      "vless-reality-grpc": "Reality 的 gRPC 方案，随机生成 serviceName，不带 Vision flow。",
-      "trojan-tcp-tls": "经典 Trojan TCP TLS，使用已挂载到容器中的证书文件。",
-      "vmess-ws-tls": "适用于 CDN 场景的 WebSocket TLS 方案。",
-      "hysteria2": "QUIC/HTTP3 传输，使用 h3 ALPN，并随机生成 Salamander 混淆密码。",
-      "mixed": "SOCKS 与 HTTP 组合监听器，不生成标准客户端分享链接。"
-    }
-  },
-  "quick-deploy": {
-    "title": "一键搭建节点",
-    "steps": {
-      "node": "1. 选择节点和配置文件",
-      "protocols": "2. 选择协议",
-      "parameters": "3. 填写运行参数",
-      "preview": "4. 部署预览"
-    },
-    "node": "节点",
-    "select-node": "选择节点",
-    "online": "在线",
-    "offline": "离线",
-    "current-profile": "当前 Config Profile",
-    "no-profile": "未配置 Profile",
-    "config-profile": "Config Profile",
-    "select-profile": "选择 Config Profile",
-    "node-has-no-profile": "此节点没有活动 Config Profile，部署时会分配所选 Profile。",
-    "profile-switch-warning": "选择另一个 Profile 会替换该节点当前的 Inbound 选择；不同 Profile 的 Inbound 不能同时启用。",
-    "profile-switch-preview": "本次部署会把节点切换到另一个 Config Profile，旧 Profile 的 Inbound 无法跨 Profile 保留。",
-    "select-all-recommended": "全选推荐协议",
-    "available": "可用",
-    "unsupported": "暂不支持",
-    "vmess-disabled": "VMess WebSocket TLS 继续禁用，因为 Remnawave backend 3.4.x 尚未完整管理其 Host 和订阅输出。",
-    "host-address": "公网 Host 地址 / 域名",
-    "create-optional-hosts": "为工具型协议创建 Host",
-    "create-optional-hosts-description": "Mixed 默认不创建订阅 Host；仅在确实需要时启用。",
-    "server-description": "服务器说明",
-    "reality-settings": "Reality 设置",
-    "reality-target-domain": "REALITY 目标域名",
-    "reality-target-port": "REALITY 目标端口",
-    "server-name": "Server Name / SNI",
-    "reality-min-client-version": "REALITY 最低客户端版本",
-    "compatibility-compatible": "兼容 Mihomo + Sing-box（推荐）",
-    "compatibility-mihomo": "Mihomo 兼容",
-    "compatibility-xray": "Xray 原生安全默认",
-    "compatibility-unrestricted": "不限制版本",
-    "reality-compatibility-help": "只写入 REALITY 服务端 Inbound，不会复制到客户端 outbound。",
-    "reality-warning-mihomo": "此设置可能兼容 Mihomo，但上报 1.8.1 的当前 Sing-box REALITY 客户端可能被拒绝。",
-    "reality-warning-xray": "当前 Mihomo/OpenClash 和 Sing-box REALITY 客户端可能会被这个 Xray 原生最低版本拒绝。",
-    "reality-warning-unrestricted": "不限制版本可以最大化兼容性，但移除了显式的服务端版本下限，请结合安全策略审核。",
-    "apply-existing-reality-compatibility": "将 1.8.1 应用到选中的已有 REALITY Inbound",
-    "existing-reality-missing-version": "已有 REALITY Inbound 未显式设置 minClientVer：{{tags}}。除非勾选兼容更新选项，否则不会修改。",
-    "preview-reality-compatibility": "新建 REALITY 服务端 Inbound 将使用 minClientVer {{version}}。这是当前兼容策略，不代表对未来客户端永久承诺。",
-    "current-reality-compatibility": "当前客户端兼容性：Mihomo {{mihomo}}，Sing-box {{singbox}}。",
-    "compatible": "兼容",
-    "may-not-connect": "可能无法连接",
-    "tls-settings": "TLS 设置",
-    "domain": "域名 / SNI",
-    "certificate-file": "Remnawave 容器内证书文件",
-    "key-file": "Remnawave 容器内私钥文件",
-    "certificate-source": "证书来源",
-    "panel-certificate": "面板证书",
-    "custom-certificate": "自定义证书路径",
-    "panel-certificate-help": "面板证书会在 sing-box 启动前通过受保护链路同步到 Node。请在上方填写客户端 SNI / 域名。",
-    "panel-certificate-unavailable": "面板证书不可用。",
-    "generate-preview": "生成预览",
-    "generation-failed": "无法生成部署预览",
-    "deployment-failed": "部署失败",
-    "profile-changed": "Config Profile 已变化",
-    "review-refreshed-preview": "预览后检测到其他修改。本次没有写入，请检查刷新后的方案并再次确认。",
-    "preview-summary": "将新增 {{inbounds}} 个 Inbound，并创建 {{hosts}} 个 Host；匹配的已有资源会跳过。",
-    "protocol": "协议",
-    "port": "端口",
-    "transport": "传输方式",
-    "security": "安全方式",
-    "domain-or-sni": "Server Name / SNI",
-    "create": "创建",
-    "skip-existing": "已存在 · 跳过",
-    "skip-optional": "可选 · 跳过",
-    "no-runtime-ack-warning": "Remnawave 会把节点配置更新加入队列，但没有可靠的 Xray runtime ACK。结果只能确认关联已保存和节点当前在线状态，不能确认节点端 Xray 已成功解析配置。",
-    "confirm-deploy": "确认部署",
-    "back": "返回",
-    "status": {
-      "success": "成功",
-      "failed": "失败",
-      "skipped": "已跳过",
-      "pending": "等待中",
-      "unconfirmed": "无法确认"
-    },
-    "outcome": {
-      "success": "部署步骤已完成",
-      "partial": "部署部分完成",
-      "failed": "部署已停止",
-      "review-required": "需要重新检查"
-    },
-    "result-help": "已成功的资源会保留，可以使用相同选项安全重试。",
-    "result": {
-      "profile": "Config Profile 更新",
-      "node-inbounds": "节点 Inbound 启用",
-      "host": "Host",
-      "node-apply": "节点配置应用",
-      "rollback": "回滚"
-    },
-    "squad-phase-warning": "Phase 2A 不修改 Internal Squad 或用户。只有通过现有 Squad 流程授权这些 Inbound 后，新 Host 才会出现在相应用户的订阅中。"
-  },
-  "relay": {
-    "title": "一键中转",
-    "steps": {
-      "node": "入口 Node",
-      "inbound": "入口 Inbound",
-      "target": "落地 URI",
-      "preview": "预览",
-      "result": "结果"
-    },
-    "select-entry-node": "选择接收客户端流量的入口 Node",
-    "node": "入口 Node",
-    "select-node": "选择入口 Node",
-    "online": "在线",
-    "offline": "离线",
-    "config-profile": "Config Profile",
-    "no-profile": "没有活动 Config Profile",
-    "node-has-no-profile": "此 Node 没有活动 Config Profile，必须先分配 Profile 才能部署中转。",
-    "select-entry-inbound": "选择一个活动 Inbound",
-    "entry-inbound": "入口 Inbound",
-    "select-inbound": "选择活动 Inbound",
-    "no-active-inbounds": "此 Node 当前 Config Profile 没有活动 Inbound。",
-    "paste-target": "粘贴落地节点 URI",
-    "target-uri": "落地节点 URI",
-    "supported-protocols": "支持：VLESS、VMess、Trojan、Shadowsocks、SOCKS、HTTP/HTTPS 代理；Shadowsocks plugin 会明确拒绝。",
-    "parse-error": "落地 URI 无法解析。",
-    "parsed-target": "已解析的落地目标",
-    "credentials-hidden": "预览会隐藏 UUID、用户名和密码，且不会把它们写入日志。",
-    "preview": "中转部署预览",
-    "preview-chain": "客户端 → 入口 Node → 入口 Inbound → Relay Outbound → 落地节点 → Internet",
-    "outbound": "Relay Outbound",
-    "routing-rule": "Routing Rule",
-    "runtime-warning": "Config Profile PATCH 会复用现有 Node reload 队列，但面板无法确认 Xray 已接受新的运行时配置。",
-    "generate-preview": "生成预览",
-    "preview-failed": "无法生成中转预览",
-    "deploy-failed": "中转部署失败",
-    "profile-changed": "Config Profile 已变化",
-    "review-refreshed-preview": "本次没有写入，请检查刷新后的方案并再次确认。",
-    "confirm": "确认中转",
-    "back": "返回",
-    "action": {
-      "create": "创建",
-      "reuse": "复用"
-    },
-    "status": {
-      "created": "已创建",
-      "failed": "失败",
-      "pending": "等待中",
-      "reused": "已复用",
-      "skipped": "已跳过",
-      "unconfirmed": "无法确认"
-    },
-    "outcome": {
-      "success": "中转完成",
-      "partial": "配置已保存，仍需验证运行时",
-      "failed": "中转失败",
-      "review-required": "需要重新检查"
-    },
-    "result-help": "JSON 写入成功不等于真实客户端流量已经从落地节点出网。",
-    "result": {
-      "outbound": "Relay Outbound",
-      "routing": "Routing Rule",
-      "profile": "Config Profile",
-      "reload": "Node reload",
-      "runtime": "Node runtime",
-      "connectivity": "连通性"
-    },
-    "manual-e2e": "人工 E2E：让客户端通过入口 Node 连接，然后请求 https://www.cloudflare.com/cdn-cgi/trace 或 ipinfo.io，确认公网 IP 等于落地节点 IP。"
-  },
-  "action-group": {
-    "feature": {
-      "reset-table": "重置表格样式",
-      "clear-filters": "清除筛选"
-    }
-  },
-  "use-table-columns": {
-    "last-connected-node": "最后连接节点",
-    "expire-at": "过期时间",
-    "data-usage": "数据用量",
-    "sub-link": "订阅链接",
-    "traffic-reset": "流量重置",
-    "never": "从不",
-    "online-at": "最后在线时间",
-    "lifetime-used": "累计使用量",
-    "sub-link-revoked-at": "订阅链接撤销于",
-    "created-at": "创建于",
-    "internal-squads": "内部分组",
-    "used-traffic": "已使用的流量(%)"
-  },
-  "header-buttons": {
-    "feature": {}
-  },
-  "header-action-buttons": {
-    "feature": {
-      "update-external-squads": "更新外部分组",
-      "external-squad-name": "外部分组名称",
-      "update-templates": "更新模板",
-      "template-name": "模板名称"
-    }
-  },
-  "nodes-header-action-buttons": {
-    "feature": {
-      "restart-all-nodes": "重启所有节点",
-      "search-nodes": "搜索节点",
-      "force-restart-description": "将保证所有节点完全重启 Xray 核心。",
-      "graceful-restart-description-1": "重启所有节点上的 Xray。 但如果节点哈希与当前的哈希相同，则请求可能无法实现。 这是默认的选项。",
-      "force": "强制执行",
-      "graceful": "平滑的"
-    }
-  },
-  "config-editor": {
-    "widget": {
-      "unsaved-changes": "修改未保存",
-      "your-changes-will-be-lost-if-you-leave-this-page-without-saving": "如果您离开此页面而不保存，您的更改将会丢失。",
-      "leave": "离开",
-      "stay": "留在当前页面"
-    }
-  },
-  "keypair": {
-    "widget": {
-      "generate-key-pair": "生成密钥对",
-      "both-keys": "双钥"
-    }
-  },
-  "create-host-modal": {
-    "widget": {
-      "new-host": "新建主机",
-      "please-select-the-config-profile-and-inbound": "请选择配置文件和入站配置"
-    }
-  },
-  "edit-host-modal": {
-    "widget": {
-      "edit-host": "编辑主机",
-      "dangling-host-cannot-be-cloned": "同名主机不能被克隆"
-    }
-  },
-  "create-node-modal": {
-    "widget": {
-      "create-node": "创建节点",
-      "back": "后退",
-      "connection-successful": "连接成功",
-      "connection-failed": "连接失败",
-      "open-node": "打开节点"
-    }
-  },
-  "edit-node-modal": {
-    "widget": {
-      "edit-node": "编辑节点"
-    }
-  },
-  "node-status-badge": {
-    "widget": {
-      "connected": "已连接",
-      "connecting": "连接中",
-      "disabled": "已禁用",
-      "disconnected": "已断开"
-    }
-  },
-  "create-user-modal": {
-    "widget": {
-      "user-description": "用户描述",
-      "expiry-date": "到期时间",
-      "pick-value": "选择值",
-      "traffic-reset-strategy": "流量重置策略",
-      "traffic-reset-strategy-description": "用户流量使用统计应多久重置一次",
-      "username-cannot-be-changed-later": "用户名之后无法更改",
-      "create-user": "创建用户",
-      "1-month": "+1 个月",
-      "3-months": "+3 个月",
-      "1-year": "+1 年",
-      "2099-year": "2099年",
-      "hwid-user-limit-description": "此功能只能在启用 <highlight>订阅 -> 设置 (HWID Limit)</highlight> 时才能正常工作。 <anchor>了解更多</anchor>。",
-      "disable-hwid-limit": "禁用 HWID 限制",
-      "hwid-device-limit": "HWID 设备限制",
-      "expire-at-description": "用户的订阅服务将于该时间结束。",
-      "internal-squads-description": "指定用户将加入的内部分组。"
-    }
-  },
-  "home-page": {},
-  "user-table": {
-    "widget": {
-      "error-loading-data": "数据加载错误",
-      "table-title": "用户"
-    }
-  },
-  "view-user-modal": {
-    "widget": {
-      "subscription-qr-code": "订阅二维码",
-      "edit-user-headline": "编辑用户",
-      "subscription-url-description-line-1": ".env 变量解析出的域名和路径：",
-      "subscription-url-description-line-2": "如需更改，请在 .env 文件中修改并使用以下命令重启 Remnawave：",
-      "management": "管理",
-      "danger-zone": "危险操作区",
-      "detailed-info": "用户详细信息",
-      "accessible-nodes": "授权访问节点",
-      "qr-code": "二维码"
-    }
-  },
-  "base-host-form": {
-    "remark": "备注",
-    "host": "主机",
-    "path": "路径",
-    "fingerprint": "浏览器指纹",
-    "security-layer": "安全层",
-    "tls-transport-layer-security": "TLS (传输层安全)",
-    "none": "None",
-    "inbounds-default": "入站默认值",
-    "extra-xhttp": "XHTTP 额外设置",
-    "xhttp-extra-params": "XHTTP 额外参数",
-    "address-description-line-1": "地址必须是连接目标的 IP 地址或域名。",
-    "address-description-line-2": "在大多数情况下，它应指向某一个在线节点。",
-    "port-description-line-1": "连接端口。",
-    "port-description-line-2": "在大多数情况下，必须与所选入站的端口匹配。",
-    "sni-description-line-1": "SNI 代表服务器名称。",
-    "sni-description-line-2": "如果未指定，将使用入站配置中的值。",
-    "host-visibility": "主机可见性",
-    "server-description-header": "服务器描述",
-    "server-description-placeholder": "最多 30 个字符",
-    "group-security": "安全",
-    "group-transport": "传输",
-    "group-subscription": "订阅",
-    "group-client": "特定客户端",
-    "group-advanced": "高级设置",
-    "hide-host": "隐藏主机",
-    "single-domain": "单个域名",
-    "default-mode-for-one-domain": "域名的默认模式",
-    "multi-domain": "多个域名",
-    "multi-domain-description": "多个域名用逗号分隔。Remnawave将随机选择其中一个域名。",
-    "wildcard-domain": "通配符域名",
-    "wildcard-domain-description": "子域的通配符模式。Remnawave将以 * 替换为随机生成的字符串。",
-    "override-sni-from-address": "从地址覆盖SNI地址",
-    "override-sni-from-address-description": "此选项用指定的地址字段值替换SNI值。这对于多域名配置或通配符域配置特别有用。",
-    "shuffled-hosts-hover-card": "随机排序的主机将放置在列表的顶端。",
-    "vless-route-description": "从 1 到 65535，0 或留空以禁用",
-    "shuffle-host": "随机排序主机",
-    "enable-x25519mlkem768": "启用 x25519mlkem768 ",
-    "pick-nodes-which-resolved-from-this-host-only-visual-assignment": "从主机中选择解析的节点。仅可视化。",
-    "nodes": "节点",
-    "select-a-xray-json-template": "选择一个 Xray JSON 模板",
-    "xray-json-template": "Xray JSON 模板",
-    "vital-parameters": "主要参数",
-    "exclude-this-host-from-specific-internal-squads": "从指定的内部小队排除此主机",
-    "excluded-internal-squads": "被排除的内部分组",
-    "keep-sni-blank": "保持SNI 为空",
-    "keep-sni-blank-description": "在某些情况下，SNI必须留空。使用此选项强制一个空的SNI。 请注意，此选项具有最高优先级，因此即使SNI已经设置，它也会被应用。",
-    "exclude-from-subscription-type": "从订阅类型中排除",
-    "hidden-host-description": "默认情况下，Remnawave 将不会在订阅中包含隐藏主机。隐藏主机可以在 Mihomo 和 Xray-Json Advant, Raw 中使用。",
-    "server-description-1": "在支持的客户端中，协议名称(例如无)将被此处指定的描述所取代。",
-    "server-description-2": "并非所有客户端应用程序都支持此功能。欲了解更多详情，请参阅下面列出的应用程序的文档。",
-    "supported-clients": "支持的客户端",
-    "mapper": "映射",
-    "internal-squads-mode-exclude": "排除",
-    "internal-squads-mode-allow-only": "仅允许",
-    "allowed-internal-squads": "已授权的内部分组",
-    "allow-this-host-only-for-specific-internal-squads": "仅在选定的内部分组显示此主机",
-    "group-assignment": "分配",
-    "access-mode": "接入方式",
-    "override-type": "覆盖类型",
-    "sni": "SNI",
-    "alpn": "ALPN",
-    "vless-route-id": "Vless 路由 ID",
-    "mux-params": "MUX",
-    "sockopt-params": "SockOpt",
-    "final-mask-params": "最终伪装层",
-    "pinned-peer-cert-sha256": "证书固定",
-    "verify-peer-cert-by-name": "通过名称验证证书固定",
-    "mihomo-x25519": "Mihomo X25519",
-    "mihomo-ip-version": "Mihomo IP 版本",
-    "no-options-title": "未配置其他内容",
-    "no-options-description": "这个 Host 使用上面指定的入站和基础配置，可以添加选项来改变它的生成方式，或者指定哪些用户可以使用它",
-    "no-bulk-options-title": "无更改队列",
-    "no-bulk-options-description": "您添加的每个选项都适用于所有选定的主机。留空则清除所有主机的字段。",
-    "bulk-option-will-be-cleared": "将清除所有选中的主机。",
-    "leave-field-untouched": "未触及此字段",
-    "options": "设置"
-  },
-  "base-node-form": {
-    "country": "国家",
-    "select-country": "选择国家",
-    "internal-name": "内部名称",
-    "internal-name-placeholder": "例如：US-NY-Node-01 ",
-    "e-g-example-com": "例如 example.com",
-    "traffic-tracking": "跟踪流量使用",
-    "limit": "限制",
-    "reset-day": "重置日期",
-    "e-g-1-31": "例如 \"1-31\" ",
-    "notify-percent": "达量通知百分比",
-    "e-g-50": "例如 50",
-    "consumption-m-line-1": "将所选倍率应用于用户的流量消耗（1.0 = 正常，0.5 = 减半，2.0 = 加倍）。",
-    "consumption-m-line-2": "简单来说，如果用户的流量上限是 1 GiB，且倍率为 2.0，用户实际只能使用 0.5 GiB 流量，但 Remnawave 会显示为已使用 1 GiB，并限制其继续使用。",
-    "node-vitals": "节点状态",
-    "consumption": "流量消耗",
-    "core-configuration": "核心配置",
-    "tracking-and-billing": "跟踪与计费",
-    "management": "管理"
-  },
-  "home": {
-    "page": {
-      "online-stats": "在线统计",
-      "bandwidth": "流量使用情况",
-      "remnawave-usage": "Remnawave 使用情况",
-      "process-details": "进程详情"
-    },
-    "runtime-info": {
-      "title": "运行时指标",
-      "subtitle": "运行时卡片上每个数值的实际含义",
-      "intro": "每张卡片都展示了一个 <highlight>Remnawave 进程</highlight> 的实时状态快照。可通过本说明了解每项指标的含义，以及在什么情况下需要关注或排查问题。",
-      "instance-types-title": "进程类型",
-      "instance-types-description": "Remnawave 被拆分为多个专门化进程。每个进程都有各自独立的职责、内存空间以及事件循环",
-      "api-description": "负责处理来自仪表盘以及订阅接口的所有 HTTP 请求。这是系统中<highlight>主要面向用户的核心进程</highlight> —— 几乎所有面板操作和订阅请求都会由这里进行处理。",
-      "scheduler-description": "一个由 <highlight>cron 定时任务驱动的调度器</highlight>。它本身并不执行任何实际工作 —— 在设定的时间点，它只会向队列中推送一个任务，随后由 <highlight>Processor</highlight> 处理该任务。",
-      "processor-description": "实际运行任务的 <highlight>worker</highlight>。它负责消费队列中的任务，并执行大量耗时操作，例如 <highlight>节点健康检查</highlight>、按用户和节点进行的 <highlight>流量聚合统计</highlight>，以及其他不能阻塞 API 的长时间运行任务。",
-      "memory-description": "进程中用于存放其运行时工作数据的内存区域。所有数值均由 Node.js 实时采集并报告。",
-      "heap-description": "由 <highlight>V8</highlight>-Node.js 引擎管理的 JavaScript 对象所使用的内存。显示格式为 <highlight>已使用 / 总量</highlight>。较高的占用比例通常是<highlight>正常且健康的</highlight> —— V8 会尽可能保留已申请的内存，直到确实需要更多内存时才继续扩容，因此像 <highlight>100 / 120 MB</highlight> 这样的数值是正常现象，并不代表内存告警。",
-      "rss-description": "<highlight>驻留集大小 </highlight> —— 操作系统实际分配给该进程的总物理内存，包括堆内存、本地代码以及共享库。它是判断<highlight>该进程实际占用了多少 RAM 内存</highlight>的最佳单一指标。",
-      "external-description": "由绑定到 JavaScript 的原生 C++ 对象在 V8 之外持有的内存。常见来源包括 <highlight>已打开的 socket</highlight>、<highlight>流（streams）</highlight>以及基于 Buffer 的数据负载。",
-      "array-buffers-description": "专门分配给 <highlight>ArrayBuffer</highlight> 和 <highlight>Buffer</highlight> 实例的内存（用于原始二进制数据）。这部分内存属于 <highlight>External</highlight> 内存的一个子集。",
-      "event-loop-description": "驱动 Node.js 中所有异步工作的单线程事件循环的健康状态。如果该循环被阻塞，整个进程将会停滞。",
-      "delay-description": "连续两次事件循环 tick 之间的平均间隔时间。健康状态通常接近 <highlight>0–2 毫秒</highlight>。数值越高，通常意味着事件循环正被较长时间的同步任务阻塞。",
-      "p99-description": "测量时间窗口内事件循环延迟的 <highlight>99 百分位</highlight>。它能够反映平均值所掩盖的最坏情况延迟，对于发现偶发性的延迟尖峰非常有用。",
-      "active-handles-description": "保持事件循环持续运行的长期资源，例如 <highlight>已打开的 socket 连接</highlight>、<highlight>定时器</highlight> 以及 <highlight>文件描述符</highlight>。数量在稳定范围内通常属于正常现象；若出现<highlight>持续无上限增长</highlight>，则往往是资源泄漏的重要信号。"
-    }
-  },
-  "login-form": {
-    "feature": {
-      "sign-in": "登录",
-      "your-password": "您的密码"
-    }
-  },
-  "statistic-nodes": {
-    "component": {
-      "current-month": "本月",
-      "7-days": "7 天",
-      "14-days": "14 天",
-      "30-days": "30 天",
-      "60-days": "60 天",
-      "90-days": "90 天",
-      "180-days": "180 天",
-      "total-traffic": "总计使用流量",
-      "total-traffic-placeholder": "总计使用流量: {{totalTraffic}}",
-      "top-nodes": "活跃节点",
-      "node": "节点",
-      "traffic": "流量",
-      "3-days": "3 天"
-    }
-  },
-  "get-expiration-text": {
-    "util": {
-      "expires-in": "{{expiration}} 后过期",
-      "expired": "{{expiration}} 前已过期",
-      "unknown": "未知"
-    }
-  },
-  "reset-data": {
     "constants": {
-      "reset-monthly": "每月重置",
-      "reset-weekly": "每周重置",
-      "reset-daily": "每日重置",
-      "never-reset": "永不重置",
-      "reset-monthly-by-creation-date": "重置每月(创建日期)",
-      "reset-monthly-by-custom-day": "每月指定日期重置"
-    }
-  },
-  "data-usage": {
-    "column": {
-      "monthly": "每月",
-      "weekly": "周",
-      "daily": "日",
-      "monthly-custom-day": "每月 · {{day}}日"
-    }
-  },
-  "get-time-ago": {
-    "util": {
-      "invalid-date": "无效日期",
-      "not-connected-yet": "尚未连接"
-    }
-  },
-  "bulk-user-actions-modal": {
-    "widget": {
-      "user-deletion-description": "删除所有特定状态的用户。如果您删除状态为“活跃”的用户，应重启所有节点以使更改生效。",
-      "select-status": "按状态删除"
-    }
-  },
-  "register-form": {
-    "feature": {
-      "generate": "生成并复制",
-      "confirm-password": "确认密码",
-      "sign-up": "注册",
-      "password-copied": "密码已复制",
-      "password-copied-message": "密码已复制到剪贴板",
-      "password-copied-error": "复制密码到剪贴板失败",
-      "passwords-do-not-match": "密码不匹配",
-      "password-too-short": "最少 24 个字符",
-      "register-description": "创建一个超级管理员账户以开始使用",
-      "registration": "注册"
-    }
-  },
-  "remarks-manager": {
-    "widget": {
-      "enter-remark": "输入备注"
-    }
-  },
-  "subscription-settings": {
-    "widget": {
-      "validation-error": "验证错误",
-      "main-settings": "主要设置",
-      "you-must-add-at-least-one-remark-with-text": "您必须至少添加一个带有文本的备注",
-      "user-status-remarks-description": "如果用户已过期、受限或禁用，以下信息将显示在订阅页面中。",
-      "user-status-remarks-description-line-2": "您可以为每种状态添加多个备注。",
-      "serve-json-at-base-subscription": "在基础订阅提供 JSON",
-      "serve-json-description": "在基础订阅路径（无需附加 /json）提供 JSON 配置。如果客户端支持，将提供 JSON，否则将照常提供。",
-      "custom-remarks": "自定义备注"
-    }
-  },
-  "multi-select-hosts": {
-    "feature": {
-      "dangling-hosts-skipped": "已跳过 {{count}} 个未关联的主机，未执行克隆。"
-    }
-  },
-  "edit-many-hosts-drawer": {
-    "confirm-title": "确认批量更新",
-    "confirm-description": "以下字段将应用于 {{count}} 个主机:",
-    "no-changes-title": "无需更新",
-    "no-changes-description": "您尚未修改任何字段。"
-  },
-  "delete-all-users-by-status": {
-    "feature": {
-      "deleting-users": "正在删除用户..."
-    }
-  },
-  "bulk-all-user-actions-tabs": {
-    "update": {
-      "tab": {
-        "feature": {
-          "select-status": "选择状态",
-          "update-users": "更新用户"
-        }
-      }
-    },
-    "actions": {
-      "tab": {
-        "feature": {
-          "reset-traffic-description": "将所有选定用户的流量使用重置为零"
-        }
-      }
-    },
-    "danger": {
-      "tab": {
-        "feature": {
-          "delete-users-by-status": "按状态删除用户",
-          "delete-users-by-status-description": "永久删除所有具有选定状态的用户"
-        }
-      }
-    }
-  },
-  "bulk-user-actions": {
-    "actions": {
-      "tab": {
-        "feature": {
-          "revoke-subscription": "重置订阅",
-          "perform-action-on-users": "对 {{usersCount}} 位选定用户执行操作",
-          "revokes-subscription-for-all-selected-users": "撤销所有选定用户的订阅",
-          "specify-internal-squads-that-will-be-assigned-to-the-user": "指定用户的内部分组",
-          "extend-expiration-date": "延长到期日期",
-          "enter-the-number-of-days-to-extend-the-expiration-date": "输入延长到期日的天数",
-          "extend-days": "延长天数",
-          "extend": "延长",
-          "extend-expiration-date-description": "将天数添加到选定用户的到期日期。天数将添加到当前每个用户的到期日期。"
-        }
-      }
-    },
-    "danger": {
-      "tab": {
-        "feature": {
-          "delete-users": "删除用户",
-          "permanently-deletes-all-selected-users-and-their-data": "永久删除所有选定用户及其数据"
-        }
-      }
-    }
-  },
-  "get-user-subscription-links": {
-    "feature": {
-      "connection-keys": "连接密钥"
-    }
-  },
-  "active-sessions-drawer": {
-    "widget": {
-      "requirements": "需求",
-      "warning-activity": "当 <highlight>Xray-Core</highlight> 认为 <highlight>连接仍然打开</highlight>时，将显示IP地址。 这可能导致某些显示的IP地址实际未连接。 使用 <highlight>时钟</highlight> 图标跟踪指定IP的最后活动。",
-      "warning-version": "Remnawave 节点版本 <highlight>{{version}}</highlight> 或者更高",
-      "warning-docker": "将以下内容添加到 Remnawave 节点的 <highlight>docker-compose.yml</highlight> 内(/opt/remnanode)",
-      "warning-patience": "获取数据可能需要一些时间，不要关闭此窗口！",
-      "warning-n-plus-one": "<highlight>请注意</highlight>: 由于缺乏批量数据检索方法，此请求会使 <highlight>Xray-Core</highlight> 的 gRPC API 执行<highlight>N+1</highlight> 次操作。 <highlight>N</highlight> 是当前给定节点上的在线用户数。",
-      "fetching": "正在获取活动会话...",
-      "progress": "已完成 {{completed}} 个，共 {{total}} 个",
-      "job-failed-description": "无法获取活动会话",
-      "active-ips-across-nodes": "活跃的 IP 地址",
-      "distinct-ips": "独立的IP地址"
-    }
-  },
-  "detailed-user-info-drawer": {
-    "widget": {
-      "detailed-user-info": "用户详细信息",
-      "user-information": "用户信息",
-      "short-uuid": "短 UUID",
-      "email": "邮箱",
-      "telegram-id": "Telegram ID",
-      "traffic-information": "流量使用信息",
-      "used-traffic": "已用流量",
-      "lifetime-used-traffic": "累计已用流量",
-      "traffic-limit": "流量限制",
-      "traffic-limit-strategy": "流量限制策略",
-      "last-traffic-reset": "上次流量重置日期",
-      "subscription-information": "订阅信息",
-      "expires-at": "到期时间",
-      "revoked-at": "重置时间",
-      "connection-information": "连接信息",
-      "trojan-password": "Trojan 密码",
-      "ss-password": "SS 密码",
-      "last-online": "最后在线",
-      "last-connected-node": "最后连接节点",
-      "timestamps": "时间戳",
-      "active-internal-squads": "激活的的内部分组"
-    }
-  },
-  "subscription-tabs": {
-    "widget": {
-      "show-custom-remarks": "显示自定义备注",
-      "show-custom-remark-description-line-2": "如果禁用此设置，过期、受限和禁用用户将收到实际为空的主机列表。",
-      "additional-response-headers": "响应头",
-      "headers-that-will-be-sent-with-subscription-content": "将与订阅内容一起发送的响应头。",
-      "randomize-hosts": "随机排序主机",
-      "randomize-hosts-description": "在订阅内容中随机排序主机",
-      "additional-options": "附加选项",
-      "configure-additional-subscription-options": "配置附加订阅选项"
-    }
-  },
-  "nodes-realtime-metrics": {
-    "widget": {
-      "download-speed": "下载速度",
-      "upload-speed": "上传速度"
-    }
-  },
-  "internal-squads-usage-drawer": {
-    "info": {
-      "title": "如何计算使用量",
-      "summary": "返回所选时间范围内，总流量达到或超过指定阈值的内部组成员，并列出每位成员的<b>总流量</b>",
-      "nodes-title": "哪些节点被计算",
-      "nodes-intro": "一个分组没有直接绑定到节点 — 链接是通过输入而产生的：",
-      "nodes-step-1": "该内部分组中的所有入站均已被使用。",
-      "nodes-step-2": "对于每个嵌入符，它所属的配置配置文件已被解析。",
-      "nodes-step-3": "仅当节点使用了该配置文件且其状态为<b>启用</b>，并且该节点上的对应入站（Inbound）也已启用时，该节点才会被计入统计",
-      "nodes-outro": "因此，仅统计小组成员<hl>当前实际能够连接</hl>的节点。如果该小组在任何节点上都没有可用的入站，则返回的列表为空。",
-      "traffic-title": "流量计算方式",
-      "traffic-granularity": "统计数据按<b>天</b>存储：一条记录 = 用户 + 节点 + 日期。节点数据大约每 <hl>2 分钟</hl> 刷新一次到数据库，因此当天的数据接近实时，最多可能延迟几分钟。",
-      "traffic-sum": "对于每位成员，会汇总其从 <code>start</code> 开始到 <code>end</code> 结束（包含这两个日期，UTC）的所有按天、按节点统计的记录。",
-      "traffic-threshold": "仅返回总流量 <b>≥ minTotalBytes</b> 的用户。流量以<hl>原始字节数（Raw Bytes）</hl>返回，不进行任何四舍五入。",
-      "caveats-title": "要牢记的内容",
-      "caveats-per-node": "流量按<b>整个节点</b>统计，而不是按入站 统计。如果某个节点被多个小组共享（即其活动配置文件同时服务于其他入站），则用户的总流量会包含其在该节点上的全部流量——包括通过其他小组 入站 产生的流量。因此，该统计值只是一个<hl>上限估计</hl>，而不是精确的小组流量归属。",
-      "caveats-membership": "小组成员关系和节点集合均以<b>请求发起时</b>的状态为准，而非历史状态。已退出小组的用户不会出现在返回结果中（即使其在统计期间产生过流量）；新加入小组的用户则会显示整个统计期间的全部流量，包括加入小组之前的流量。节点活动配置文件的变更也遵循相同规则。",
-      "caveats-sorting": "返回列表按<b>用户 ID</b> 排序，而不是按流量排序。由于流量数据会实时变化，分页之间的数据可能发生漂移。若需排查流量滥用者，建议设置 <code>minTotalBytes</code> 阈值，而不是遍历所有用户。"
-    }
-  },
-  "get-hwid-user-devices": {
-    "feature": {
-      "unknown": "未知",
-      "model": "型号",
-      "added": "添加时间",
-      "delete-device": "删除设备",
-      "devices": "设备",
-      "hwid-devices": "HWID 设备列表",
-      "delete-all-devices": "删除所有设备"
-    }
-  },
-  "headers-manager": {
-    "widget": {
-      "key": "键",
-      "value": "值",
-      "add-header": "添加 header"
-    }
-  },
-  "template-selector": {
-    "search-templates": "搜索模板...",
-    "official-templates": "官方模板",
-    "author-templates": "{{author}} 模板",
-    "modal": {
-      "load-template": "加载模板"
-    },
-    "add-template": "添加模板"
-  },
-  "use-download-template": {
-    "failed-to-load-template": "加载模板失败",
-    "template-loaded": "模板已加载",
-    "template-name-has-been-loaded-into-the-editor": "{{name}} 已加载到编辑器中",
-    "load-failed": "加载失败",
-    "failed-to-load-template-please-try-again": "加载模板失败，请重试。",
-    "select-template-to-load": "选择要加载的模板"
-  },
-  "pm2-metrics": {
-    "total-processes": "进程总数",
-    "total-memory": "总内存使用"
-  },
-  "internal-squads-grid": {
-    "widget": {
-      "no-internal-squads": "暂无内部分组",
-      "create-your-first-internal-squad-to-get-started": "创建第一个内部分组，开始使用",
-      "delete-squad": "删除分组",
-      "users": "用户"
-    }
-  },
-  "config-profiles-grid": {
-    "widget": {
-      "no-config-profiles": "暂无配置文件",
-      "create-your-first-config-profile-to-get-started": "创建你的第一个配置文件以开始",
-      "delete-profile": "删除文件",
-      "nodes": "节点",
-      "quick-view": "快速查看",
-      "xray-config": "Xray 配置"
-    }
-  },
-  "view-infra-provider": {
-    "drawer": {
-      "widget": {
-        "infra-provider": "网络提供商",
-        "name-description": "提供商名称。用于在界面中识别该提供商。",
-        "enter-provider-name": "输入提供商名称",
-        "favicon-link": "Favicon 链接",
-        "enter-favicon-link": "输入 Favicon 链接",
-        "favicon-link-description": "Favicon 链接是提供商图标的链接。用于在界面中显示该提供商的图标。你也可以直接输入域名。",
-        "login-url": "登录网址",
-        "enter-login-url": "输入登录网址",
-        "login-url-description": "登录网址是该提供商登录页面的链接，可帮助你快速跳转到其登录页面。"
-      }
-    }
-  },
-  "update-billing-date-modal": {
-    "widget": {
-      "update-billing-date": "更新计费日期",
-      "current-date": "当前日期",
-      "new-date": "新日期",
-      "tomorrow": "明天",
-      "next-month": "下个月"
-    }
-  },
-  "infra-providers-table": {
-    "widget": {
-      "no-providers-found": "未找到提供商。"
-    }
-  },
-  "infra-billing-records-table": {
-    "widget": {
-      "no-billing-records-found": "未找到账单记录"
-    }
-  },
-  "infra-billing-nodes": {
-    "widget": {
-      "no-nodes-found": "未找到任何节点。",
-      "add-a-node": "添加一个节点",
-      "update-multiple-nodes": "升级多个节点"
-    }
-  },
-  "create-infra-billing-record": {
-    "modal": {
-      "widget": {
-        "please-select-a-provider": "请选择一个网络提供商",
-        "bill-record": "账单记录",
-        "billed-at": "账单日期",
-        "the-date-and-time-when-the-bill-was-paid": "账单支付的日期和时间。",
-        "payment-amount-usd": "付款金额（美元）",
-        "amount": "金额"
-      }
-    }
-  },
-  "create-infra-billing-node": {
-    "modal": {
-      "widget": {
-        "please-select-a-provider-and-billing-node": "请选择一个网络提供商和计费节点",
-        "next-billing-at": "下次计费时间",
-        "next-billing-at-description": "计费节点将被计费的日期和时间。Remnawave 将会通知你即将到来的账单。",
-        "existing": "已存在",
-        "custom": "自定义",
-        "custom-name-description": "当节点不由 Remnawave 管理时使用自定义名称。"
-      }
-    }
-  },
-  "active-nodes-list": {
-    "modal": {
-      "shared": {
-        "this-profile-is-not-active-on-any-nodes": "该配置文件未在任何节点上激活"
-      }
-    }
-  },
-  "config-profile-card": {
-    "shared": {
-      "active-on-nodes": "已在节点上激活"
-    },
-    "widget": {
-      "loading-computed-config-profile": "正在加载配置文件……",
-      "computed-config-profile-loaded-successfully": "已成功加载配置文件",
-      "the-computed-config-profile-description": "显示所有片段合并后的最终配置文件。",
-      "view-computed": "查看视图"
-    }
-  },
-  "flat-inbound-checkbox-card": {
-    "shared": {
-      "inbound-config-inbound-tag": "入站配置：{{inboundTag}}"
-    }
-  },
-  "virtualized-flat-inbounds-list": {
-    "shared": {
-      "no-inbounds-found": "未找到入站连接"
-    }
-  },
-  "select-billing-node": {
-    "shared": {
-      "no-billing-nodes-available": "无可用计费节点",
-      "select-the-billing-node": "请选择计费节点。",
-      "select-billing-node": "选择计费节点..."
-    }
-  },
-  "select-infra-provider": {
-    "shared": {
-      "infrastructure-provider": "网络提供商",
-      "no-providers-available": "无可用网络提供商",
-      "select-the-infrastructure-provider": "请选择网络提供商。",
-      "select-provider": "选择网络提供商..."
-    }
-  },
-  "internal-squads-list": {
-    "widget": {
-      "search-internal-squads": "搜索内部分组……",
-      "no-squads-found": "未找到分组"
-    }
-  },
-  "user-accessible-nodes": {
-    "modal": {
-      "widget": {
-        "user-accessible-nodes": "用户可访问节点"
-      }
-    }
-  },
-  "internal-squads": {
-    "drawer": {
-      "widget": {
-        "config-profiles": "配置文件",
-        "flat-list": "扁平列表",
-        "selected": "已选择",
-        "unselected": "未选择",
-        "edit-internal-squad": "编辑内部分组",
-        "selected-inbounds": "已设置的入站：{{count}}"
-      }
-    }
-  },
-  "host-select-inbound": {
-    "feature": {
-      "choose-an-inbound-to-apply-to-the-host": "选择一个入站配置应用到该主机"
-    }
-  },
-  "show-config-profiles-with-inbounds": {
-    "feature": {
-      "no-config-profile-selected": "未选择配置文件",
-      "choose-a-profile-to-configure-inbounds-for-this-node": "选择一个配置文件以为该节点配置入站"
-    }
-  },
-  "access-settings-card": {
-    "access-settings": "访问设置",
-    "select-an-external-squad-to-apply-custom-settings-to-this-user": "为此用户选择外部分组来应用自定义设置。",
-    "external-squad": "外部分组",
-    "select-an-external-squad": "选择一个外部分组..."
-  },
-  "device-tag-settings-card": {
-    "device-and-tag-settings": "设备与标签设置"
-  },
-  "user-identity-creation-card": {
-    "user-identity": "用户身份"
-  },
-  "hosts-config-profiles": {
-    "drawer": {
-      "widget": {
-        "unknown-inbound": "未知的入站",
-        "assign-an-inbound-to-the-host": "指定一个入站到主机"
-      }
-    }
-  },
-  "stats": {
-    "widget": {
-      "upcoming-in": "{{month}} 即将到账",
-      "nodes-pending-payment": "待付款节点",
-      "payments-in": "{{month}} 的付款",
-      "total-payments-made": "已完成付款总数",
-      "total-spent": "总支出",
-      "lifetime-spending": "累计支出",
-      "payment-overdue": "付款已过期",
-      "all-up-to-date": "全部已更新"
-    }
-  },
-  "disclaimer-overlay": {
-    "title": "免责声明",
-    "subtitle": "请在您继续之前阅读此消息。",
-    "intro": "Remnawave 是一款<highlight>开源、自托管</highlight>的代理和用户管理工具。其提供方式为<warning>“按现状提供（As Is）”，不附带任何形式的保证，无论是明示还是默示保证</warning>。",
-    "responsibility": "您需对本软件的部署和使用方式承担全部责任。",
-    "compliance": "您必须遵守所在司法管辖区适用的所有法律法规。",
-    "liability": "开发者和贡献者对任何误用、损害或数据丢失均不承担任何责任。",
-    "license-acknowledgement": "继续操作即表示您已阅读并同意<anchor>许可协议条款</anchor>。",
-    "accept-button": "我已了解并接受"
-  },
-  "connection-status-overlay": {
-    "connection-lost": "连接中断",
-    "reconnecting": "正在重新连接..."
-  },
-  "mobile-warning-overlay": {
-    "mobile-device-detected": "检测到移动设备",
-    "description-line-1": "此页面包含复杂的表格，可能不适合在移动设备上使用。",
-    "description-line-2": "以下是一些可在移动设备上管理表格的控制选项。",
-    "show-or-hide-columns": "显示或隐藏列",
-    "adjust-row-spacing-density": "调整行间距密度",
-    "toggle-fullscreen-table-view": "切换全屏表格视图",
-    "desktop-recommended": "推荐使用桌面设备",
-    "or": "或",
-    "rotate-device": "旋转设备",
-    "i-understand-continue-anyway": "我已了解，仍要继续"
-  },
-  "internal-squad-header-action-buttons": {
-    "feature": {
-      "squad-name": "分组名称",
-      "enter-squad-name": "输入分组名称"
-    }
-  },
-  "config-profiles-header-action-buttons": {
-    "feature": {
-      "create-a-new-config-profile-by-entering-a-name-below": "在下方输入名称以创建新的配置文件。",
-      "you-can-customize-xray-config-after-creation": "创建后，您可以自定义 Xray 配置。",
-      "profile-name": "配置文件名称",
-      "enter-profile-name": "输入配置文件名称"
-    }
-  },
-  "restart-node-button": {
-    "feature": {
-      "restart": "重新启动",
-      "restart-description-line-1": "确保节点完全重启Xra核心。建议选中。",
-      "restart-description-line-2": "重启所有节点上的 Xray。 但如果节点哈希与当前的哈希相同，则请求可能无法实现。 这是默认的选项。"
-    }
-  },
-  "node-details-card": {
-    "show-zero-values": "显示为 0 的值",
-    "hide-zero-values": "隐藏为 0 的值",
-    "no-inbound-traffic-data": "无入站流量数据",
-    "no-outbound-traffic-data": "无出站流量数据",
-    "widget": {
-      "node-details": "节点详情",
-      "enable-node": "启用节点",
-      "disable-node": "禁用节点",
-      "config-profile-or-inbounds-is-missing": "缺少配置文件或者入站配置",
-      "xray-core-version": "Xray 核心版本",
-      "remnawave-node-version": "节点版本，@remnawave/节点"
-    }
-  },
-  "config-profiles": {
-    "drawer": {
-      "widget": {
-        "config-profiles": "配置文件",
-        "no-inbounds-selected": "未选择入站配置"
-      }
-    }
-  },
-  "node-system-card": {
-    "widget": {
-      "system-info": "系统信息",
-      "memory": "内存",
-      "network": "网络",
-      "kernel": "内核"
-    }
-  },
-  "node-stats": {
-    "card": {
-      "traffic-refill-in-days": "流量重置(天)：",
-      "represents-the-uptime-of-the-xray-core": "表示Xray 核心的运行时间"
-    }
-  },
-  "host-tags-input": {
-    "tags-are-not-visible-to-end-users-tag-will-be-sent-with-raw-subscription-only": "标签对最终用户不可见。标签将只能与 Raw 订阅一起发送。"
-  },
-  "internal-squad-accessible-nodes": {
-    "modal": {
-      "widget": {
-        "internal-squad-accessible-nodes": "内置分组授权访问节点"
-      }
-    }
-  },
-  "config-profile-inbounds": {
-    "drawer": {
-      "widget": {
-        "fetching-inbounds": "正在获取入站配置...",
-        "inbounds-with-active-squads": "入站配置（活跃的内部分组）"
-      }
-    }
-  },
-  "get-user-subscription-request-history": {
-    "feature": {
-      "request-history": "请求历史"
-    }
-  },
-  "use-hwid-inspector-table-columns": {
-    "device-model": "设备型号"
-  },
-  "hwid-inspector-table": {
-    "widget": {
-      "hwid-devices-list": "HWID 设备列表"
-    }
-  },
-  "hwid-inspector-metrics": {
-    "widget": {
-      "total-unique-devices": "唯一设备总数",
-      "total-hwid-devices": "HWID 设备总数",
-      "avg-devices-per-user": "平均每个用户设备数",
-      "platform-distribution": "平台分布",
-      "app-distribution": "应用分布",
-      "no-platform-data": "无平台数据",
-      "no-app-data": "无可用数据"
-    }
-  },
-  "use-srh-inspector-table-columns": {
-    "request-ip": "请求IP地址",
-    "response-type": "响应类型",
-    "rule-name": "规则名称"
-  },
-  "srh-inspector-metrics": {
-    "widget": {
-      "requests": "请求数",
-      "hourly-request-statistics": "每小时请求统计",
-      "no-hourly-data-available": "没有可用的小时数据"
-    }
-  },
-  "linked-hosts-drawer": {
-    "widget": {
-      "assigned-hosts": "指定主机",
-      "no-hosts-assigned-to-this-node": "没有分配给此节点的主机"
-    }
-  },
-  "get-node-linked-hosts": {
-    "feature": {
-      "linked-hosts": "关联主机"
-    }
-  },
-  "snippets": {
-    "drawer": {
-      "widget": {
-        "snippet-cannot-be-empty": "片段不能为空",
-        "snippet-cannot-contain-empty-objects": "片段不能包含空对象",
-        "more-items": "更多项目...",
-        "create-snippet": "创建片段",
-        "snippet-name": "片段名称",
-        "enter-snippet-name-cannot-be-changed-later": "输入片段名称 (稍后不能更改)",
-        "snippet-is-valid": "片段有效",
-        "edit-snippet": "编辑片段",
-        "snippets": "片段",
-        "new-snippet": "新建片段"
-      }
-    }
-  },
-  "response-rules-editor-actions": {
-    "feature": {
-      "response-rules-debugger": "响应规则调试器",
-      "response-rules-debugger-description-1": "使用此 cURL 命令来测试您的响应规则如何匹配不同的请求头.",
-      "response-rules-debugger-description-2": "您可以将其导入到：",
-      "or": "，或",
-      "curl-command": "cURL 命令",
-      "copy-curl-command": "复制 cURL 命令",
-      "debugger": "调试器"
-    }
-  },
-  "copy-docker-compose": {
-    "widget": {
-      "copy-docker-compose-yml": "复制 docker-compose.yml"
-    }
-  },
-  "create-node-step-1-connection": {
-    "copy-the": "复制",
-    "content-for-the-remnawave-node-below": "以下是 Remnawave 节点的内容。",
-    "learn-more": "了解更多。",
-    "domain-or-ip": "域名或IP",
-    "additional-options": "附加参数"
-  },
-  "create-node-step-3-status": {
-    "establishing-mtls-connection": "正在建立mTLS连接...",
-    "xray-core-is-up-and-running": "Xray 核心正在运行！",
-    "remnawave-will-try-to-reconnect-shortly": "Remnawave 将很快尝试重新连接...",
-    "no-errors-so-far": "到目前为止没有错误"
-  },
-  "external-squad-card": {
-    "widget": {
-      "users": "用户"
-    }
-  },
-  "internal-squads-with-store": {
-    "drawer": {
-      "widget": {
-        "users": "用户"
-      }
-    }
-  },
-  "external-squads": {
-    "drawer": {
-      "widget": {
-        "subscription-templates": "订阅模板",
-        "subscription-templates-description-line-1": "为每个订阅类型选择一个模板。如果没有选择，默认模板将自动使用。",
-        "subscription-templates-description-line-2": "请注意，《响应规则》有更高的优先级别。",
-        "select-a-template": "选择一个模板",
-        "default-template-in-use": "正在使用默认模板...",
-        "edit-external-squad": "编辑外部分组",
+        "home": "首页",
+        "hosts": "主机",
+        "nodes": "节点",
+        "nodes-statistics": "统计数据",
+        "nodes-metrics": "指标",
+        "users": "用户",
+        "overview": "概述",
+        "management": "管理",
+        "subscription-settings": "订阅设置",
         "templates": "模板",
-        "settings": "设置",
-        "remarks": "备注"
-      }
-    }
-  },
-  "external-squads-grid": {
-    "widget": {
-      "no-external-squads": "暂无外部分组",
-      "no-external-squads-line-1": "外部分组允许您为特定用户组自定义设置。",
-      "no-external-squads-line-2": "你可以覆盖每个分组的默认订阅模板和其他设置。",
-      "no-external-squads-line-3": "创建一个分组并指定用户应用自定义配置。"
-    }
-  },
-  "external-squads-settings": {
-    "tab": {
-      "widget": {
-        "override-subscription-settings-for-this-external-squad": "覆盖此外部分组的订阅设置",
-        "add-override": "添加重写"
-      }
-    }
-  },
-  "srr-advanced-warning-overlay": {
-    "warning-line-1": "这个功能是为了解潜在风险和影响的高级用户设计的。",
-    "incorrect-configuration-line-1": "配置错误",
-    "incorrect-configuration-line-2": "可能导致异常行为",
-    "review-settings-carefully-line-1": "谨慎审查设置",
-    "review-settings-carefully-line-2": "应用更改前"
-  },
-  "auth-settings": {
-    "header": {
-      "title": "认证方式",
-      "description": "管理您的认证方式。"
+        "subscription": "订阅",
+        "subscription-page": "订阅页面",
+        "config-profiles": "配置文件",
+        "internal-squads": "内部分组",
+        "external-squads": "外部分组",
+        "infra-billing": "网络供应商计费",
+        "hwid-inspector": "HWID 视图",
+        "tools": "工具",
+        "srh-inspector": "SRH 检查",
+        "response-rules": "请求订阅的应用",
+        "remnawave-settings": "Remnawave 设置",
+        "node-plugins": "插件",
+        "quick-open": "快捷方式",
+        "tb-reports": "Torrent 屏蔽报告",
+        "sessions-explorer": "会话管理器",
+        "http-stats": "HTTP 状态",
+        "quick-launcher": "开始菜单"
     },
-    "error-modal": {
-      "title": "更新失败",
-      "description": "更新身份验证设置时发生错误。请检查下面的错误详情，然后重试。",
-      "unknown-error": "请求失败，出现未知错误。"
-    },
-    "passkey": {
-      "title": "Passkey",
-      "manage-button": "管理",
-      "rpId": {
-        "label": "前端域名",
-        "description": "不带http协议标头的前端域名 (如：example.com)"
-      },
-      "origin": {
-        "label": "后端域名",
-        "description": "符合https规则的后端域名 (如：https://api.example.com)"
-      }
-    },
-    "password": {
-      "title": "密码"
-    },
-    "telegram": {
-      "adminIds": {
-        "label": "允许的管理员 ID",
-        "placeholder": "输入管理员 ID"
-      }
-    },
-    "fields": {
-      "clientId": {
-        "label": "客户端 ID",
-        "description": "提供商 OAuth2 客户端 ID",
-        "placeholder": "输入客户端 ID"
-      },
-      "clientSecret": {
-        "label": "客户端密钥",
-        "description": "提供商 OAuth2 客户端密钥",
-        "placeholder": "输入客户端密钥"
-      },
-      "plainDomain": {
-        "label": "域名",
-        "description": "PocketID 的域名 (例如:example.com)",
-        "placeholder": "example.com"
-      },
-      "allowedEmails": {
-        "label": "允许的电子邮件",
-        "description": "允许的电子邮件地址列表。",
-        "placeholder": "请输入电子邮箱"
-      },
-      "realm": {
-        "label": "Realm",
-        "description": "Keycloak realm 名"
-      },
-      "keycloakDomain": {
-        "label": "Keycloak 域",
-        "description": "无协议头的 Keycloak 服务器域 (例如keycloak.docs.rw)"
-      }
-    }
-  },
-  "passkeys-drawer": {
-    "component": {
-      "passkeys": "通行密钥",
-      "no-passkeys-registered-yet": "尚无通行密钥注册",
-      "add-passkeys-description": "添加您的第一个通行密钥以启用无密码登录您的设备",
-      "register": "注册",
-      "last-used-at": "上次使用时间"
-    }
-  },
-  "branding-settings-card": {
-    "widget": {
-      "customize-your-remnawave-instance": "自定义您的 Remnawave 实例",
-      "branding-settings": "商标设置",
-      "the-title-that-will-be-displayed-on-login-page": "登录页面显示的标题",
-      "brand-name": "品牌名称",
-      "the-url-to-your-brand-logo-image": "您品牌徽标图片的 URL。接受普通http(s) URL或base64数据URL(data:image/svg+xml;base64...)。",
-      "colored-title-format": "彩色标题格式",
-      "colored-title-description": "您可以使用 {color}文字 语法为单个单词着色。支持十六进制颜色 (#RRGGBB) 和 MantineUI 颜色名称。",
-      "example-hex-colors": "十六进制颜色示例",
-      "example-mantine-colors": "MantineUI颜色示例",
-      "example-mixed": "混合颜色示例",
-      "color-format-note": "💡 颜色仅适用于标记后面的单词。没有标记，文本将为白色。"
-    }
-  },
-  "experimental-settings-card": {
-    "widget": {
-      "experimental-features": "实验性功能",
-      "description": "仍在开发中的功能。它们可以随时改变或消失。",
-      "legacy-layout-style": "传统布局样式"
-    }
-  },
-  "api-tokens-card": {
-    "widget": {
-      "api-tokens-description": "管理您的 API Token用于程序访问。",
-      "api-tokens": "API Tokens",
-      "no-api-tokens-found": "未找到 API Tokens",
-      "token-name": "Tokens 名称",
-      "create-api-token": "创建新 API 密钥",
-      "full-access": "完全访问权限",
-      "col-scopes": "范围",
-      "col-created": "创建日期",
-      "col-expires": "过期",
-      "expired": "已过期",
-      "expires-in-days": "过期时间 (天)",
-      "one-time-notice": "出于安全原因，令牌会在创建后立即显示 <emphasis>仅此一次</emphasis>。请务必复制并将其妥善保存在安全的地方——之后你将无法再次查看它。"
-    }
-  },
-  "external-squads-hosts": {
-    "tab": {
-      "widget": {
-        "host-overrides": "主机覆写",
-        "override-host-settings-for-this-external-squad": "覆盖此外部分组的主机设置."
-      }
-    }
-  },
-  "reset-usage-user": {
-    "feature": {
-      "reset-usage": "重置使用量"
-    }
-  },
-  "help-action-icon": {
-    "shared": {
-      "help-article": "帮助"
-    }
-  },
-  "internal-squad-card": {
-    "widget": {
-      "available-nodes": "可用节点"
-    }
-  },
-  "help-drawer": {
-    "shared": {
-      "failed-to-load-documentation": "无法加载文档"
-    }
-  },
-  "external-squads-response-headers": {
-    "widget": {
-      "response-headers": "请求头",
-      "headers-inherited-description": "默认情况下，headers 是从主要订阅设置继承的。",
-      "add-headers": "添加 headers",
-      "add-headers-description": "此处列出的 header 被添加到继承的标题中。 如果在主设定中已经存在具有相同键的标题，它将被覆盖。",
-      "remove-headers": "删除 header",
-      "remove-headers-description": "此处列出的header 值 将从响应中删除，即使它们是由主要设置提供的。",
-      "enter-header-key": "输入 header 值"
-    }
-  },
-  "subscription-hwid-settings": {
-    "widget": {
-      "hwid-card-description": "在启用 HWID 功能之前仔细阅读文档。并非所有客户端应用程序都支持此功能。",
-      "hwid-settings": "HWID 设置",
-      "hwid-limit": "HWID 限制",
-      "fallback-device-limit-description": "输入可以通过订阅同时使用的最大设备数量",
-      "fallback-device-limit": "回退设备限制",
-      "max-devices-announce-description": "输入用户达到设备同时最大使用数量时将显示的消息",
-      "max-devices-announce": "最多设备通知",
-      "max-200-characters": "最多为200字符"
-    }
-  },
-  "external-squads-hwid-settings": {
-    "tab": {
-      "widget": {
-        "hwid-settings-override": "HWID 设置覆盖",
-        "override-hwid-description": "覆盖此外部分组的 HWID 设备限制设置。禁用时，将使用全局订阅设置。",
-        "enable-hwid-override": "启用 HWID 覆盖"
-      }
-    }
-  },
-  "external-squads-custom-remarks": {
-    "widget": {
-      "override-remarks-description": "覆盖此外部分组的用户状态注释。禁用时，将使用全局订阅设置。",
-      "enable-override": "启用覆写"
-    }
-  },
-  "subscription-user-remarks-card": {
-    "widget": {
-      "empty-hosts": "清空主机",
-      "hwid-max-devices-exceeded": "HWID：超过最大设备数量",
-      "hwid-not-supported": "HWID：不支持"
-    }
-  },
-  "multi-select-nodes": {
-    "feature": {
-      "profile-and-inbounds": "个人资料和入站"
-    }
-  },
-  "use-nodes-table-widget": {
-    "online": "在线",
-    "traffic-used": "流量使用",
-    "config-profile": "配置文件",
-    "xray-v": "Xray V.",
-    "node-v": "节点 V.",
-    "provider": "服务商",
-    "total-ram": "内存总数",
-    "cpu-model": "CPU 型号"
-  },
-  "subpage-config-visual-editor": {
-    "widget": {
-      "configuration-saved-successfully": "配置保存成功",
-      "edit-your-subscription-page-configuration": "编辑您的订阅页面配置",
-      "subpage-editor": "订阅页面编辑器",
-      "brand-appearance": "商标外观",
-      "branding": "商标",
-      "brand-title": "商标标题",
-      "your-brand-name": "您的商标名称",
-      "support-url": "支持 URL",
-      "additional-languages": "其它语言",
-      "localization": "本地化设置",
-      "ui-configuration": "界面配置",
-      "subscription-info-block-design": "订阅信息块设计",
-      "configure-apps-for-each-platform": "配置各个平台的应用程序",
-      "platforms": "平台",
-      "add-platform": "添加平台",
-      "no-platforms-configured": "未配置平台",
-      "add-a-platform-to-get-started": "添加一个平台以开始",
-      "open-svg-library": "打开 SVG 库",
-      "installation-guides-design": "安装指南标题"
-    },
-    "subpage-config-saved-line-1": "若要应用更改，请重启Remnawave 订阅页面容器。",
-    "subpage-config-saved-line-2": "例如，您可以在终端中使用以下命令："
-  },
-  "app-editor-drawer-content": {
-    "component": {
-      "app-settings": "应用设置",
-      "featured": "精选",
-      "app-name": "应用名称",
-      "blocks": "块",
-      "add-block": "添加块"
-    }
-  },
-  "block-editor": {
-    "modal": {
-      "component": {
-        "untitled-block": "未命名块",
-        "edit-block": "编辑块",
-        "block-settings": "块设置",
-        "icon-color": "图标颜色",
-        "icon-color-help": "您可以使用任何 Mantine 主题颜色（{{colors}}）或任何有效的十六进制颜色代码（例如：#009688）。",
-        "title": "标题",
-        "buttons": "按钮",
-        "add-button": "添加按钮"
-      }
-    }
-  },
-  "button-editor": {
-    "component": {
-      "link": "链接",
-      "type": "类型",
-      "button-text": "按钮文本"
-    }
-  },
-  "localized-text-editor": {
-    "component": {
-      "done": "完成"
-    }
-  },
-  "platform-editor": {
-    "component": {
-      "platform-svg-icon": "平台 SVG 图标",
-      "display-name": "显示名称",
-      "apps": "应用程序",
-      "add-app": "添加应用程序",
-      "unnamed-app": "未命名应用",
-      "edit-app": "编辑应用程序"
-    }
-  },
-  "svg-icon-select": {
-    "component": {
-      "select-icon": "选择图标...",
-      "no-icons-in-library": "库中没有图标"
-    }
-  },
-  "svg-library-modal": {
-    "component": {
-      "svg-library": "SVG 库",
-      "add-icon": "添加图标",
-      "add-icons-to-use-them-in-blocks-and-buttons": "添加图标以便在方块和按钮中使用",
-      "edit-icon": "编辑图标",
-      "only-latin-characters-no-spaces": "仅拉丁字符，无空格",
-      "only-latin-characters-allowed": "只允许拉丁字符",
-      "icon-key": "图标键值",
-      "svg-code": "SVG 代码",
-      "preview": "预览",
-      "where-to-find-icons": "从哪里找到图标？",
-      "you-can-find-beautiful-icons-at": "你可以找到精致的图标在",
-      "where-to-find-icons-description": "点击任何图标，选择\"复制 SVG\"并粘贴到这里。请确保选择\"轮廓\" 或 \"填充\" 样式。"
-    }
-  },
-  "external-squads-subpage-config": {
-    "tab": {
-      "widget": {
-        "subscription-page-config": "订阅页面配置",
-        "subscription-page-config-description": "您可以覆盖这个外部分组的订阅页面配置(Remnawave 订阅页面)。",
-        "subpage-config": "订阅页面配置",
-        "select-config": "选择配置..."
-      }
-    }
-  },
-  "subpage-config-editor-page": {
-    "component": {
-      "import-config": "导入配置",
-      "download-config": "下载配置",
-      "importing-config": "导入配置",
-      "this-may-take-a-while": "这可能需要一点时间。",
-      "config-imported-successfully": "配置导入成功",
-      "failed-to-parse-config-file": "解析配置文件失败"
-    }
-  },
-  "base-translations-drawer": {
-    "component": {
-      "base-translations": "基础翻译",
-      "completed": "{{count}}/{{total}} 已完成"
-    }
-  },
-  "statistic-sparkline-card": {
-    "widget": {
-      "peak": "最高单日使用量"
-    }
-  },
-  "base-settings-block": {
-    "component": {
-      "base-settings": "基础设置",
-      "meta-title": "Meta标题",
-      "meta-description": "Meta 描述",
-      "show-connection-keys": "显示连接密钥",
-      "show-or-hide-raw-connection-keys": "是否显示原始连接密钥",
-      "hide-get-link-button": "隐藏“获取链接”按钮",
-      "hide-the-get-link-button-top-right-corner": "从右上角隐藏“获取链接”按钮"
-    }
-  },
-  "import-config-sections": {
-    "modal": {
-      "import-options-description": "选择您想要从配置文件导入的内容",
-      "replace-entire-config-with-imported-one": "用导入的配置替换整个配置",
-      "full-import": "全部导入",
-      "partial-import": "部分导入",
-      "merge-svg-library": "将 {{0}} 图标合并到您的收藏中 ({{1}} 存在)",
-      "import-svg-library": "导入 SVG 库",
-      "import-platforms-descriptions": "替换平台、本地、翻译 + 合并SVG 库",
-      "import-platforms": "导入平台",
-      "replace-base-translation-and-locales": "替换基础翻译和语言",
-      "import-base-translations": "导入基础翻译"
-    }
-  },
-  "revoke-subscription-user": {
-    "feature": {
-      "full-revoke": "完全撤销",
-      "revoke": "撤销",
-      "passwords-only": "仅密码",
-      "passwords-only-description": "只重新生成连接密码，订阅URL保持相同",
-      "full-revoke-description": "重新生成订阅的 URL 和连接密码"
-    }
-  },
-  "nodes-quick-stats": {
-    "widget": {
-      "users-online": "在线用户",
-      "online-nodes": "在线节点"
-    }
-  },
-  "template-info-popover": {
-    "shared": {
-      "template-variables": "模板变量",
-      "available-variables-are-listed-below": "以下列出了可用变量。",
-      "you-can-use-template-variables-in-this-field": "您可以在此字段中使用模板变量。"
-    }
-  },
-  "user-active-session-drawer": {
-    "widget": {
-      "drop-all-user-connections-all-nodes": "丢弃所有用户连接(所有节点)",
-      "drop-all-user-connections-this-node": "丢弃所有用户连接(此节点)",
-      "drop-this-connection-on-this-node": "在此节点上丢弃此连接"
-    }
-  },
-  "contact-information-card": {
-    "contact-information": "连接信息"
-  },
-  "traffic-limits-card": {
-    "traffic-and-limits": "流量限制",
-    "traffic-limit-description": "0 表示无限制",
-    "traffic-limit": "流量限制",
-    "custom-reset-day": "每月重置日期",
-    "custom-reset-day-description": "用户流量将在每月指定日期重置。",
-    "reset-day-option": "{{day}}日",
-    "last-day-fallback-hint": "如果当月没有该日期，将在当月最后一天重置。"
-  },
-  "node-vitals": {
-    "card": {
-      "plugin": "插件",
-      "review-documentation-for-more-information": "查看文件以获取更多信息。",
-      "nothing-found": "未找到任何信息…",
-      "select-plugin": "选择插件",
-      "proxy-url": "代理 URL",
-      "proxy-url-description": "可选。如果填写此项，面板与节点之间的内部 API 连接将通过该代理转发。"
-    }
-  },
-  "node-plugin-card": {
-    "widget": {
-      "active-on-nodes": "已在节点上启用"
-    }
-  },
-  "active-on-nodes": {
-    "modal": {
-      "shared": {
-        "this-plugin-is-not-active-on-any-nodes": "该插件未在任何节点上启用。"
-      }
-    }
-  },
-  "node-plugins-grid": {
-    "widget": {
-      "node-plugins-are-an-advanced-feature-please-review-the-documentation-before-use": "节点插件属于进阶功能。请在使用前查看文档。",
-      "no-node-plugins-yet": "尚无节点插件",
-      "create-a-plugin-to-extend-node-capabilities-with": "创建插件以扩展功能"
-    }
-  },
-  "node-plugin-executor": {
-    "content": {
-      "enter-at-least-one-ip-address": "请输入至少一个IP地址。",
-      "block-specific-ip-addresses-on-selected-nodes": "屏蔽选中节点上的特定IP地址",
-      "block-ips": "禁止的 IP地址",
-      "remove-ip-blocks-on-selected-nodes": "删除选中节点的 IP 块",
-      "unblock-ips": "解除屏蔽IP",
-      "executor-description": "IP 块是暂时的 — — 它们只能持续到节点或其核心重启。如果插件配置发生变化，IP块也可能被重置。",
-      "recreate-nftables-rules-on-selected-nodes": "在选定的节点重新创建nftables 规则",
-      "recreate-tables": "重新创建数据表",
-      "block-ips-description": "每行一个条目。超时为 0 = 块直到重启一直有效。",
-      "unblock-ips-description": "每行一个 IP 地址。",
-      "ips-to-block": "要屏蔽的 IP 地址",
-      "ips-to-unblock": "要解除屏蔽的 IP 地址",
-      "format-one-per-line": "格式(单行)：",
-      "no-connected-nodes-available": "无可用的已连接节点。",
-      "deselect-all": "取消全选",
-      "execute": "启动"
-    }
-  },
-  "torrent-blocker-stats": {
-    "widget": {
-      "total-reports": "报告总数",
-      "distinct-nodes": "不同的节点",
-      "distinct-users": "不同的用户",
-      "last-24-hours": "最近24小时",
-      "by-report-count": "根据报表计数",
-      "top-users": "用户排行"
-    }
-  },
-  "torrent-blocker-reports-table": {
-    "widget": {
-      "truncate-reports": "截断报告",
-      "truncate-reports-description": "所有 Torrent 屏蔽报告将被永久删除。"
-    }
-  },
-  "node-active-session": {
-    "item": {
-      "widget": {
-        "view-user": "查看用户"
-      }
-    }
-  },
-  "node-active-sessions": {
-    "drawer": {
-      "widget": {
-        "active-users-on-this-node": "在此节点上的活跃用户"
-      }
-    }
-  },
-  "nodes-datatable": {
-    "widget": {
-      "column-width": "列宽",
-      "column-order": "排序",
-      "column-toggle": "筛选"
-    }
-  },
-  "user-torrent-blocker-report-item": {
-    "processed-at": "处理时间",
-    "unblocked-at": "解除阻止时间"
-  },
-  "get-user-torrent-blocker-reports": {
-    "feature": {
-      "blocker-reports": "拦截报告"
-    }
-  },
-  "user-torrent-blocker-reports": {
-    "drawer": {
-      "widget": {
-        "total-reports": "报告总数"
-      }
-    }
-  },
-  "user-subscription-requests-drawer": {
-    "widget": {
-      "total-records": "记录合计"
-    }
-  },
-  "sessions-explorer-idle": {
-    "description-1": "此操作可能需要一段时间，取决于节点和用户的数量。为了避免过多加载后端，会话按顺序获取。",
-    "start-exploring": "立即体验"
-  },
-  "sessions-explorer-progress": {
-    "exploring-nodes": "正在探索节点...",
-    "nodes-processed": "已处理 {{completed}} / {{total}} 个节点",
-    "nodes-failed": "失败 {{count}} 次"
-  },
-  "sessions-explorer": {
-    "widget": {
-      "all-nodes-failed-to-return-session-data": "所有节点无法返回会话数据。",
-      "total-ips": "总共IP地址",
-      "unique-ips": "唯一IP地址",
-      "nodes-explored": "已探索节点",
-      "total-users": "用户总数",
-      "restart-scan": "重新开始扫描",
-      "clear-results": "清除结果",
-      "search-by-ip": "按IP地址搜索……",
-      "no-results-for-ip": "未找到与 IP “{{ip}}” 匹配的用户"
-    }
-  },
-  "mobile-stats": {
-    "widget": {
-      "upcoming": "即将到来",
-      "per-month": "每月",
-      "total-spent": "合计花费"
-    }
-  },
-  "mobile-providers-list": {
-    "widget": {
-      "invoices": "发票"
-    }
-  },
-  "mobile-infra-billing": {
-    "widget": {
-      "history": "历史",
-      "providers": "服务商"
-    }
-  },
-  "prime-modal": {
-    "shared": {
-      "description": "支持项目并成为核心成员——更贴近团队、产品路线以及实际工作。",
-      "priority-support-title": "优先支持",
-      "priority-support-description": "跳过排队——你的问题将优先得到团队的直接解答。",
-      "private-community-title": "私密社群",
-      "private-community-description": "仅限 Prime 会员参与的专属社群",
-      "shape-the-roadmap-title": "参与路线规划",
-      "shape-the-roadmap-description": "投票决定下一个开发的内容，并帮助引导项目的发展方向。",
-      "direct-developer-access-title": "开发者直接访问",
-      "direct-developer-access-description": "直接联系开发者-没有工单，没有中间人。",
-      "join-button": "加入最棒的RW"
-    }
-  },
-  "hosts-datatable": {
-    "widget": {
-      "reset-sort": "重置排序"
-    }
-  },
-  "columns-visibility-popover": {
-    "show-all": "显示全部",
-    "hide-all": "隐藏全部"
-  },
-  "use-hosts-table-widget": {
-    "disabled": "已禁用",
-    "enabled": "已启用",
-    "hidden": "已隐藏"
-  },
-  "node-tracking-and-billing": {
-    "card": {
-      "note": "备注"
-    }
-  },
-  "node-ips": {
-    "add-ip": "添加 IP",
-    "remove-ip": "删除 IP",
-    "invalid-ip": "不是有效的 IPv4 或 IPv6 地址",
-    "ip-is-required": "IP 地址为必填项",
-    "max-ips-reached": "最多允许 {{max}} 个 IP 地址",
-    "no-ips-yet": "还没有填写IP地址"
-  },
-  "node-ip-statuses": {
-    "inbound": "入站",
-    "outbound": "出站",
-    "management": "管理",
-    "transit": "传输",
-    "monitoring": "监测",
-    "reserve": "储备",
-    "blocked": "禁止访问",
-    "flagged": "已被标记 (Flagged)",
-    "deprecated": "已弃用",
-    "unknown": "未知"
-  },
-  "node-consumption": {
-    "card": {
-      "node-consumption-multiplier-1": "将所选倍率应用于节点流量（1.0 = 正常，0.5 = 一半，2.0 = 双倍）。",
-      "node-consumption-multiplier-2": "主要用于在启用流量统计时准确显示流量配额。节点流量倍率不会影响详细统计数据（图表）的显示。",
-      "node-consumption-multiplier": "节点流量倍率",
-      "user-consumption-multiplier": "用户流量倍率"
-    }
-  },
-  "keypair-generator": {
-    "widget": {
-      "generate": "生成"
-    }
-  },
-  "bulk-all-users-actions": {
-    "modal": {
-      "perform-actions-on-all-users": "对所有用户执行操作"
-    }
-  },
-  "backend-tools-card": {
-    "widget": {
-      "queue-viewer": "队列查看器",
-      "queue-viewer-description": "监视和管理后台作业队列。",
-      "scalar-description": "现代交互式API参考资料。",
-      "swagger-description": "经典的 OpenAPI 文档浏览器。",
-      "backend-tools-description": "访问队列查看器，Scalar 或Swagger。",
-      "login": "登录",
-      "backend-tools": "后端工具"
-    }
-  },
-  "http-stats": {
-    "page": {
-      "component": {
-        "http-stats-description": "自上次面板重新启动以来，每一个 API 路由的综合请求计数。"
-      }
-    }
-  },
-  "http-stats-table": {
-    "widget": {
-      "total-requests": "总请求数",
-      "tracked-routes": "路由追踪",
-      "peak-requests": "峰值请求",
-      "avg-route": "平均／路由"
-    }
-  },
-  "node-inbounds-hosts-drawer": {
-    "widget": {
-      "no-active-config-profile": "此节点没有激活的配置文件",
-      "linked": "已关联"
-    }
-  },
-  "node-integrations": {
-    "modal": {
-      "title": "节点集合",
-      "delete-description": "集合将从所有节点中移除，受影响的节点将重新启动。"
-    },
-    "editor": {
-      "description-placeholder": "这个集合做了什么",
-      "config-must-be-an-object": "配置必须是JSON对象"
-    },
-    "select": {
-      "label": "集合",
-      "placeholder": "选择集合"
-    }
-  },
-  "shared-lists": {
-    "modal": {
-      "subtitle": "可重用的 IP 和 ASN 列表，插件引用为 ext:name",
-      "delete-description": "列表将被删除。插件引用它保持范围：引用并在修复之前失败验证。"
-    },
-    "editor": {
-      "name-description": "插件中引用为 ext:name。以后无法更改。"
-    }
-  },
-  "apply-to-nodes": {
-    "title": "是否应用到节点？",
-    "apply": "立即应用",
-    "apply-description": "受影响的节点立即收到新的配置。",
-    "later": "以后再说",
-    "later-description": "更改已保存，但节点保留当前版本，直到下次同步或重新启动。"
-  },
-  "node-geocheck": {
-    "title": "地理检测",
-    "source-default": "默认",
-    "default-placeholder": "自动化",
-    "default-description": "节点将使用默认的出站路由。",
-    "ip-description": "选择一个节点IP或输入任何地址",
-    "interface-description": "选择一个节点接口或输入任意名称",
-    "run": "运行检查",
-    "running": "正在运行地理检测",
-    "running-description": "该节点正在探索其连接性，这通常需要一分钟。",
-    "failed-description": "节点无法完成地理检测。",
-    "view-image": "反馈",
-    "no-image": "报告中没有图片，打开 JSON",
-    "requires-node-version": "需要 Remnawave Node {{version}} 或更高版本"
-  },
-  "quick-open": {
-    "page": {
-      "description": "输入ID用来打开UI，或方便分享直达连接"
-    }
-  },
-  "node-ssh": {
-    "title": "SSH 终端",
-    "key-imported": "您的密钥",
-    "key-description-imported": "签名使用您导入的密钥；它永远不会离开您的浏览器。请确保它的公钥在服务器上的授权密钥中。",
-    "key-use-own": "使用自己的密钥",
-    "key-generate-new": "生成一个新密钥",
-    "key-import": "导入密钥",
-    "key-import-title": "使用您自己的密钥",
-    "key-import-label": "私钥",
-    "key-import-description": "保留在此浏览器中，用于加密密码库。不支持密码保护密钥。",
-    "key-error": {
-      "encrypted": "此密钥受密码保护。删除密码短语，或导入一个不带密码的副本。",
-      "malformed": "无法读取密钥。请复制整个文件，包括BEGIN和END行。",
-      "unsupported-algo": "仅支持Ed25519和RSA密钥。",
-      "unsupported-format": "这看起来不像一个私钥文件。"
-    },
-    "vault-setup-title": "设置密码库",
-    "vault-unlock-title": "解锁密码库",
-    "seed-warning": "将这12字恢复密钥记下并妥善保存。 他们是恢复您的 SSH 密钥的唯一途径——注意：面板无法再次查看，也无法恢复关键字。",
-    "create-vault": "创建密码库",
-    "unlock": "解锁",
-    "unlock-description": "输入创建密码库时保存的12字恢复密钥。",
-    "seed-invalid": "这不是一个有效的 12 个单词的恢复密钥",
-    "seed-mismatch": "此恢复密语与此浏览器中存储的密码库不匹配",
-    "key-title": "安装公钥",
-    "key-description": "已为此节点生成专用密钥，永远不会离开您的浏览器。将下面的行添加到服务器上授权的密钥，然后连接。",
-    "authorized-keys": "授权密钥条目",
-    "host": "主机",
-    "host-hint": "留空则使用节点地址",
-    "connect": "连接",
-    "hostkey-new-title": "未定义的快捷键",
-    "hostkey-new-description": "这是您第一次从这个浏览器连接到这个主机。在信任它之前验证指纹。",
-    "hostkey-changed-title": "主机密钥已更改",
-    "hostkey-changed-description": "主机密钥与您以前信任的不匹配。 这可能意味着服务器已经重新安装——或者有人正在拦截连接。",
-    "fingerprint": "指纹",
-    "known-fingerprint": "之前信任的",
-    "trust-and-connect": "信任并连接",
-    "abort": "中止",
-    "disconnected": "会话已关闭",
-    "passcode-required-description": "此浏览器还没有密码，因此您不必每次输入恢复短语。",
-    "passcode-save": "保存密码",
-    "passcode-title": "为此浏览器设置密码",
-    "passcode-description": "重新加载后解锁此浏览器上的密码库。",
-    "passcode-length": "{{length}} 字符，其中至少有一个字母。",
-    "passcode-needs-letter": "至少添加一个字母。",
-    "passcode-unlock-description": "输入您为此浏览器设置的密码。",
-    "passcode-wrong": "密码错误",
-    "passcode-attempts": "剩余尝试次数: {{count}}",
-    "passcode-exhausted": "密码错误次数过多，密码被锁定，使用恢复短语解锁并设置新恢复短语。",
-    "use-phrase": "忘记了您的密码？",
-    "use-passcode": "返回到密码",
-    "connection-settings": "设置",
-    "resize": "调整窗口大小",
-    "retry": "重试",
-    "ticket-failed": "面板拒绝建立会话。",
-    "vault-manage": "管理密码库",
-    "export": "导出密码库",
-    "export-locked": "先解锁密码库 — — 备份只能从进入密码库后进行。",
-    "export-description": "使用您的节点密钥和地址保存加密文件。 没有恢复短语，它中的任何东西都无法读取，因此它可以安全地留在任何地方。",
-    "import": "导入密码库",
-    "import-description": "从备份文件还原密钥。请输入备份中创建的恢复短语。",
-    "import-select": "选择备份文件",
-    "import-ready": "从 {{date}} 恢复",
-    "create-new-instead": "创建新密码库",
-    "reset-really": "是的，删除所有密钥",
-    "import-invalid": "此文件不是密码库备份",
-    "import-mismatch": "恢复短语不能用于这个备份",
-    "reset": "重置密码库",
-    "reset-description": "删除密码库和其中的所有 SSH 密钥。 节点会拒绝旧的密钥，所以您必须在每个密钥上安装新的公钥。面板访问不受影响。",
-    "lost-everything": "忘记密码和恢复短语？",
-    "snippets-title": "片段",
-    "snippets-empty": "目前还没有片段",
-    "snippet-command": "命令",
-    "snippet-add": "添加片段",
-    "snippet-edit": "编辑片段",
-    "connections-title": "已保存的连接",
-    "connections-empty": "尚无保存的连接",
-    "connections-current": "当前设置"
-  },
-  "speed-limits": {
-    "batch": {
-      "users": "用户（可多选）",
-      "users-description": "可选择多位用户；输入用户名搜索，每次最多显示 100 个匹配结果。",
-      "users-error": "用户加载失败，请重新搜索。",
-      "no-users": "没有匹配的用户",
-      "automatic-ports": "将为每位用户独立创建线路并自动分配端口，共用所选节点、入站、Host、限速策略和跳跃配置。",
-      "progress": "已处理 {{completed}} / {{total}} 位 · 成功 {{success}} · 失败 {{failed}}",
-      "progress-label": "线路创建进度",
-      "success": "已创建 · :{{port}}",
-      "failed": "创建失败",
-      "creating": "创建并验证中",
-      "pending": "等待创建",
-      "retry-hint": "已保留失败的用户，成功的用户不会重复提交。请根据错误提示处理后重试；若请求中断，请先检查线路列表，服务器可能已创建线路。",
-      "create": "为 {{count}} 位用户创建并验证",
-      "done": "完成"
-    },
-    "title": "用户线路限速",
     "common": {
-      "unlimited": "不限速",
-      "enabled": "已启用",
-      "disabled": "已禁用",
-      "dynamic": "动态"
+        "action": {
+            "actions": "操作",
+            "add": "添加",
+            "add-users": "添加用户",
+            "bulk-actions": "批量操作",
+            "bulk-edit": "批量编辑",
+            "cancel": "取消",
+            "change": "更改",
+            "clear": "清除",
+            "clear-selection": "清除选择",
+            "clone": "克隆",
+            "close": "关闭",
+            "confirm-action": "确认操作",
+            "continue": "继续",
+            "copy": "复制",
+            "copy-link": "复制链接",
+            "copy-uuid": "复制 UUID",
+            "create": "创建",
+            "delete": "删除",
+            "disable": "禁用",
+            "documentation": "文档",
+            "download": "下载",
+            "edit": "编辑",
+            "enable": "启用",
+            "load-from-github": "从 GitHub 加载",
+            "more-actions": "更多操作",
+            "next": "下一步",
+            "open": "打开",
+            "paste": "粘贴",
+            "paste-default": "粘贴默认值",
+            "refresh": "刷新",
+            "remove": "删除",
+            "remove-users": "删除用户",
+            "rename": "重命名",
+            "reset": "重置",
+            "reset-traffic": "重置流量",
+            "save": "保存",
+            "search": "搜索",
+            "select": "选择",
+            "select-all": "全选",
+            "try-again": "重试",
+            "update": "更新",
+            "view": "查看"
+        },
+        "field": {
+            "active-sessions": "活跃会话",
+            "address": "地址",
+            "all": "全部",
+            "billing-node": "计费节点",
+            "color": "颜色",
+            "created-at": "创建时间",
+            "creation": "创建",
+            "description": "备注",
+            "first-connected-at": "首次连接时间",
+            "inbounds": "入站",
+            "inbounds-hosts": "入站 & 主机",
+            "interface": "接口",
+            "internal-squads": "内部分组",
+            "ip-address": "IP 地址",
+            "ip-addresses": "IP 地址",
+            "logo-url": "Logo 网址链接",
+            "name": "名称",
+            "os-version": "操作系统版本",
+            "password": "密码",
+            "platform": "平台",
+            "port": "端口",
+            "request-at": "请求时间",
+            "shared-lists": "共享列表",
+            "status": "状态",
+            "subscription-request-history": "订阅请求历史",
+            "subscription-url": "订阅 URL",
+            "svg-icon": "SVG 图标",
+            "system": "系统",
+            "tag": "标签",
+            "tags": "标签",
+            "untagged": "无标签",
+            "today": "今天",
+            "total": "总计",
+            "total-traffic": "流量总计",
+            "updated-at": "更新时间",
+            "usage-stats": "流量使用统计",
+            "user-agent": "User Agent",
+            "user-status": "用户状态",
+            "username": "用户名"
+        },
+        "message": {
+            "click-to-see-all": "点击查看全部",
+            "configured": "已配置",
+            "confirm-action-description": "您确定要执行此操作吗？此操作不能撤消。",
+            "copied": "已复制",
+            "error": "错误",
+            "event-sent": "发送事件",
+            "invalid-json": "无效的 JSON",
+            "last-error-message": "最后的错误消息",
+            "loading": "正在加载",
+            "no-config-profiles-available": "暂无可用配置文件",
+            "no-data-available": "无可用数据",
+            "no-data-available-for-the-selected-period": "所选时段无可用数据",
+            "no-inbound-selected": "未选择入站配置",
+            "no-profile-selected": "未选择配置文件",
+            "no-profiles-or-inbounds-found": "未找到配置文件或入站配置",
+            "not-set": "未设置",
+            "nothing-found": "未找到",
+            "operation-completed": "操作已完成",
+            "overdue": "已过期",
+            "processing": "处理中",
+            "search-profiles-or-inbounds": "搜索配置文件或入站配置……",
+            "selected": "已选 {{count}} 项",
+            "success": "成功",
+            "warning": "警告"
+        }
     },
-    "alerts": {
-      "explicit-title": "GOST 限速与公开入站兼容模式",
-      "explicit-description": "默认要求入站明确监听本机回环地址。Xray / sing-box 通配地址入站可手动开启公开入站兼容模式；原公网端口仍可绕过 GOST。不会自动修改内核监听、防火墙或原有直连线路；删除线路后，订阅恢复使用 Host 端口。",
-      "assignment-title": "限速绑定线路，而非用户身份",
-      "assignment-description": "GOST 会在 Xray 或 sing-box 验证协议凭据之前，根据外部目标端口选择对应的限速桶。若用户知道指向同一入站的其他线路端口，也可能使用该线路对应的限速桶。因此应将外部线路端口视为敏感的分配信息；此模式并不是用于隔离互不信任用户的加密级配额边界。"
+    "bandwidth-metrics": {
+        "current-year": "今年",
+        "from-last-year": "对比去年",
+        "calendar-month": "日历月",
+        "last-30-days": "最近 30 天",
+        "from-last-month": "对比上月",
+        "last-7-days": "最近 7 天",
+        "from-last-week": "对比上周",
+        "from-yesterday": "对比昨日"
     },
-    "fields": {
-      "download": "下载",
-      "upload": "上传",
-      "ports": "端口",
-      "policy": "限速策略",
-      "runtime": "运行内核",
-      "download-mbps": "下载限速（Mbps）",
-      "upload-mbps": "上传限速（Mbps）",
-      "user": "用户",
-      "node": "节点",
-      "proxy-core-inbound": "代理内核入站",
-      "host": "Host",
-      "speed-policy": "限速策略",
-      "forward-network": "转发网络",
-      "external-port": "外部端口"
+    "online-metrics": {
+        "never-online": "从未在线",
+        "online-this-week": "最近一周上线",
+        "online-today": "今天在线过",
+        "online-now": "当前在线用户"
     },
-    "policies": {
-      "title": "限速策略",
-      "new": "新建限速策略",
-      "description": "数值以 Mbps 显示，内部以 bytes/sec 存储；0 表示不限速。",
-      "unlimited-fallback": "回退为不限速",
-      "edit": "编辑限速策略",
-      "create": "新建限速策略",
-      "enabled-description": "已启用（禁用后的策略视为不限速）"
+    "simple-metrics": {
+        "ram-usage": "内存使用率",
+        "total-online-on-nodes": "所有节点在线用户总数"
     },
-    "routes": {
-      "title": "用户线路",
-      "description": "每条线路拥有独立的外部端口和 GOST 限速桶。",
-      "new": "新建线路",
-      "user-node": "用户 / 节点",
-      "user-fallback": "用户 #{{id}}",
-      "hy2-hopping": "HY2 端口跳跃：{{start}}–{{end}} UDP",
-      "reallocate-port": "重新分配外部端口",
-      "remove-and-restore": "删除线路并恢复使用 Host 端口",
-      "create": "新建用户 GOST 线路",
-      "edit": "编辑用户 GOST 线路",
-      "edit-description": "可修改限速策略和端口跳跃绑定。用户、节点、入站、Host 及现有标准外部端口保持不变。",
-      "save-and-verify": "保存并验证运行状态",
-      "edit-hopping-description": "选择端口池后保存，将为此线路分配跳跃端口范围；选择“仅使用标准外部端口”可关闭端口跳跃。保存成功后请更新客户端订阅。未修改的跳跃绑定不会重新分配端口。",
-      "hopping-unassigned": "当前线路尚未分配跳跃端口范围。",
-      "current-policy-unavailable": "当前绑定的限速策略不可用",
-      "current-hopping-unavailable": "当前绑定的端口跳跃配置不可用",
-      "keep-unavailable-hopping": "当前绑定的端口跳跃配置已禁用或不可用。保持此项不变不会清除绑定，也可选择仅使用标准外部端口。",
-      "invalid-hopping-selection": "请选择同一入站已启用的端口跳跃配置，或仅使用标准外部端口。",
-      "public-inbound-warning": "此入站正在公开监听，或未明确设置监听地址。请先在内核配置中将监听地址改为 127.0.0.1/::1，再创建限速线路。",
-      "hopping-available-description": "为用户分配稳定的 UDP 端口范围；不支持端口跳跃的订阅格式将使用标准外部端口。",
-      "hopping-unavailable-description": "仅当已启用的 sing-box Hysteria2 入站存在已启用的端口跳跃配置时可用。",
-      "canonical-port-only": "仅使用标准外部端口",
-      "network-derived": "根据所选代理内核入站自动确定",
-      "automatic-port": "自动分配（32000–32999）",
-      "safety-confirmation": "我确认此入站有意使用 GOST 限速模式，并且已阻止通过代理内核端口直接公开访问。",
-      "public-compatibility": "公开入站兼容模式（Xray / sing-box 0.0.0.0 或 ::）",
-      "public-compatibility-warning": "开启后，GOST 使用新分配的公网端口，经本机回环地址转发到原入站。只有经过 GOST 的连接受到限速；原公网内核端口仍可直连、绕过限速。不会自动修改内核配置或防火墙。",
-      "public-compatibility-confirmation": "我理解原公网内核端口仍可绕过 GOST 限速，并确认以公开入站兼容模式创建此线路。",
-      "create-and-verify": "创建并验证运行状态"
+    "config-editor-actions": {
+        "feature": {
+            "format": "格式化",
+            "failed-to-save-invalid-json": "保存失败，无效的 JSON。",
+            "save-anyway": "仍然保存",
+            "save-anyway-description": "您确定要保存无效的 Xray 配置吗？ 此操作可能导致意外问题。请您清楚自己在做什么。",
+            "tools": "工具",
+            "copy-all-content": "复制全部内容",
+            "cut-selection": "剪切选中项",
+            "paste-from-clipboard": "从剪切板中粘贴",
+            "generate-keypair": "生成密钥"
+        }
     },
-    "hopping": {
-      "title": "Hysteria2 端口跳跃",
-      "description": "为已启用的 sing-box Hysteria2 入站提供稳定的按用户 UDP 端口范围。",
-      "new": "新建端口跳跃配置",
-      "ingress-title": "节点入口要求",
-      "ingress-description": "端口跳跃会在用户独立 GOST UDP 服务之前通过 nftables 处理入口流量。Node 容器需要 NET_ADMIN 权限；如果端口跳跃入口不可用，标准 GOST 端口仍作为回退入口。",
-      "inbound": "sing-box Hysteria2 入站",
-      "pool": "端口池",
-      "allocation": "分配",
-      "allocation-value": "每用户 {{ports}} 个端口 · {{seconds}} 秒",
-      "delete-tooltip": "删除配置并释放对应的线路端口范围",
-      "edit": "编辑端口跳跃配置",
-      "create": "新建端口跳跃配置",
-      "eligible-description": "仅已启用的 sing-box Hysteria2 入站可用。",
-      "pool-start": "端口池起始端口",
-      "pool-end": "端口池结束端口",
-      "ports-per-user-description": "每位用户获得一个稳定且互不重叠的端口范围。",
-      "ports-per-user": "每用户端口数",
-      "interval-description": "在支持的客户端中输出为 hop_interval / hop-interval。",
-      "interval": "跳跃间隔（秒）",
-      "save-and-validate": "保存并验证分配",
-      "route-option": "{{start}}–{{end}} · 每用户 {{ports}} 个端口 · {{seconds}} 秒"
+    "protocol-presets": {
+        "title": "快速添加协议",
+        "quick-add": "快速添加协议",
+        "intro": "生成符合 Remnawave 原生结构的 Inbound，先在这里预览，再插入当前编辑器。不会自动保存。",
+        "tls-settings": "TLS 设置",
+        "tls-settings-help": "仅 TLS 模板需要；路径必须在 Remnawave 容器内真实存在。",
+        "domain": "域名 / SNI",
+        "reality-settings": "REALITY 目标与 SNI",
+        "reality-settings-help": "仅用于新生成的 REALITY Inbound，不需要 TLS 证书。",
+        "reality-target-domain": "REALITY 目标域名",
+        "reality-target-port": "REALITY 目标端口",
+        "reality-target": "REALITY 目标",
+        "server-name": "Server Name / SNI",
+        "certificate-file": "证书文件",
+        "key-file": "私钥文件",
+        "invalid-domain": "请输入不含协议和路径的有效域名。",
+        "invalid-port": "请输入 1 到 65535 之间的端口。",
+        "required-field": "TLS 模板必须填写此字段。",
+        "available-presets": "协议模板",
+        "add-all-recommended": "一键添加全部推荐",
+        "recommended": "推荐",
+        "unsupported": "暂不支持",
+        "needs-domain": "需要域名",
+        "no-domain-required": "无需域名",
+        "needs-certificate": "需要 TLS 证书",
+        "no-certificate-required": "无需证书",
+        "preview-this-preset": "预览此模板",
+        "configuration-preview": "配置预览",
+        "will-add-count": "将新增 {{count}} 个 Inbound",
+        "protocol": "协议",
+        "tag": "Tag",
+        "port": "端口",
+        "transport": "传输方式",
+        "security": "安全方式",
+        "confirm-add": "添加到编辑器",
+        "invalid-current-config": "添加模板前，当前编辑器内容必须是有效的 JSON 对象。",
+        "generation-successful": "协议生成成功",
+        "generation-failed": "协议生成失败。",
+        "added-count": "已向编辑器添加 {{count}} 个 Inbound，请检查并在确认后保存。",
+        "compatibility-updated": "已应用 REALITY 兼容设置，请检查并在确认后保存。",
+        "vmess-compatibility": "Remnawave backend 3.4.x 不管理 VMess Inbound，也不能生成 VMess Host/订阅。此卡片用于显示后续规划，但已禁用生成，避免保存一个实际不可用的 Profile。",
+        "reality-min-client-version": "REALITY 最低客户端版本",
+        "reality-compatibility-help": "新生成 REALITY 服务端 Inbound 使用的当前兼容策略。",
+        "compatibility-compatible": "兼容 Mihomo + Sing-box（推荐）",
+        "compatibility-mihomo": "Mihomo 兼容",
+        "compatibility-xray": "Xray 原生安全默认",
+        "compatibility-unrestricted": "不限制版本",
+        "reality-warning-mihomo": "此设置可能兼容 Mihomo，但上报 1.8.1 的当前 Sing-box REALITY 客户端可能被拒绝。",
+        "reality-warning-xray": "当前 Mihomo/OpenClash 和 Sing-box REALITY 客户端可能会被这个 Xray 原生最低版本拒绝。",
+        "reality-warning-unrestricted": "不限制版本可以最大化兼容性，但移除了显式的服务端版本下限，请结合安全策略审核。",
+        "reality-missing-version-warning": "此已有 REALITY Inbound 未显式设置 minClientVer。Xray-core 26.7.11+ 可能使用更高默认值，导致当前 Mihomo/OpenClash 或 Sing-box 客户端无法连接。",
+        "apply-compatibility-setting": "应用兼容设置（1.8.1）",
+        "description": {
+            "vless-reality-vision": "主力 TCP 方案，带 Vision flow，并自动生成 X25519 密钥对。",
+            "vless-reality-grpc": "Reality 的 gRPC 方案，随机生成 serviceName，不带 Vision flow。",
+            "trojan-tcp-tls": "经典 Trojan TCP TLS，使用已挂载到容器中的证书文件。",
+            "vmess-ws-tls": "适用于 CDN 场景的 WebSocket TLS 方案。",
+            "hysteria2": "QUIC/HTTP3 传输，使用 h3 ALPN，并随机生成 Salamander 混淆密码。",
+            "mixed": "SOCKS 与 HTTP 组合监听器，不生成标准客户端分享链接。"
+        }
     },
-    "runtime": {
-      "checking": "检查中",
-      "confirmed": "运行状态已确认",
-      "unavailable": "不可用",
-      "health-unavailable": "无法获取 GOST 健康状态",
-      "refresh": "刷新运行状态",
-      "reload-xray": "重新加载 Xray",
-      "reload-xray-description": "仅重新构建并加载当前 Xray 配置文件，sing-box 和 GOST 保持运行。",
-      "reload-singbox": "重新加载 sing-box",
-      "reload-singbox-description": "仅重新构建并加载当前 sing-box 配置文件，Xray 和 GOST 保持运行。",
-      "sync-gost": "同步 GOST",
-      "sync-gost-description": "根据 Backend 期望状态重新协调 GOST 转发、限速文件和端口跳跃入口。"
+    "quick-deploy": {
+        "title": "一键搭建节点",
+        "steps": {
+            "node": "1. 选择节点和配置文件",
+            "protocols": "2. 选择协议",
+            "parameters": "3. 填写运行参数",
+            "preview": "4. 部署预览"
+        },
+        "node": "节点",
+        "select-node": "选择节点",
+        "online": "在线",
+        "offline": "离线",
+        "current-profile": "当前 Config Profile",
+        "no-profile": "未配置 Profile",
+        "config-profile": "Config Profile",
+        "select-profile": "选择 Config Profile",
+        "node-has-no-profile": "此节点没有活动 Config Profile，部署时会分配所选 Profile。",
+        "profile-switch-warning": "选择另一个 Profile 会替换该节点当前的 Inbound 选择；不同 Profile 的 Inbound 不能同时启用。",
+        "profile-switch-preview": "本次部署会把节点切换到另一个 Config Profile，旧 Profile 的 Inbound 无法跨 Profile 保留。",
+        "select-all-recommended": "全选推荐协议",
+        "available": "可用",
+        "unsupported": "暂不支持",
+        "vmess-disabled": "VMess WebSocket TLS 继续禁用，因为 Remnawave backend 3.4.x 尚未完整管理其 Host 和订阅输出。",
+        "host-address": "公网 Host 地址 / 域名",
+        "create-optional-hosts": "为工具型协议创建 Host",
+        "create-optional-hosts-description": "Mixed 默认不创建订阅 Host；仅在确实需要时启用。",
+        "server-description": "服务器说明",
+        "reality-settings": "Reality 设置",
+        "reality-target-domain": "REALITY 目标域名",
+        "reality-target-port": "REALITY 目标端口",
+        "server-name": "Server Name / SNI",
+        "reality-min-client-version": "REALITY 最低客户端版本",
+        "compatibility-compatible": "兼容 Mihomo + Sing-box（推荐）",
+        "compatibility-mihomo": "Mihomo 兼容",
+        "compatibility-xray": "Xray 原生安全默认",
+        "compatibility-unrestricted": "不限制版本",
+        "reality-compatibility-help": "只写入 REALITY 服务端 Inbound，不会复制到客户端 outbound。",
+        "reality-warning-mihomo": "此设置可能兼容 Mihomo，但上报 1.8.1 的当前 Sing-box REALITY 客户端可能被拒绝。",
+        "reality-warning-xray": "当前 Mihomo/OpenClash 和 Sing-box REALITY 客户端可能会被这个 Xray 原生最低版本拒绝。",
+        "reality-warning-unrestricted": "不限制版本可以最大化兼容性，但移除了显式的服务端版本下限，请结合安全策略审核。",
+        "apply-existing-reality-compatibility": "将 1.8.1 应用到选中的已有 REALITY Inbound",
+        "existing-reality-missing-version": "已有 REALITY Inbound 未显式设置 minClientVer：{{tags}}。除非勾选兼容更新选项，否则不会修改。",
+        "preview-reality-compatibility": "新建 REALITY 服务端 Inbound 将使用 minClientVer {{version}}。这是当前兼容策略，不代表对未来客户端永久承诺。",
+        "current-reality-compatibility": "当前客户端兼容性：Mihomo {{mihomo}}，Sing-box {{singbox}}。",
+        "compatible": "兼容",
+        "may-not-connect": "可能无法连接",
+        "tls-settings": "TLS 设置",
+        "domain": "域名 / SNI",
+        "certificate-file": "Remnawave 容器内证书文件",
+        "key-file": "Remnawave 容器内私钥文件",
+        "certificate-source": "证书来源",
+        "panel-certificate": "面板证书",
+        "custom-certificate": "自定义证书路径",
+        "panel-certificate-help": "面板证书会在 sing-box 启动前通过受保护链路同步到 Node。请在上方填写客户端 SNI / 域名。",
+        "panel-certificate-unavailable": "面板证书不可用。",
+        "generate-preview": "生成预览",
+        "generation-failed": "无法生成部署预览",
+        "deployment-failed": "部署失败",
+        "profile-changed": "Config Profile 已变化",
+        "review-refreshed-preview": "预览后检测到其他修改。本次没有写入，请检查刷新后的方案并再次确认。",
+        "preview-summary": "将新增 {{inbounds}} 个 Inbound，并创建 {{hosts}} 个 Host；匹配的已有资源会跳过。",
+        "protocol": "协议",
+        "port": "端口",
+        "transport": "传输方式",
+        "security": "安全方式",
+        "domain-or-sni": "Server Name / SNI",
+        "create": "创建",
+        "skip-existing": "已存在 · 跳过",
+        "skip-optional": "可选 · 跳过",
+        "no-runtime-ack-warning": "Remnawave 会把节点配置更新加入队列，但没有可靠的 Xray runtime ACK。结果只能确认关联已保存和节点当前在线状态，不能确认节点端 Xray 已成功解析配置。",
+        "confirm-deploy": "确认部署",
+        "back": "返回",
+        "status": {
+            "success": "成功",
+            "failed": "失败",
+            "skipped": "已跳过",
+            "pending": "等待中",
+            "unconfirmed": "无法确认"
+        },
+        "outcome": {
+            "success": "部署步骤已完成",
+            "partial": "部署部分完成",
+            "failed": "部署已停止",
+            "review-required": "需要重新检查"
+        },
+        "result-help": "已成功的资源会保留，可以使用相同选项安全重试。",
+        "result": {
+            "profile": "Config Profile 更新",
+            "node-inbounds": "节点 Inbound 启用",
+            "host": "Host",
+            "node-apply": "节点配置应用",
+            "rollback": "回滚",
+            "squads": "Internal Squad 授权",
+            "hopping": "Hysteria2 端口跳跃池"
+        },
+        "squad-phase-warning": "Phase 2A 不修改 Internal Squad 或用户。只有通过现有 Squad 流程授权这些 Inbound 后，新 Host 才会出现在相应用户的订阅中。",
+        "short-action": "一键搭建",
+        "compact-step-setup": "配置节点与协议",
+        "compact-step-done": "完成",
+        "auto-create-profile": "自动创建 {{core}} 配置文件",
+        "authorize-squads": "同时授权给 Internal Squads（可选）",
+        "authorize-squads-help": "勾选后部署完成会自动将新入站加入所选分组，用户订阅立即可见。",
+        "authorize-squads-placeholder": "选择要授权的分组（可多选）",
+        "create-hy2-hopping": "同时为 Hysteria2 入站创建默认端口跳跃池 (UDP 20000–29999)",
+        "create-hy2-hopping-help": "建完后可直接到「用户专属线路」给用户绑定端口跳跃。",
+        "advanced-options": "高级参数（可选，已有最佳实践默认值）",
+        "advanced-defaults-hint": "点击展开自定义证书、备注或兼容策略",
+        "preview-squads": "部署完成后将自动授权给分组：{{names}}",
+        "preview-hy2-hopping": "部署完成后将自动为新 Hysteria2 入站创建默认 UDP 20000–29999 端口跳跃池。",
+        "squad-authorized-count": "已将 {{inbounds}} 个入站自动授权至 {{count}} 个 Internal Squad。",
+        "hopping-pool-exists": "该 Hysteria2 入站已存在端口跳跃池，已跳过创建。",
+        "hopping-pool-created": "已自动创建默认端口跳跃池（UDP 20000–29999，每用户 20 端口，30 秒跳跃）。",
+        "squad-reminder-tip": "本次未选择 Internal Squad。若需在用户订阅中显示新节点，请将新入站添加到对应分组。",
+        "next-configure-relay": "继续配置一键中转"
     },
-    "notifications": {
-      "invalid-pool-title": "端口池无效",
-      "invalid-pool-message": "端口池必须至少能够容纳一个完整的用户端口分配范围。",
-      "loopback-required-title": "必须监听回环地址",
-      "loopback-required-message": "所选 Xray 入站必须明确监听 127.0.0.1 或 ::1。"
+    "relay": {
+        "title": "一键中转",
+        "steps": {
+            "node": "入口 Node",
+            "inbound": "入口 Inbound",
+            "target": "落地 URI",
+            "preview": "预览",
+            "result": "结果"
+        },
+        "select-entry-node": "选择接收客户端流量的入口 Node",
+        "node": "入口 Node",
+        "select-node": "选择入口 Node",
+        "online": "在线",
+        "offline": "离线",
+        "config-profile": "Config Profile",
+        "no-profile": "没有活动 Config Profile",
+        "node-has-no-profile": "此 Node 没有活动 Config Profile，必须先分配 Profile 才能部署中转。",
+        "select-entry-inbound": "选择一个活动 Inbound",
+        "entry-inbound": "入口 Inbound",
+        "select-inbound": "选择活动 Inbound",
+        "no-active-inbounds": "此 Node 当前 Config Profile 没有活动 Inbound。",
+        "paste-target": "粘贴落地节点 URI",
+        "target-uri": "落地节点 URI",
+        "supported-protocols": "支持：VLESS、VMess、Trojan、Shadowsocks、SOCKS、HTTP/HTTPS 代理；Shadowsocks plugin 会明确拒绝。",
+        "parse-error": "落地 URI 无法解析。",
+        "parsed-target": "已解析的落地目标",
+        "credentials-hidden": "预览会隐藏 UUID、用户名和密码，且不会把它们写入日志。",
+        "preview": "中转部署预览",
+        "preview-chain": "客户端 → 入口 Node → 入口 Inbound → Relay Outbound → 落地节点 → Internet",
+        "outbound": "Relay Outbound",
+        "routing-rule": "Routing Rule",
+        "runtime-warning": "Config Profile PATCH 会复用现有 Node reload 队列，但面板无法确认 Xray 已接受新的运行时配置。",
+        "generate-preview": "生成预览",
+        "preview-failed": "无法生成中转预览",
+        "deploy-failed": "中转部署失败",
+        "profile-changed": "Config Profile 已变化",
+        "review-refreshed-preview": "本次没有写入，请检查刷新后的方案并再次确认。",
+        "confirm": "确认中转",
+        "back": "返回",
+        "action": {
+            "create": "创建",
+            "reuse": "复用"
+        },
+        "status": {
+            "created": "已创建",
+            "failed": "失败",
+            "pending": "等待中",
+            "reused": "已复用",
+            "skipped": "已跳过",
+            "unconfirmed": "无法确认"
+        },
+        "outcome": {
+            "success": "中转完成",
+            "partial": "配置已保存，仍需验证运行时",
+            "failed": "中转失败",
+            "review-required": "需要重新检查"
+        },
+        "result-help": "JSON 写入成功不等于真实客户端流量已经从落地节点出网。",
+        "result": {
+            "outbound": "Relay Outbound",
+            "routing": "Routing Rule",
+            "profile": "Config Profile",
+            "reload": "Node reload",
+            "runtime": "Node runtime",
+            "connectivity": "连通性"
+        },
+        "manual-e2e": "人工 E2E：让客户端通过入口 Node 连接，然后请求 https://www.cloudflare.com/cdn-cgi/trace 或 ipinfo.io，确认公网 IP 等于落地节点 IP。",
+        "short-action": "一键中转",
+        "tabs": {
+            "configure": "新建 / 替换中转",
+            "existing": "当前中转列表"
+        },
+        "live-chain-preview": "实时链路预览",
+        "chain-client": "客户端",
+        "existing": {
+            "empty": "该节点当前 Xray 配置中还没有入口中转规则。",
+            "inbound-already-relayed": "入口 {{inbound}} 当前已中转至 {{outbound}}。",
+            "replace-checkbox": "替换该入站现有的中转规则（并清理不再使用的旧出站）",
+            "replace-submit": "确认替换中转",
+            "replace": "更换落地",
+            "remove": "解除中转",
+            "removed": "已解除中转规则（{{outbound}}）并保存配置。"
+        }
     },
-    "api": {
-      "get-policies-error": "获取限速策略失败",
-      "policy-created": "限速策略已创建",
-      "policy-updated": "限速策略已更新并同步",
-      "policy-removed": "限速策略已删除；受影响的线路现已恢复为不限速",
-      "get-routes-error": "获取用户线路失败",
-      "create-route-error": "创建用户线路失败",
-      "update-route-error": "更新用户线路失败",
-      "route-updated": "用户线路已更新并同步，请更新客户端订阅以获取最新端口配置。",
-      "create-route-unknown-error": "无法完成用户线路操作，请刷新线路列表确认状态后重试。",
-      "hopping-allocation-failed": "无法分配 Hysteria2 端口跳跃范围，请检查端口池容量和端口冲突。",
-      "hopping-config-incompatible": "端口跳跃配置与当前 sing-box Hysteria2 入站不兼容。",
-      "hopping-runtime-failed": "Node Port Hopping 规则应用失败，请检查 nftables 和 NET_ADMIN 权限。",
-      "runtime-sync-failed": "Node GOST 同步失败，请检查节点连接或 TLS 配置。",
-      "get-runtime-error": "获取 GOST 运行状态失败",
-      "get-hopping-error": "获取 Hysteria2 端口跳跃配置失败",
-      "runtime-confirmed": "运行状态已确认",
-      "route-created": "仅在 GOST 接受转发配置后，用户线路才会保存。",
-      "port-reallocated": "端口已重新分配",
-      "port-reallocated-message": "订阅输出现在将使用外部端口 {{port}}。"
+    "action-group": {
+        "feature": {
+            "reset-table": "重置表格样式",
+            "clear-filters": "清除筛选"
+        }
+    },
+    "use-table-columns": {
+        "last-connected-node": "最后连接节点",
+        "expire-at": "过期时间",
+        "data-usage": "数据用量",
+        "sub-link": "订阅链接",
+        "traffic-reset": "流量重置",
+        "never": "从不",
+        "online-at": "最后在线时间",
+        "lifetime-used": "累计使用量",
+        "sub-link-revoked-at": "订阅链接撤销于",
+        "created-at": "创建于",
+        "internal-squads": "内部分组",
+        "used-traffic": "已使用的流量(%)"
+    },
+    "header-buttons": {
+        "feature": {}
+    },
+    "header-action-buttons": {
+        "feature": {
+            "update-external-squads": "更新外部分组",
+            "external-squad-name": "外部分组名称",
+            "update-templates": "更新模板",
+            "template-name": "模板名称"
+        }
+    },
+    "nodes-header-action-buttons": {
+        "feature": {
+            "restart-all-nodes": "重启所有节点",
+            "search-nodes": "搜索节点",
+            "force-restart-description": "将保证所有节点完全重启 Xray 核心。",
+            "graceful-restart-description-1": "重启所有节点上的 Xray。 但如果节点哈希与当前的哈希相同，则请求可能无法实现。 这是默认的选项。",
+            "force": "强制执行",
+            "graceful": "平滑的"
+        }
+    },
+    "config-editor": {
+        "widget": {
+            "unsaved-changes": "修改未保存",
+            "your-changes-will-be-lost-if-you-leave-this-page-without-saving": "如果您离开此页面而不保存，您的更改将会丢失。",
+            "leave": "离开",
+            "stay": "留在当前页面"
+        }
+    },
+    "keypair": {
+        "widget": {
+            "generate-key-pair": "生成密钥对",
+            "both-keys": "双钥"
+        }
+    },
+    "create-host-modal": {
+        "widget": {
+            "new-host": "新建主机",
+            "please-select-the-config-profile-and-inbound": "请选择配置文件和入站配置"
+        }
+    },
+    "edit-host-modal": {
+        "widget": {
+            "edit-host": "编辑主机",
+            "dangling-host-cannot-be-cloned": "同名主机不能被克隆"
+        }
+    },
+    "create-node-modal": {
+        "widget": {
+            "create-node": "创建节点",
+            "back": "后退",
+            "connection-successful": "连接成功",
+            "connection-failed": "连接失败",
+            "open-node": "打开节点"
+        }
+    },
+    "edit-node-modal": {
+        "widget": {
+            "edit-node": "编辑节点"
+        }
+    },
+    "node-status-badge": {
+        "widget": {
+            "connected": "已连接",
+            "connecting": "连接中",
+            "disabled": "已禁用",
+            "disconnected": "已断开"
+        }
+    },
+    "create-user-modal": {
+        "widget": {
+            "user-description": "用户描述",
+            "expiry-date": "到期时间",
+            "pick-value": "选择值",
+            "traffic-reset-strategy": "流量重置策略",
+            "traffic-reset-strategy-description": "用户流量使用统计应多久重置一次",
+            "username-cannot-be-changed-later": "用户名之后无法更改",
+            "create-user": "创建用户",
+            "1-month": "+1 个月",
+            "3-months": "+3 个月",
+            "1-year": "+1 年",
+            "2099-year": "2099年",
+            "hwid-user-limit-description": "此功能只能在启用 <highlight>订阅 -> 设置 (HWID Limit)</highlight> 时才能正常工作。 <anchor>了解更多</anchor>。",
+            "disable-hwid-limit": "禁用 HWID 限制",
+            "hwid-device-limit": "HWID 设备限制",
+            "expire-at-description": "用户的订阅服务将于该时间结束。",
+            "internal-squads-description": "指定用户将加入的内部分组。"
+        }
+    },
+    "home-page": {},
+    "user-table": {
+        "widget": {
+            "error-loading-data": "数据加载错误",
+            "table-title": "用户"
+        }
+    },
+    "view-user-modal": {
+        "widget": {
+            "subscription-qr-code": "订阅二维码",
+            "edit-user-headline": "编辑用户",
+            "subscription-url-description-line-1": ".env 变量解析出的域名和路径：",
+            "subscription-url-description-line-2": "如需更改，请在 .env 文件中修改并使用以下命令重启 Remnawave：",
+            "management": "管理",
+            "danger-zone": "危险操作区",
+            "detailed-info": "用户详细信息",
+            "accessible-nodes": "授权访问节点",
+            "qr-code": "二维码"
+        }
+    },
+    "base-host-form": {
+        "remark": "备注",
+        "host": "主机",
+        "path": "路径",
+        "fingerprint": "浏览器指纹",
+        "security-layer": "安全层",
+        "tls-transport-layer-security": "TLS (传输层安全)",
+        "none": "None",
+        "inbounds-default": "入站默认值",
+        "extra-xhttp": "XHTTP 额外设置",
+        "xhttp-extra-params": "XHTTP 额外参数",
+        "address-description-line-1": "地址必须是连接目标的 IP 地址或域名。",
+        "address-description-line-2": "在大多数情况下，它应指向某一个在线节点。",
+        "port-description-line-1": "连接端口。",
+        "port-description-line-2": "在大多数情况下，必须与所选入站的端口匹配。",
+        "sni-description-line-1": "SNI 代表服务器名称。",
+        "sni-description-line-2": "如果未指定，将使用入站配置中的值。",
+        "host-visibility": "主机可见性",
+        "server-description-header": "服务器描述",
+        "server-description-placeholder": "最多 30 个字符",
+        "group-security": "安全",
+        "group-transport": "传输",
+        "group-subscription": "订阅",
+        "group-client": "特定客户端",
+        "group-advanced": "高级设置",
+        "hide-host": "隐藏主机",
+        "single-domain": "单个域名",
+        "default-mode-for-one-domain": "域名的默认模式",
+        "multi-domain": "多个域名",
+        "multi-domain-description": "多个域名用逗号分隔。Remnawave将随机选择其中一个域名。",
+        "wildcard-domain": "通配符域名",
+        "wildcard-domain-description": "子域的通配符模式。Remnawave将以 * 替换为随机生成的字符串。",
+        "override-sni-from-address": "从地址覆盖SNI地址",
+        "override-sni-from-address-description": "此选项用指定的地址字段值替换SNI值。这对于多域名配置或通配符域配置特别有用。",
+        "shuffled-hosts-hover-card": "随机排序的主机将放置在列表的顶端。",
+        "vless-route-description": "从 1 到 65535，0 或留空以禁用",
+        "shuffle-host": "随机排序主机",
+        "enable-x25519mlkem768": "启用 x25519mlkem768 ",
+        "pick-nodes-which-resolved-from-this-host-only-visual-assignment": "从主机中选择解析的节点。仅可视化。",
+        "nodes": "节点",
+        "select-a-xray-json-template": "选择一个 Xray JSON 模板",
+        "xray-json-template": "Xray JSON 模板",
+        "vital-parameters": "主要参数",
+        "exclude-this-host-from-specific-internal-squads": "从指定的内部小队排除此主机",
+        "excluded-internal-squads": "被排除的内部分组",
+        "keep-sni-blank": "保持SNI 为空",
+        "keep-sni-blank-description": "在某些情况下，SNI必须留空。使用此选项强制一个空的SNI。 请注意，此选项具有最高优先级，因此即使SNI已经设置，它也会被应用。",
+        "exclude-from-subscription-type": "从订阅类型中排除",
+        "hidden-host-description": "默认情况下，Remnawave 将不会在订阅中包含隐藏主机。隐藏主机可以在 Mihomo 和 Xray-Json Advant, Raw 中使用。",
+        "server-description-1": "在支持的客户端中，协议名称(例如无)将被此处指定的描述所取代。",
+        "server-description-2": "并非所有客户端应用程序都支持此功能。欲了解更多详情，请参阅下面列出的应用程序的文档。",
+        "supported-clients": "支持的客户端",
+        "mapper": "映射",
+        "internal-squads-mode-exclude": "排除",
+        "internal-squads-mode-allow-only": "仅允许",
+        "allowed-internal-squads": "已授权的内部分组",
+        "allow-this-host-only-for-specific-internal-squads": "仅在选定的内部分组显示此主机",
+        "group-assignment": "分配",
+        "access-mode": "接入方式",
+        "override-type": "覆盖类型",
+        "sni": "SNI",
+        "alpn": "ALPN",
+        "vless-route-id": "Vless 路由 ID",
+        "mux-params": "MUX",
+        "sockopt-params": "SockOpt",
+        "final-mask-params": "最终伪装层",
+        "pinned-peer-cert-sha256": "证书固定",
+        "verify-peer-cert-by-name": "通过名称验证证书固定",
+        "mihomo-x25519": "Mihomo X25519",
+        "mihomo-ip-version": "Mihomo IP 版本",
+        "no-options-title": "未配置其他内容",
+        "no-options-description": "这个 Host 使用上面指定的入站和基础配置，可以添加选项来改变它的生成方式，或者指定哪些用户可以使用它",
+        "no-bulk-options-title": "无更改队列",
+        "no-bulk-options-description": "您添加的每个选项都适用于所有选定的主机。留空则清除所有主机的字段。",
+        "bulk-option-will-be-cleared": "将清除所有选中的主机。",
+        "leave-field-untouched": "未触及此字段",
+        "options": "设置"
+    },
+    "base-node-form": {
+        "country": "国家",
+        "select-country": "选择国家",
+        "internal-name": "内部名称",
+        "internal-name-placeholder": "例如：US-NY-Node-01 ",
+        "e-g-example-com": "例如 example.com",
+        "traffic-tracking": "跟踪流量使用",
+        "limit": "限制",
+        "reset-day": "重置日期",
+        "e-g-1-31": "例如 \"1-31\" ",
+        "notify-percent": "达量通知百分比",
+        "e-g-50": "例如 50",
+        "consumption-m-line-1": "将所选倍率应用于用户的流量消耗（1.0 = 正常，0.5 = 减半，2.0 = 加倍）。",
+        "consumption-m-line-2": "简单来说，如果用户的流量上限是 1 GiB，且倍率为 2.0，用户实际只能使用 0.5 GiB 流量，但 Remnawave 会显示为已使用 1 GiB，并限制其继续使用。",
+        "node-vitals": "节点状态",
+        "consumption": "流量消耗",
+        "core-configuration": "核心配置",
+        "tracking-and-billing": "跟踪与计费",
+        "management": "管理"
+    },
+    "home": {
+        "page": {
+            "online-stats": "在线统计",
+            "bandwidth": "流量使用情况",
+            "remnawave-usage": "Remnawave 使用情况",
+            "process-details": "进程详情"
+        },
+        "runtime-info": {
+            "title": "运行时指标",
+            "subtitle": "运行时卡片上每个数值的实际含义",
+            "intro": "每张卡片都展示了一个 <highlight>Remnawave 进程</highlight> 的实时状态快照。可通过本说明了解每项指标的含义，以及在什么情况下需要关注或排查问题。",
+            "instance-types-title": "进程类型",
+            "instance-types-description": "Remnawave 被拆分为多个专门化进程。每个进程都有各自独立的职责、内存空间以及事件循环",
+            "api-description": "负责处理来自仪表盘以及订阅接口的所有 HTTP 请求。这是系统中<highlight>主要面向用户的核心进程</highlight> —— 几乎所有面板操作和订阅请求都会由这里进行处理。",
+            "scheduler-description": "一个由 <highlight>cron 定时任务驱动的调度器</highlight>。它本身并不执行任何实际工作 —— 在设定的时间点，它只会向队列中推送一个任务，随后由 <highlight>Processor</highlight> 处理该任务。",
+            "processor-description": "实际运行任务的 <highlight>worker</highlight>。它负责消费队列中的任务，并执行大量耗时操作，例如 <highlight>节点健康检查</highlight>、按用户和节点进行的 <highlight>流量聚合统计</highlight>，以及其他不能阻塞 API 的长时间运行任务。",
+            "memory-description": "进程中用于存放其运行时工作数据的内存区域。所有数值均由 Node.js 实时采集并报告。",
+            "heap-description": "由 <highlight>V8</highlight>-Node.js 引擎管理的 JavaScript 对象所使用的内存。显示格式为 <highlight>已使用 / 总量</highlight>。较高的占用比例通常是<highlight>正常且健康的</highlight> —— V8 会尽可能保留已申请的内存，直到确实需要更多内存时才继续扩容，因此像 <highlight>100 / 120 MB</highlight> 这样的数值是正常现象，并不代表内存告警。",
+            "rss-description": "<highlight>驻留集大小 </highlight> —— 操作系统实际分配给该进程的总物理内存，包括堆内存、本地代码以及共享库。它是判断<highlight>该进程实际占用了多少 RAM 内存</highlight>的最佳单一指标。",
+            "external-description": "由绑定到 JavaScript 的原生 C++ 对象在 V8 之外持有的内存。常见来源包括 <highlight>已打开的 socket</highlight>、<highlight>流（streams）</highlight>以及基于 Buffer 的数据负载。",
+            "array-buffers-description": "专门分配给 <highlight>ArrayBuffer</highlight> 和 <highlight>Buffer</highlight> 实例的内存（用于原始二进制数据）。这部分内存属于 <highlight>External</highlight> 内存的一个子集。",
+            "event-loop-description": "驱动 Node.js 中所有异步工作的单线程事件循环的健康状态。如果该循环被阻塞，整个进程将会停滞。",
+            "delay-description": "连续两次事件循环 tick 之间的平均间隔时间。健康状态通常接近 <highlight>0–2 毫秒</highlight>。数值越高，通常意味着事件循环正被较长时间的同步任务阻塞。",
+            "p99-description": "测量时间窗口内事件循环延迟的 <highlight>99 百分位</highlight>。它能够反映平均值所掩盖的最坏情况延迟，对于发现偶发性的延迟尖峰非常有用。",
+            "active-handles-description": "保持事件循环持续运行的长期资源，例如 <highlight>已打开的 socket 连接</highlight>、<highlight>定时器</highlight> 以及 <highlight>文件描述符</highlight>。数量在稳定范围内通常属于正常现象；若出现<highlight>持续无上限增长</highlight>，则往往是资源泄漏的重要信号。"
+        }
+    },
+    "login-form": {
+        "feature": {
+            "sign-in": "登录",
+            "your-password": "您的密码"
+        }
+    },
+    "statistic-nodes": {
+        "component": {
+            "current-month": "本月",
+            "7-days": "7 天",
+            "14-days": "14 天",
+            "30-days": "30 天",
+            "60-days": "60 天",
+            "90-days": "90 天",
+            "180-days": "180 天",
+            "total-traffic": "总计使用流量",
+            "total-traffic-placeholder": "总计使用流量: {{totalTraffic}}",
+            "top-nodes": "活跃节点",
+            "node": "节点",
+            "traffic": "流量",
+            "3-days": "3 天"
+        }
+    },
+    "get-expiration-text": {
+        "util": {
+            "expires-in": "{{expiration}} 后过期",
+            "expired": "{{expiration}} 前已过期",
+            "unknown": "未知"
+        }
+    },
+    "reset-data": {
+        "constants": {
+            "reset-monthly": "每月重置",
+            "reset-weekly": "每周重置",
+            "reset-daily": "每日重置",
+            "never-reset": "永不重置",
+            "reset-monthly-by-creation-date": "重置每月(创建日期)",
+            "reset-monthly-by-custom-day": "每月指定日期重置"
+        }
+    },
+    "data-usage": {
+        "column": {
+            "monthly": "每月",
+            "weekly": "周",
+            "daily": "日",
+            "monthly-custom-day": "每月 · {{day}}日"
+        }
+    },
+    "get-time-ago": {
+        "util": {
+            "invalid-date": "无效日期",
+            "not-connected-yet": "尚未连接"
+        }
+    },
+    "bulk-user-actions-modal": {
+        "widget": {
+            "user-deletion-description": "删除所有特定状态的用户。如果您删除状态为“活跃”的用户，应重启所有节点以使更改生效。",
+            "select-status": "按状态删除"
+        }
+    },
+    "register-form": {
+        "feature": {
+            "generate": "生成并复制",
+            "confirm-password": "确认密码",
+            "sign-up": "注册",
+            "password-copied": "密码已复制",
+            "password-copied-message": "密码已复制到剪贴板",
+            "password-copied-error": "复制密码到剪贴板失败",
+            "passwords-do-not-match": "密码不匹配",
+            "password-too-short": "最少 24 个字符",
+            "register-description": "创建一个超级管理员账户以开始使用",
+            "registration": "注册"
+        }
+    },
+    "remarks-manager": {
+        "widget": {
+            "enter-remark": "输入备注"
+        }
+    },
+    "subscription-settings": {
+        "widget": {
+            "validation-error": "验证错误",
+            "main-settings": "主要设置",
+            "you-must-add-at-least-one-remark-with-text": "您必须至少添加一个带有文本的备注",
+            "user-status-remarks-description": "如果用户已过期、受限或禁用，以下信息将显示在订阅页面中。",
+            "user-status-remarks-description-line-2": "您可以为每种状态添加多个备注。",
+            "serve-json-at-base-subscription": "在基础订阅提供 JSON",
+            "serve-json-description": "在基础订阅路径（无需附加 /json）提供 JSON 配置。如果客户端支持，将提供 JSON，否则将照常提供。",
+            "custom-remarks": "自定义备注"
+        }
+    },
+    "multi-select-hosts": {
+        "feature": {
+            "dangling-hosts-skipped": "已跳过 {{count}} 个未关联的主机，未执行克隆。"
+        }
+    },
+    "edit-many-hosts-drawer": {
+        "confirm-title": "确认批量更新",
+        "confirm-description": "以下字段将应用于 {{count}} 个主机:",
+        "no-changes-title": "无需更新",
+        "no-changes-description": "您尚未修改任何字段。"
+    },
+    "delete-all-users-by-status": {
+        "feature": {
+            "deleting-users": "正在删除用户..."
+        }
+    },
+    "bulk-all-user-actions-tabs": {
+        "update": {
+            "tab": {
+                "feature": {
+                    "select-status": "选择状态",
+                    "update-users": "更新用户"
+                }
+            }
+        },
+        "actions": {
+            "tab": {
+                "feature": {
+                    "reset-traffic-description": "将所有选定用户的流量使用重置为零"
+                }
+            }
+        },
+        "danger": {
+            "tab": {
+                "feature": {
+                    "delete-users-by-status": "按状态删除用户",
+                    "delete-users-by-status-description": "永久删除所有具有选定状态的用户"
+                }
+            }
+        }
+    },
+    "bulk-user-actions": {
+        "actions": {
+            "tab": {
+                "feature": {
+                    "revoke-subscription": "重置订阅",
+                    "perform-action-on-users": "对 {{usersCount}} 位选定用户执行操作",
+                    "revokes-subscription-for-all-selected-users": "撤销所有选定用户的订阅",
+                    "specify-internal-squads-that-will-be-assigned-to-the-user": "指定用户的内部分组",
+                    "extend-expiration-date": "延长到期日期",
+                    "enter-the-number-of-days-to-extend-the-expiration-date": "输入延长到期日的天数",
+                    "extend-days": "延长天数",
+                    "extend": "延长",
+                    "extend-expiration-date-description": "将天数添加到选定用户的到期日期。天数将添加到当前每个用户的到期日期。"
+                }
+            }
+        },
+        "danger": {
+            "tab": {
+                "feature": {
+                    "delete-users": "删除用户",
+                    "permanently-deletes-all-selected-users-and-their-data": "永久删除所有选定用户及其数据"
+                }
+            }
+        }
+    },
+    "get-user-subscription-links": {
+        "feature": {
+            "connection-keys": "连接密钥"
+        }
+    },
+    "active-sessions-drawer": {
+        "widget": {
+            "requirements": "需求",
+            "warning-activity": "当 <highlight>Xray-Core</highlight> 认为 <highlight>连接仍然打开</highlight>时，将显示IP地址。 这可能导致某些显示的IP地址实际未连接。 使用 <highlight>时钟</highlight> 图标跟踪指定IP的最后活动。",
+            "warning-version": "Remnawave 节点版本 <highlight>{{version}}</highlight> 或者更高",
+            "warning-docker": "将以下内容添加到 Remnawave 节点的 <highlight>docker-compose.yml</highlight> 内(/opt/remnanode)",
+            "warning-patience": "获取数据可能需要一些时间，不要关闭此窗口！",
+            "warning-n-plus-one": "<highlight>请注意</highlight>: 由于缺乏批量数据检索方法，此请求会使 <highlight>Xray-Core</highlight> 的 gRPC API 执行<highlight>N+1</highlight> 次操作。 <highlight>N</highlight> 是当前给定节点上的在线用户数。",
+            "fetching": "正在获取活动会话...",
+            "progress": "已完成 {{completed}} 个，共 {{total}} 个",
+            "job-failed-description": "无法获取活动会话",
+            "active-ips-across-nodes": "活跃的 IP 地址",
+            "distinct-ips": "独立的IP地址"
+        }
+    },
+    "detailed-user-info-drawer": {
+        "widget": {
+            "detailed-user-info": "用户详细信息",
+            "user-information": "用户信息",
+            "short-uuid": "短 UUID",
+            "email": "邮箱",
+            "telegram-id": "Telegram ID",
+            "traffic-information": "流量使用信息",
+            "used-traffic": "已用流量",
+            "lifetime-used-traffic": "累计已用流量",
+            "traffic-limit": "流量限制",
+            "traffic-limit-strategy": "流量限制策略",
+            "last-traffic-reset": "上次流量重置日期",
+            "subscription-information": "订阅信息",
+            "expires-at": "到期时间",
+            "revoked-at": "重置时间",
+            "connection-information": "连接信息",
+            "trojan-password": "Trojan 密码",
+            "ss-password": "SS 密码",
+            "last-online": "最后在线",
+            "last-connected-node": "最后连接节点",
+            "timestamps": "时间戳",
+            "active-internal-squads": "激活的的内部分组"
+        }
+    },
+    "subscription-tabs": {
+        "widget": {
+            "show-custom-remarks": "显示自定义备注",
+            "show-custom-remark-description-line-2": "如果禁用此设置，过期、受限和禁用用户将收到实际为空的主机列表。",
+            "additional-response-headers": "响应头",
+            "headers-that-will-be-sent-with-subscription-content": "将与订阅内容一起发送的响应头。",
+            "randomize-hosts": "随机排序主机",
+            "randomize-hosts-description": "在订阅内容中随机排序主机",
+            "additional-options": "附加选项",
+            "configure-additional-subscription-options": "配置附加订阅选项"
+        }
+    },
+    "nodes-realtime-metrics": {
+        "widget": {
+            "download-speed": "下载速度",
+            "upload-speed": "上传速度"
+        }
+    },
+    "internal-squads-usage-drawer": {
+        "info": {
+            "title": "如何计算使用量",
+            "summary": "返回所选时间范围内，总流量达到或超过指定阈值的内部组成员，并列出每位成员的<b>总流量</b>",
+            "nodes-title": "哪些节点被计算",
+            "nodes-intro": "一个分组没有直接绑定到节点 — 链接是通过输入而产生的：",
+            "nodes-step-1": "该内部分组中的所有入站均已被使用。",
+            "nodes-step-2": "对于每个嵌入符，它所属的配置配置文件已被解析。",
+            "nodes-step-3": "仅当节点使用了该配置文件且其状态为<b>启用</b>，并且该节点上的对应入站（Inbound）也已启用时，该节点才会被计入统计",
+            "nodes-outro": "因此，仅统计小组成员<hl>当前实际能够连接</hl>的节点。如果该小组在任何节点上都没有可用的入站，则返回的列表为空。",
+            "traffic-title": "流量计算方式",
+            "traffic-granularity": "统计数据按<b>天</b>存储：一条记录 = 用户 + 节点 + 日期。节点数据大约每 <hl>2 分钟</hl> 刷新一次到数据库，因此当天的数据接近实时，最多可能延迟几分钟。",
+            "traffic-sum": "对于每位成员，会汇总其从 <code>start</code> 开始到 <code>end</code> 结束（包含这两个日期，UTC）的所有按天、按节点统计的记录。",
+            "traffic-threshold": "仅返回总流量 <b>≥ minTotalBytes</b> 的用户。流量以<hl>原始字节数（Raw Bytes）</hl>返回，不进行任何四舍五入。",
+            "caveats-title": "要牢记的内容",
+            "caveats-per-node": "流量按<b>整个节点</b>统计，而不是按入站 统计。如果某个节点被多个小组共享（即其活动配置文件同时服务于其他入站），则用户的总流量会包含其在该节点上的全部流量——包括通过其他小组 入站 产生的流量。因此，该统计值只是一个<hl>上限估计</hl>，而不是精确的小组流量归属。",
+            "caveats-membership": "小组成员关系和节点集合均以<b>请求发起时</b>的状态为准，而非历史状态。已退出小组的用户不会出现在返回结果中（即使其在统计期间产生过流量）；新加入小组的用户则会显示整个统计期间的全部流量，包括加入小组之前的流量。节点活动配置文件的变更也遵循相同规则。",
+            "caveats-sorting": "返回列表按<b>用户 ID</b> 排序，而不是按流量排序。由于流量数据会实时变化，分页之间的数据可能发生漂移。若需排查流量滥用者，建议设置 <code>minTotalBytes</code> 阈值，而不是遍历所有用户。"
+        }
+    },
+    "get-hwid-user-devices": {
+        "feature": {
+            "unknown": "未知",
+            "model": "型号",
+            "added": "添加时间",
+            "delete-device": "删除设备",
+            "devices": "设备",
+            "hwid-devices": "HWID 设备列表",
+            "delete-all-devices": "删除所有设备"
+        }
+    },
+    "headers-manager": {
+        "widget": {
+            "key": "键",
+            "value": "值",
+            "add-header": "添加 header"
+        }
+    },
+    "template-selector": {
+        "search-templates": "搜索模板...",
+        "official-templates": "官方模板",
+        "author-templates": "{{author}} 模板",
+        "modal": {
+            "load-template": "加载模板"
+        },
+        "add-template": "添加模板"
+    },
+    "use-download-template": {
+        "failed-to-load-template": "加载模板失败",
+        "template-loaded": "模板已加载",
+        "template-name-has-been-loaded-into-the-editor": "{{name}} 已加载到编辑器中",
+        "load-failed": "加载失败",
+        "failed-to-load-template-please-try-again": "加载模板失败，请重试。",
+        "select-template-to-load": "选择要加载的模板"
+    },
+    "pm2-metrics": {
+        "total-processes": "进程总数",
+        "total-memory": "总内存使用"
+    },
+    "internal-squads-grid": {
+        "widget": {
+            "no-internal-squads": "暂无内部分组",
+            "create-your-first-internal-squad-to-get-started": "创建第一个内部分组，开始使用",
+            "delete-squad": "删除分组",
+            "users": "用户"
+        }
+    },
+    "config-profiles-grid": {
+        "widget": {
+            "no-config-profiles": "暂无配置文件",
+            "create-your-first-config-profile-to-get-started": "创建你的第一个配置文件以开始",
+            "delete-profile": "删除文件",
+            "nodes": "节点",
+            "quick-view": "快速查看",
+            "xray-config": "Xray 配置"
+        }
+    },
+    "view-infra-provider": {
+        "drawer": {
+            "widget": {
+                "infra-provider": "网络提供商",
+                "name-description": "提供商名称。用于在界面中识别该提供商。",
+                "enter-provider-name": "输入提供商名称",
+                "favicon-link": "Favicon 链接",
+                "enter-favicon-link": "输入 Favicon 链接",
+                "favicon-link-description": "Favicon 链接是提供商图标的链接。用于在界面中显示该提供商的图标。你也可以直接输入域名。",
+                "login-url": "登录网址",
+                "enter-login-url": "输入登录网址",
+                "login-url-description": "登录网址是该提供商登录页面的链接，可帮助你快速跳转到其登录页面。"
+            }
+        }
+    },
+    "update-billing-date-modal": {
+        "widget": {
+            "update-billing-date": "更新计费日期",
+            "current-date": "当前日期",
+            "new-date": "新日期",
+            "tomorrow": "明天",
+            "next-month": "下个月"
+        }
+    },
+    "infra-providers-table": {
+        "widget": {
+            "no-providers-found": "未找到提供商。"
+        }
+    },
+    "infra-billing-records-table": {
+        "widget": {
+            "no-billing-records-found": "未找到账单记录"
+        }
+    },
+    "infra-billing-nodes": {
+        "widget": {
+            "no-nodes-found": "未找到任何节点。",
+            "add-a-node": "添加一个节点",
+            "update-multiple-nodes": "升级多个节点"
+        }
+    },
+    "create-infra-billing-record": {
+        "modal": {
+            "widget": {
+                "please-select-a-provider": "请选择一个网络提供商",
+                "bill-record": "账单记录",
+                "billed-at": "账单日期",
+                "the-date-and-time-when-the-bill-was-paid": "账单支付的日期和时间。",
+                "payment-amount-usd": "付款金额（美元）",
+                "amount": "金额"
+            }
+        }
+    },
+    "create-infra-billing-node": {
+        "modal": {
+            "widget": {
+                "please-select-a-provider-and-billing-node": "请选择一个网络提供商和计费节点",
+                "next-billing-at": "下次计费时间",
+                "next-billing-at-description": "计费节点将被计费的日期和时间。Remnawave 将会通知你即将到来的账单。",
+                "existing": "已存在",
+                "custom": "自定义",
+                "custom-name-description": "当节点不由 Remnawave 管理时使用自定义名称。"
+            }
+        }
+    },
+    "active-nodes-list": {
+        "modal": {
+            "shared": {
+                "this-profile-is-not-active-on-any-nodes": "该配置文件未在任何节点上激活"
+            }
+        }
+    },
+    "config-profile-card": {
+        "shared": {
+            "active-on-nodes": "已在节点上激活"
+        },
+        "widget": {
+            "loading-computed-config-profile": "正在加载配置文件……",
+            "computed-config-profile-loaded-successfully": "已成功加载配置文件",
+            "the-computed-config-profile-description": "显示所有片段合并后的最终配置文件。",
+            "view-computed": "查看视图"
+        }
+    },
+    "flat-inbound-checkbox-card": {
+        "shared": {
+            "inbound-config-inbound-tag": "入站配置：{{inboundTag}}"
+        }
+    },
+    "virtualized-flat-inbounds-list": {
+        "shared": {
+            "no-inbounds-found": "未找到入站连接"
+        }
+    },
+    "select-billing-node": {
+        "shared": {
+            "no-billing-nodes-available": "无可用计费节点",
+            "select-the-billing-node": "请选择计费节点。",
+            "select-billing-node": "选择计费节点..."
+        }
+    },
+    "select-infra-provider": {
+        "shared": {
+            "infrastructure-provider": "网络提供商",
+            "no-providers-available": "无可用网络提供商",
+            "select-the-infrastructure-provider": "请选择网络提供商。",
+            "select-provider": "选择网络提供商..."
+        }
+    },
+    "internal-squads-list": {
+        "widget": {
+            "search-internal-squads": "搜索内部分组……",
+            "no-squads-found": "未找到分组"
+        }
+    },
+    "user-accessible-nodes": {
+        "modal": {
+            "widget": {
+                "user-accessible-nodes": "用户可访问节点"
+            }
+        }
+    },
+    "internal-squads": {
+        "drawer": {
+            "widget": {
+                "config-profiles": "配置文件",
+                "flat-list": "扁平列表",
+                "selected": "已选择",
+                "unselected": "未选择",
+                "edit-internal-squad": "编辑内部分组",
+                "selected-inbounds": "已设置的入站：{{count}}"
+            }
+        }
+    },
+    "host-select-inbound": {
+        "feature": {
+            "choose-an-inbound-to-apply-to-the-host": "选择一个入站配置应用到该主机"
+        }
+    },
+    "show-config-profiles-with-inbounds": {
+        "feature": {
+            "no-config-profile-selected": "未选择配置文件",
+            "choose-a-profile-to-configure-inbounds-for-this-node": "选择一个配置文件以为该节点配置入站"
+        }
+    },
+    "access-settings-card": {
+        "access-settings": "访问设置",
+        "select-an-external-squad-to-apply-custom-settings-to-this-user": "为此用户选择外部分组来应用自定义设置。",
+        "external-squad": "外部分组",
+        "select-an-external-squad": "选择一个外部分组..."
+    },
+    "device-tag-settings-card": {
+        "device-and-tag-settings": "设备与标签设置"
+    },
+    "user-identity-creation-card": {
+        "user-identity": "用户身份"
+    },
+    "hosts-config-profiles": {
+        "drawer": {
+            "widget": {
+                "unknown-inbound": "未知的入站",
+                "assign-an-inbound-to-the-host": "指定一个入站到主机"
+            }
+        }
+    },
+    "stats": {
+        "widget": {
+            "upcoming-in": "{{month}} 即将到账",
+            "nodes-pending-payment": "待付款节点",
+            "payments-in": "{{month}} 的付款",
+            "total-payments-made": "已完成付款总数",
+            "total-spent": "总支出",
+            "lifetime-spending": "累计支出",
+            "payment-overdue": "付款已过期",
+            "all-up-to-date": "全部已更新"
+        }
+    },
+    "disclaimer-overlay": {
+        "title": "免责声明",
+        "subtitle": "请在您继续之前阅读此消息。",
+        "intro": "Remnawave 是一款<highlight>开源、自托管</highlight>的代理和用户管理工具。其提供方式为<warning>“按现状提供（As Is）”，不附带任何形式的保证，无论是明示还是默示保证</warning>。",
+        "responsibility": "您需对本软件的部署和使用方式承担全部责任。",
+        "compliance": "您必须遵守所在司法管辖区适用的所有法律法规。",
+        "liability": "开发者和贡献者对任何误用、损害或数据丢失均不承担任何责任。",
+        "license-acknowledgement": "继续操作即表示您已阅读并同意<anchor>许可协议条款</anchor>。",
+        "accept-button": "我已了解并接受"
+    },
+    "connection-status-overlay": {
+        "connection-lost": "连接中断",
+        "reconnecting": "正在重新连接..."
+    },
+    "mobile-warning-overlay": {
+        "mobile-device-detected": "检测到移动设备",
+        "description-line-1": "此页面包含复杂的表格，可能不适合在移动设备上使用。",
+        "description-line-2": "以下是一些可在移动设备上管理表格的控制选项。",
+        "show-or-hide-columns": "显示或隐藏列",
+        "adjust-row-spacing-density": "调整行间距密度",
+        "toggle-fullscreen-table-view": "切换全屏表格视图",
+        "desktop-recommended": "推荐使用桌面设备",
+        "or": "或",
+        "rotate-device": "旋转设备",
+        "i-understand-continue-anyway": "我已了解，仍要继续"
+    },
+    "internal-squad-header-action-buttons": {
+        "feature": {
+            "squad-name": "分组名称",
+            "enter-squad-name": "输入分组名称"
+        }
+    },
+    "config-profiles-header-action-buttons": {
+        "feature": {
+            "create-a-new-config-profile-by-entering-a-name-below": "在下方输入名称以创建新的配置文件。",
+            "you-can-customize-xray-config-after-creation": "创建后，您可以自定义 Xray 配置。",
+            "profile-name": "配置文件名称",
+            "enter-profile-name": "输入配置文件名称"
+        }
+    },
+    "restart-node-button": {
+        "feature": {
+            "restart": "重新启动",
+            "restart-description-line-1": "确保节点完全重启Xra核心。建议选中。",
+            "restart-description-line-2": "重启所有节点上的 Xray。 但如果节点哈希与当前的哈希相同，则请求可能无法实现。 这是默认的选项。"
+        }
+    },
+    "node-details-card": {
+        "show-zero-values": "显示为 0 的值",
+        "hide-zero-values": "隐藏为 0 的值",
+        "no-inbound-traffic-data": "无入站流量数据",
+        "no-outbound-traffic-data": "无出站流量数据",
+        "widget": {
+            "node-details": "节点详情",
+            "enable-node": "启用节点",
+            "disable-node": "禁用节点",
+            "config-profile-or-inbounds-is-missing": "缺少配置文件或者入站配置",
+            "xray-core-version": "Xray 核心版本",
+            "remnawave-node-version": "节点版本，@remnawave/节点"
+        }
+    },
+    "config-profiles": {
+        "drawer": {
+            "widget": {
+                "config-profiles": "配置文件",
+                "no-inbounds-selected": "未选择入站配置"
+            }
+        }
+    },
+    "node-system-card": {
+        "widget": {
+            "system-info": "系统信息",
+            "memory": "内存",
+            "network": "网络",
+            "kernel": "内核"
+        }
+    },
+    "node-stats": {
+        "card": {
+            "traffic-refill-in-days": "流量重置(天)：",
+            "represents-the-uptime-of-the-xray-core": "表示Xray 核心的运行时间"
+        }
+    },
+    "host-tags-input": {
+        "tags-are-not-visible-to-end-users-tag-will-be-sent-with-raw-subscription-only": "标签对最终用户不可见。标签将只能与 Raw 订阅一起发送。"
+    },
+    "internal-squad-accessible-nodes": {
+        "modal": {
+            "widget": {
+                "internal-squad-accessible-nodes": "内置分组授权访问节点"
+            }
+        }
+    },
+    "config-profile-inbounds": {
+        "drawer": {
+            "widget": {
+                "fetching-inbounds": "正在获取入站配置...",
+                "inbounds-with-active-squads": "入站配置（活跃的内部分组）"
+            }
+        }
+    },
+    "get-user-subscription-request-history": {
+        "feature": {
+            "request-history": "请求历史"
+        }
+    },
+    "use-hwid-inspector-table-columns": {
+        "device-model": "设备型号"
+    },
+    "hwid-inspector-table": {
+        "widget": {
+            "hwid-devices-list": "HWID 设备列表"
+        }
+    },
+    "hwid-inspector-metrics": {
+        "widget": {
+            "total-unique-devices": "唯一设备总数",
+            "total-hwid-devices": "HWID 设备总数",
+            "avg-devices-per-user": "平均每个用户设备数",
+            "platform-distribution": "平台分布",
+            "app-distribution": "应用分布",
+            "no-platform-data": "无平台数据",
+            "no-app-data": "无可用数据"
+        }
+    },
+    "use-srh-inspector-table-columns": {
+        "request-ip": "请求IP地址",
+        "response-type": "响应类型",
+        "rule-name": "规则名称"
+    },
+    "srh-inspector-metrics": {
+        "widget": {
+            "requests": "请求数",
+            "hourly-request-statistics": "每小时请求统计",
+            "no-hourly-data-available": "没有可用的小时数据"
+        }
+    },
+    "linked-hosts-drawer": {
+        "widget": {
+            "assigned-hosts": "指定主机",
+            "no-hosts-assigned-to-this-node": "没有分配给此节点的主机"
+        }
+    },
+    "get-node-linked-hosts": {
+        "feature": {
+            "linked-hosts": "关联主机"
+        }
+    },
+    "snippets": {
+        "drawer": {
+            "widget": {
+                "snippet-cannot-be-empty": "片段不能为空",
+                "snippet-cannot-contain-empty-objects": "片段不能包含空对象",
+                "more-items": "更多项目...",
+                "create-snippet": "创建片段",
+                "snippet-name": "片段名称",
+                "enter-snippet-name-cannot-be-changed-later": "输入片段名称 (稍后不能更改)",
+                "snippet-is-valid": "片段有效",
+                "edit-snippet": "编辑片段",
+                "snippets": "片段",
+                "new-snippet": "新建片段"
+            }
+        }
+    },
+    "response-rules-editor-actions": {
+        "feature": {
+            "response-rules-debugger": "响应规则调试器",
+            "response-rules-debugger-description-1": "使用此 cURL 命令来测试您的响应规则如何匹配不同的请求头.",
+            "response-rules-debugger-description-2": "您可以将其导入到：",
+            "or": "，或",
+            "curl-command": "cURL 命令",
+            "copy-curl-command": "复制 cURL 命令",
+            "debugger": "调试器"
+        }
+    },
+    "copy-docker-compose": {
+        "widget": {
+            "copy-docker-compose-yml": "复制 docker-compose.yml"
+        }
+    },
+    "create-node-step-1-connection": {
+        "copy-the": "复制",
+        "content-for-the-remnawave-node-below": "以下是 Remnawave 节点的内容。",
+        "learn-more": "了解更多。",
+        "domain-or-ip": "域名或IP",
+        "additional-options": "附加参数"
+    },
+    "create-node-step-3-status": {
+        "establishing-mtls-connection": "正在建立mTLS连接...",
+        "xray-core-is-up-and-running": "Xray 核心正在运行！",
+        "remnawave-will-try-to-reconnect-shortly": "Remnawave 将很快尝试重新连接...",
+        "no-errors-so-far": "到目前为止没有错误"
+    },
+    "external-squad-card": {
+        "widget": {
+            "users": "用户"
+        }
+    },
+    "internal-squads-with-store": {
+        "drawer": {
+            "widget": {
+                "users": "用户"
+            }
+        }
+    },
+    "external-squads": {
+        "drawer": {
+            "widget": {
+                "subscription-templates": "订阅模板",
+                "subscription-templates-description-line-1": "为每个订阅类型选择一个模板。如果没有选择，默认模板将自动使用。",
+                "subscription-templates-description-line-2": "请注意，《响应规则》有更高的优先级别。",
+                "select-a-template": "选择一个模板",
+                "default-template-in-use": "正在使用默认模板...",
+                "edit-external-squad": "编辑外部分组",
+                "templates": "模板",
+                "settings": "设置",
+                "remarks": "备注"
+            }
+        }
+    },
+    "external-squads-grid": {
+        "widget": {
+            "no-external-squads": "暂无外部分组",
+            "no-external-squads-line-1": "外部分组允许您为特定用户组自定义设置。",
+            "no-external-squads-line-2": "你可以覆盖每个分组的默认订阅模板和其他设置。",
+            "no-external-squads-line-3": "创建一个分组并指定用户应用自定义配置。"
+        }
+    },
+    "external-squads-settings": {
+        "tab": {
+            "widget": {
+                "override-subscription-settings-for-this-external-squad": "覆盖此外部分组的订阅设置",
+                "add-override": "添加重写"
+            }
+        }
+    },
+    "srr-advanced-warning-overlay": {
+        "warning-line-1": "这个功能是为了解潜在风险和影响的高级用户设计的。",
+        "incorrect-configuration-line-1": "配置错误",
+        "incorrect-configuration-line-2": "可能导致异常行为",
+        "review-settings-carefully-line-1": "谨慎审查设置",
+        "review-settings-carefully-line-2": "应用更改前"
+    },
+    "auth-settings": {
+        "header": {
+            "title": "认证方式",
+            "description": "管理您的认证方式。"
+        },
+        "error-modal": {
+            "title": "更新失败",
+            "description": "更新身份验证设置时发生错误。请检查下面的错误详情，然后重试。",
+            "unknown-error": "请求失败，出现未知错误。"
+        },
+        "passkey": {
+            "title": "Passkey",
+            "manage-button": "管理",
+            "rpId": {
+                "label": "前端域名",
+                "description": "不带http协议标头的前端域名 (如：example.com)"
+            },
+            "origin": {
+                "label": "后端域名",
+                "description": "符合https规则的后端域名 (如：https://api.example.com)"
+            }
+        },
+        "password": {
+            "title": "密码"
+        },
+        "telegram": {
+            "adminIds": {
+                "label": "允许的管理员 ID",
+                "placeholder": "输入管理员 ID"
+            }
+        },
+        "fields": {
+            "clientId": {
+                "label": "客户端 ID",
+                "description": "提供商 OAuth2 客户端 ID",
+                "placeholder": "输入客户端 ID"
+            },
+            "clientSecret": {
+                "label": "客户端密钥",
+                "description": "提供商 OAuth2 客户端密钥",
+                "placeholder": "输入客户端密钥"
+            },
+            "plainDomain": {
+                "label": "域名",
+                "description": "PocketID 的域名 (例如:example.com)",
+                "placeholder": "example.com"
+            },
+            "allowedEmails": {
+                "label": "允许的电子邮件",
+                "description": "允许的电子邮件地址列表。",
+                "placeholder": "请输入电子邮箱"
+            },
+            "realm": {
+                "label": "Realm",
+                "description": "Keycloak realm 名"
+            },
+            "keycloakDomain": {
+                "label": "Keycloak 域",
+                "description": "无协议头的 Keycloak 服务器域 (例如keycloak.docs.rw)"
+            }
+        }
+    },
+    "passkeys-drawer": {
+        "component": {
+            "passkeys": "通行密钥",
+            "no-passkeys-registered-yet": "尚无通行密钥注册",
+            "add-passkeys-description": "添加您的第一个通行密钥以启用无密码登录您的设备",
+            "register": "注册",
+            "last-used-at": "上次使用时间"
+        }
+    },
+    "branding-settings-card": {
+        "widget": {
+            "customize-your-remnawave-instance": "自定义您的 Remnawave 实例",
+            "branding-settings": "商标设置",
+            "the-title-that-will-be-displayed-on-login-page": "登录页面显示的标题",
+            "brand-name": "品牌名称",
+            "the-url-to-your-brand-logo-image": "您品牌徽标图片的 URL。接受普通http(s) URL或base64数据URL(data:image/svg+xml;base64...)。",
+            "colored-title-format": "彩色标题格式",
+            "colored-title-description": "您可以使用 {color}文字 语法为单个单词着色。支持十六进制颜色 (#RRGGBB) 和 MantineUI 颜色名称。",
+            "example-hex-colors": "十六进制颜色示例",
+            "example-mantine-colors": "MantineUI颜色示例",
+            "example-mixed": "混合颜色示例",
+            "color-format-note": "💡 颜色仅适用于标记后面的单词。没有标记，文本将为白色。"
+        }
+    },
+    "experimental-settings-card": {
+        "widget": {
+            "experimental-features": "实验性功能",
+            "description": "仍在开发中的功能。它们可以随时改变或消失。",
+            "legacy-layout-style": "传统布局样式"
+        }
+    },
+    "api-tokens-card": {
+        "widget": {
+            "api-tokens-description": "管理您的 API Token用于程序访问。",
+            "api-tokens": "API Tokens",
+            "no-api-tokens-found": "未找到 API Tokens",
+            "token-name": "Tokens 名称",
+            "create-api-token": "创建新 API 密钥",
+            "full-access": "完全访问权限",
+            "col-scopes": "范围",
+            "col-created": "创建日期",
+            "col-expires": "过期",
+            "expired": "已过期",
+            "expires-in-days": "过期时间 (天)",
+            "one-time-notice": "出于安全原因，令牌会在创建后立即显示 <emphasis>仅此一次</emphasis>。请务必复制并将其妥善保存在安全的地方——之后你将无法再次查看它。"
+        }
+    },
+    "external-squads-hosts": {
+        "tab": {
+            "widget": {
+                "host-overrides": "主机覆写",
+                "override-host-settings-for-this-external-squad": "覆盖此外部分组的主机设置."
+            }
+        }
+    },
+    "reset-usage-user": {
+        "feature": {
+            "reset-usage": "重置使用量"
+        }
+    },
+    "help-action-icon": {
+        "shared": {
+            "help-article": "帮助"
+        }
+    },
+    "internal-squad-card": {
+        "widget": {
+            "available-nodes": "可用节点"
+        }
+    },
+    "help-drawer": {
+        "shared": {
+            "failed-to-load-documentation": "无法加载文档"
+        }
+    },
+    "external-squads-response-headers": {
+        "widget": {
+            "response-headers": "请求头",
+            "headers-inherited-description": "默认情况下，headers 是从主要订阅设置继承的。",
+            "add-headers": "添加 headers",
+            "add-headers-description": "此处列出的 header 被添加到继承的标题中。 如果在主设定中已经存在具有相同键的标题，它将被覆盖。",
+            "remove-headers": "删除 header",
+            "remove-headers-description": "此处列出的header 值 将从响应中删除，即使它们是由主要设置提供的。",
+            "enter-header-key": "输入 header 值"
+        }
+    },
+    "subscription-hwid-settings": {
+        "widget": {
+            "hwid-card-description": "在启用 HWID 功能之前仔细阅读文档。并非所有客户端应用程序都支持此功能。",
+            "hwid-settings": "HWID 设置",
+            "hwid-limit": "HWID 限制",
+            "fallback-device-limit-description": "输入可以通过订阅同时使用的最大设备数量",
+            "fallback-device-limit": "回退设备限制",
+            "max-devices-announce-description": "输入用户达到设备同时最大使用数量时将显示的消息",
+            "max-devices-announce": "最多设备通知",
+            "max-200-characters": "最多为200字符"
+        }
+    },
+    "external-squads-hwid-settings": {
+        "tab": {
+            "widget": {
+                "hwid-settings-override": "HWID 设置覆盖",
+                "override-hwid-description": "覆盖此外部分组的 HWID 设备限制设置。禁用时，将使用全局订阅设置。",
+                "enable-hwid-override": "启用 HWID 覆盖"
+            }
+        }
+    },
+    "external-squads-custom-remarks": {
+        "widget": {
+            "override-remarks-description": "覆盖此外部分组的用户状态注释。禁用时，将使用全局订阅设置。",
+            "enable-override": "启用覆写"
+        }
+    },
+    "subscription-user-remarks-card": {
+        "widget": {
+            "empty-hosts": "清空主机",
+            "hwid-max-devices-exceeded": "HWID：超过最大设备数量",
+            "hwid-not-supported": "HWID：不支持"
+        }
+    },
+    "multi-select-nodes": {
+        "feature": {
+            "profile-and-inbounds": "个人资料和入站"
+        }
+    },
+    "use-nodes-table-widget": {
+        "online": "在线",
+        "traffic-used": "流量使用",
+        "config-profile": "配置文件",
+        "xray-v": "Xray V.",
+        "node-v": "节点 V.",
+        "provider": "服务商",
+        "total-ram": "内存总数",
+        "cpu-model": "CPU 型号"
+    },
+    "subpage-config-visual-editor": {
+        "widget": {
+            "configuration-saved-successfully": "配置保存成功",
+            "edit-your-subscription-page-configuration": "编辑您的订阅页面配置",
+            "subpage-editor": "订阅页面编辑器",
+            "brand-appearance": "商标外观",
+            "branding": "商标",
+            "brand-title": "商标标题",
+            "your-brand-name": "您的商标名称",
+            "support-url": "支持 URL",
+            "additional-languages": "其它语言",
+            "localization": "本地化设置",
+            "ui-configuration": "界面配置",
+            "subscription-info-block-design": "订阅信息块设计",
+            "configure-apps-for-each-platform": "配置各个平台的应用程序",
+            "platforms": "平台",
+            "add-platform": "添加平台",
+            "no-platforms-configured": "未配置平台",
+            "add-a-platform-to-get-started": "添加一个平台以开始",
+            "open-svg-library": "打开 SVG 库",
+            "installation-guides-design": "安装指南标题"
+        },
+        "subpage-config-saved-line-1": "若要应用更改，请重启Remnawave 订阅页面容器。",
+        "subpage-config-saved-line-2": "例如，您可以在终端中使用以下命令："
+    },
+    "app-editor-drawer-content": {
+        "component": {
+            "app-settings": "应用设置",
+            "featured": "精选",
+            "app-name": "应用名称",
+            "blocks": "块",
+            "add-block": "添加块"
+        }
+    },
+    "block-editor": {
+        "modal": {
+            "component": {
+                "untitled-block": "未命名块",
+                "edit-block": "编辑块",
+                "block-settings": "块设置",
+                "icon-color": "图标颜色",
+                "icon-color-help": "您可以使用任何 Mantine 主题颜色（{{colors}}）或任何有效的十六进制颜色代码（例如：#009688）。",
+                "title": "标题",
+                "buttons": "按钮",
+                "add-button": "添加按钮"
+            }
+        }
+    },
+    "button-editor": {
+        "component": {
+            "link": "链接",
+            "type": "类型",
+            "button-text": "按钮文本"
+        }
+    },
+    "localized-text-editor": {
+        "component": {
+            "done": "完成"
+        }
+    },
+    "platform-editor": {
+        "component": {
+            "platform-svg-icon": "平台 SVG 图标",
+            "display-name": "显示名称",
+            "apps": "应用程序",
+            "add-app": "添加应用程序",
+            "unnamed-app": "未命名应用",
+            "edit-app": "编辑应用程序"
+        }
+    },
+    "svg-icon-select": {
+        "component": {
+            "select-icon": "选择图标...",
+            "no-icons-in-library": "库中没有图标"
+        }
+    },
+    "svg-library-modal": {
+        "component": {
+            "svg-library": "SVG 库",
+            "add-icon": "添加图标",
+            "add-icons-to-use-them-in-blocks-and-buttons": "添加图标以便在方块和按钮中使用",
+            "edit-icon": "编辑图标",
+            "only-latin-characters-no-spaces": "仅拉丁字符，无空格",
+            "only-latin-characters-allowed": "只允许拉丁字符",
+            "icon-key": "图标键值",
+            "svg-code": "SVG 代码",
+            "preview": "预览",
+            "where-to-find-icons": "从哪里找到图标？",
+            "you-can-find-beautiful-icons-at": "你可以找到精致的图标在",
+            "where-to-find-icons-description": "点击任何图标，选择\"复制 SVG\"并粘贴到这里。请确保选择\"轮廓\" 或 \"填充\" 样式。"
+        }
+    },
+    "external-squads-subpage-config": {
+        "tab": {
+            "widget": {
+                "subscription-page-config": "订阅页面配置",
+                "subscription-page-config-description": "您可以覆盖这个外部分组的订阅页面配置(Remnawave 订阅页面)。",
+                "subpage-config": "订阅页面配置",
+                "select-config": "选择配置..."
+            }
+        }
+    },
+    "subpage-config-editor-page": {
+        "component": {
+            "import-config": "导入配置",
+            "download-config": "下载配置",
+            "importing-config": "导入配置",
+            "this-may-take-a-while": "这可能需要一点时间。",
+            "config-imported-successfully": "配置导入成功",
+            "failed-to-parse-config-file": "解析配置文件失败"
+        }
+    },
+    "base-translations-drawer": {
+        "component": {
+            "base-translations": "基础翻译",
+            "completed": "{{count}}/{{total}} 已完成"
+        }
+    },
+    "statistic-sparkline-card": {
+        "widget": {
+            "peak": "最高单日使用量"
+        }
+    },
+    "base-settings-block": {
+        "component": {
+            "base-settings": "基础设置",
+            "meta-title": "Meta标题",
+            "meta-description": "Meta 描述",
+            "show-connection-keys": "显示连接密钥",
+            "show-or-hide-raw-connection-keys": "是否显示原始连接密钥",
+            "hide-get-link-button": "隐藏“获取链接”按钮",
+            "hide-the-get-link-button-top-right-corner": "从右上角隐藏“获取链接”按钮"
+        }
+    },
+    "import-config-sections": {
+        "modal": {
+            "import-options-description": "选择您想要从配置文件导入的内容",
+            "replace-entire-config-with-imported-one": "用导入的配置替换整个配置",
+            "full-import": "全部导入",
+            "partial-import": "部分导入",
+            "merge-svg-library": "将 {{0}} 图标合并到您的收藏中 ({{1}} 存在)",
+            "import-svg-library": "导入 SVG 库",
+            "import-platforms-descriptions": "替换平台、本地、翻译 + 合并SVG 库",
+            "import-platforms": "导入平台",
+            "replace-base-translation-and-locales": "替换基础翻译和语言",
+            "import-base-translations": "导入基础翻译"
+        }
+    },
+    "revoke-subscription-user": {
+        "feature": {
+            "full-revoke": "完全撤销",
+            "revoke": "撤销",
+            "passwords-only": "仅密码",
+            "passwords-only-description": "只重新生成连接密码，订阅URL保持相同",
+            "full-revoke-description": "重新生成订阅的 URL 和连接密码"
+        }
+    },
+    "nodes-quick-stats": {
+        "widget": {
+            "users-online": "在线用户",
+            "online-nodes": "在线节点"
+        }
+    },
+    "template-info-popover": {
+        "shared": {
+            "template-variables": "模板变量",
+            "available-variables-are-listed-below": "以下列出了可用变量。",
+            "you-can-use-template-variables-in-this-field": "您可以在此字段中使用模板变量。"
+        }
+    },
+    "user-active-session-drawer": {
+        "widget": {
+            "drop-all-user-connections-all-nodes": "丢弃所有用户连接(所有节点)",
+            "drop-all-user-connections-this-node": "丢弃所有用户连接(此节点)",
+            "drop-this-connection-on-this-node": "在此节点上丢弃此连接"
+        }
+    },
+    "contact-information-card": {
+        "contact-information": "连接信息"
+    },
+    "traffic-limits-card": {
+        "traffic-and-limits": "流量限制",
+        "traffic-limit-description": "0 表示无限制",
+        "traffic-limit": "流量限制",
+        "custom-reset-day": "每月重置日期",
+        "custom-reset-day-description": "用户流量将在每月指定日期重置。",
+        "reset-day-option": "{{day}}日",
+        "last-day-fallback-hint": "如果当月没有该日期，将在当月最后一天重置。"
+    },
+    "node-vitals": {
+        "card": {
+            "plugin": "插件",
+            "review-documentation-for-more-information": "查看文件以获取更多信息。",
+            "nothing-found": "未找到任何信息…",
+            "select-plugin": "选择插件",
+            "proxy-url": "代理 URL",
+            "proxy-url-description": "可选。如果填写此项，面板与节点之间的内部 API 连接将通过该代理转发。"
+        }
+    },
+    "node-plugin-card": {
+        "widget": {
+            "active-on-nodes": "已在节点上启用"
+        }
+    },
+    "active-on-nodes": {
+        "modal": {
+            "shared": {
+                "this-plugin-is-not-active-on-any-nodes": "该插件未在任何节点上启用。"
+            }
+        }
+    },
+    "node-plugins-grid": {
+        "widget": {
+            "node-plugins-are-an-advanced-feature-please-review-the-documentation-before-use": "节点插件属于进阶功能。请在使用前查看文档。",
+            "no-node-plugins-yet": "尚无节点插件",
+            "create-a-plugin-to-extend-node-capabilities-with": "创建插件以扩展功能"
+        }
+    },
+    "node-plugin-executor": {
+        "content": {
+            "enter-at-least-one-ip-address": "请输入至少一个IP地址。",
+            "block-specific-ip-addresses-on-selected-nodes": "屏蔽选中节点上的特定IP地址",
+            "block-ips": "禁止的 IP地址",
+            "remove-ip-blocks-on-selected-nodes": "删除选中节点的 IP 块",
+            "unblock-ips": "解除屏蔽IP",
+            "executor-description": "IP 块是暂时的 — — 它们只能持续到节点或其核心重启。如果插件配置发生变化，IP块也可能被重置。",
+            "recreate-nftables-rules-on-selected-nodes": "在选定的节点重新创建nftables 规则",
+            "recreate-tables": "重新创建数据表",
+            "block-ips-description": "每行一个条目。超时为 0 = 块直到重启一直有效。",
+            "unblock-ips-description": "每行一个 IP 地址。",
+            "ips-to-block": "要屏蔽的 IP 地址",
+            "ips-to-unblock": "要解除屏蔽的 IP 地址",
+            "format-one-per-line": "格式(单行)：",
+            "no-connected-nodes-available": "无可用的已连接节点。",
+            "deselect-all": "取消全选",
+            "execute": "启动"
+        }
+    },
+    "torrent-blocker-stats": {
+        "widget": {
+            "total-reports": "报告总数",
+            "distinct-nodes": "不同的节点",
+            "distinct-users": "不同的用户",
+            "last-24-hours": "最近24小时",
+            "by-report-count": "根据报表计数",
+            "top-users": "用户排行"
+        }
+    },
+    "torrent-blocker-reports-table": {
+        "widget": {
+            "truncate-reports": "截断报告",
+            "truncate-reports-description": "所有 Torrent 屏蔽报告将被永久删除。"
+        }
+    },
+    "node-active-session": {
+        "item": {
+            "widget": {
+                "view-user": "查看用户"
+            }
+        }
+    },
+    "node-active-sessions": {
+        "drawer": {
+            "widget": {
+                "active-users-on-this-node": "在此节点上的活跃用户"
+            }
+        }
+    },
+    "nodes-datatable": {
+        "widget": {
+            "column-width": "列宽",
+            "column-order": "排序",
+            "column-toggle": "筛选"
+        }
+    },
+    "user-torrent-blocker-report-item": {
+        "processed-at": "处理时间",
+        "unblocked-at": "解除阻止时间"
+    },
+    "get-user-torrent-blocker-reports": {
+        "feature": {
+            "blocker-reports": "拦截报告"
+        }
+    },
+    "user-torrent-blocker-reports": {
+        "drawer": {
+            "widget": {
+                "total-reports": "报告总数"
+            }
+        }
+    },
+    "user-subscription-requests-drawer": {
+        "widget": {
+            "total-records": "记录合计"
+        }
+    },
+    "sessions-explorer-idle": {
+        "description-1": "此操作可能需要一段时间，取决于节点和用户的数量。为了避免过多加载后端，会话按顺序获取。",
+        "start-exploring": "立即体验"
+    },
+    "sessions-explorer-progress": {
+        "exploring-nodes": "正在探索节点...",
+        "nodes-processed": "已处理 {{completed}} / {{total}} 个节点",
+        "nodes-failed": "失败 {{count}} 次"
+    },
+    "sessions-explorer": {
+        "widget": {
+            "all-nodes-failed-to-return-session-data": "所有节点无法返回会话数据。",
+            "total-ips": "总共IP地址",
+            "unique-ips": "唯一IP地址",
+            "nodes-explored": "已探索节点",
+            "total-users": "用户总数",
+            "restart-scan": "重新开始扫描",
+            "clear-results": "清除结果",
+            "search-by-ip": "按IP地址搜索……",
+            "no-results-for-ip": "未找到与 IP “{{ip}}” 匹配的用户"
+        }
+    },
+    "mobile-stats": {
+        "widget": {
+            "upcoming": "即将到来",
+            "per-month": "每月",
+            "total-spent": "合计花费"
+        }
+    },
+    "mobile-providers-list": {
+        "widget": {
+            "invoices": "发票"
+        }
+    },
+    "mobile-infra-billing": {
+        "widget": {
+            "history": "历史",
+            "providers": "服务商"
+        }
+    },
+    "prime-modal": {
+        "shared": {
+            "description": "支持项目并成为核心成员——更贴近团队、产品路线以及实际工作。",
+            "priority-support-title": "优先支持",
+            "priority-support-description": "跳过排队——你的问题将优先得到团队的直接解答。",
+            "private-community-title": "私密社群",
+            "private-community-description": "仅限 Prime 会员参与的专属社群",
+            "shape-the-roadmap-title": "参与路线规划",
+            "shape-the-roadmap-description": "投票决定下一个开发的内容，并帮助引导项目的发展方向。",
+            "direct-developer-access-title": "开发者直接访问",
+            "direct-developer-access-description": "直接联系开发者-没有工单，没有中间人。",
+            "join-button": "加入最棒的RW"
+        }
+    },
+    "hosts-datatable": {
+        "widget": {
+            "reset-sort": "重置排序"
+        }
+    },
+    "columns-visibility-popover": {
+        "show-all": "显示全部",
+        "hide-all": "隐藏全部"
+    },
+    "use-hosts-table-widget": {
+        "disabled": "已禁用",
+        "enabled": "已启用",
+        "hidden": "已隐藏"
+    },
+    "node-tracking-and-billing": {
+        "card": {
+            "note": "备注"
+        }
+    },
+    "node-ips": {
+        "add-ip": "添加 IP",
+        "remove-ip": "删除 IP",
+        "invalid-ip": "不是有效的 IPv4 或 IPv6 地址",
+        "ip-is-required": "IP 地址为必填项",
+        "max-ips-reached": "最多允许 {{max}} 个 IP 地址",
+        "no-ips-yet": "还没有填写IP地址"
+    },
+    "node-ip-statuses": {
+        "inbound": "入站",
+        "outbound": "出站",
+        "management": "管理",
+        "transit": "传输",
+        "monitoring": "监测",
+        "reserve": "储备",
+        "blocked": "禁止访问",
+        "flagged": "已被标记 (Flagged)",
+        "deprecated": "已弃用",
+        "unknown": "未知"
+    },
+    "node-consumption": {
+        "card": {
+            "node-consumption-multiplier-1": "将所选倍率应用于节点流量（1.0 = 正常，0.5 = 一半，2.0 = 双倍）。",
+            "node-consumption-multiplier-2": "主要用于在启用流量统计时准确显示流量配额。节点流量倍率不会影响详细统计数据（图表）的显示。",
+            "node-consumption-multiplier": "节点流量倍率",
+            "user-consumption-multiplier": "用户流量倍率"
+        }
+    },
+    "keypair-generator": {
+        "widget": {
+            "generate": "生成"
+        }
+    },
+    "bulk-all-users-actions": {
+        "modal": {
+            "perform-actions-on-all-users": "对所有用户执行操作"
+        }
+    },
+    "backend-tools-card": {
+        "widget": {
+            "queue-viewer": "队列查看器",
+            "queue-viewer-description": "监视和管理后台作业队列。",
+            "scalar-description": "现代交互式API参考资料。",
+            "swagger-description": "经典的 OpenAPI 文档浏览器。",
+            "backend-tools-description": "访问队列查看器，Scalar 或Swagger。",
+            "login": "登录",
+            "backend-tools": "后端工具"
+        }
+    },
+    "http-stats": {
+        "page": {
+            "component": {
+                "http-stats-description": "自上次面板重新启动以来，每一个 API 路由的综合请求计数。"
+            }
+        }
+    },
+    "http-stats-table": {
+        "widget": {
+            "total-requests": "总请求数",
+            "tracked-routes": "路由追踪",
+            "peak-requests": "峰值请求",
+            "avg-route": "平均／路由"
+        }
+    },
+    "node-inbounds-hosts-drawer": {
+        "widget": {
+            "no-active-config-profile": "此节点没有激活的配置文件",
+            "linked": "已关联"
+        }
+    },
+    "node-integrations": {
+        "modal": {
+            "title": "节点集合",
+            "delete-description": "集合将从所有节点中移除，受影响的节点将重新启动。"
+        },
+        "editor": {
+            "description-placeholder": "这个集合做了什么",
+            "config-must-be-an-object": "配置必须是JSON对象"
+        },
+        "select": {
+            "label": "集合",
+            "placeholder": "选择集合"
+        }
+    },
+    "shared-lists": {
+        "modal": {
+            "subtitle": "可重用的 IP 和 ASN 列表，插件引用为 ext:name",
+            "delete-description": "列表将被删除。插件引用它保持范围：引用并在修复之前失败验证。"
+        },
+        "editor": {
+            "name-description": "插件中引用为 ext:name。以后无法更改。"
+        }
+    },
+    "apply-to-nodes": {
+        "title": "是否应用到节点？",
+        "apply": "立即应用",
+        "apply-description": "受影响的节点立即收到新的配置。",
+        "later": "以后再说",
+        "later-description": "更改已保存，但节点保留当前版本，直到下次同步或重新启动。"
+    },
+    "node-geocheck": {
+        "title": "地理检测",
+        "source-default": "默认",
+        "default-placeholder": "自动化",
+        "default-description": "节点将使用默认的出站路由。",
+        "ip-description": "选择一个节点IP或输入任何地址",
+        "interface-description": "选择一个节点接口或输入任意名称",
+        "run": "运行检查",
+        "running": "正在运行地理检测",
+        "running-description": "该节点正在探索其连接性，这通常需要一分钟。",
+        "failed-description": "节点无法完成地理检测。",
+        "view-image": "反馈",
+        "no-image": "报告中没有图片，打开 JSON",
+        "requires-node-version": "需要 Remnawave Node {{version}} 或更高版本"
+    },
+    "quick-open": {
+        "page": {
+            "description": "输入ID用来打开UI，或方便分享直达连接"
+        }
+    },
+    "node-ssh": {
+        "title": "SSH 终端",
+        "key-imported": "您的密钥",
+        "key-description-imported": "签名使用您导入的密钥；它永远不会离开您的浏览器。请确保它的公钥在服务器上的授权密钥中。",
+        "key-use-own": "使用自己的密钥",
+        "key-generate-new": "生成一个新密钥",
+        "key-import": "导入密钥",
+        "key-import-title": "使用您自己的密钥",
+        "key-import-label": "私钥",
+        "key-import-description": "保留在此浏览器中，用于加密密码库。不支持密码保护密钥。",
+        "key-error": {
+            "encrypted": "此密钥受密码保护。删除密码短语，或导入一个不带密码的副本。",
+            "malformed": "无法读取密钥。请复制整个文件，包括BEGIN和END行。",
+            "unsupported-algo": "仅支持Ed25519和RSA密钥。",
+            "unsupported-format": "这看起来不像一个私钥文件。"
+        },
+        "vault-setup-title": "设置密码库",
+        "vault-unlock-title": "解锁密码库",
+        "seed-warning": "将这12字恢复密钥记下并妥善保存。 他们是恢复您的 SSH 密钥的唯一途径——注意：面板无法再次查看，也无法恢复关键字。",
+        "create-vault": "创建密码库",
+        "unlock": "解锁",
+        "unlock-description": "输入创建密码库时保存的12字恢复密钥。",
+        "seed-invalid": "这不是一个有效的 12 个单词的恢复密钥",
+        "seed-mismatch": "此恢复密语与此浏览器中存储的密码库不匹配",
+        "key-title": "安装公钥",
+        "key-description": "已为此节点生成专用密钥，永远不会离开您的浏览器。将下面的行添加到服务器上授权的密钥，然后连接。",
+        "authorized-keys": "授权密钥条目",
+        "host": "主机",
+        "host-hint": "留空则使用节点地址",
+        "connect": "连接",
+        "hostkey-new-title": "未定义的快捷键",
+        "hostkey-new-description": "这是您第一次从这个浏览器连接到这个主机。在信任它之前验证指纹。",
+        "hostkey-changed-title": "主机密钥已更改",
+        "hostkey-changed-description": "主机密钥与您以前信任的不匹配。 这可能意味着服务器已经重新安装——或者有人正在拦截连接。",
+        "fingerprint": "指纹",
+        "known-fingerprint": "之前信任的",
+        "trust-and-connect": "信任并连接",
+        "abort": "中止",
+        "disconnected": "会话已关闭",
+        "passcode-required-description": "此浏览器还没有密码，因此您不必每次输入恢复短语。",
+        "passcode-save": "保存密码",
+        "passcode-title": "为此浏览器设置密码",
+        "passcode-description": "重新加载后解锁此浏览器上的密码库。",
+        "passcode-length": "{{length}} 字符，其中至少有一个字母。",
+        "passcode-needs-letter": "至少添加一个字母。",
+        "passcode-unlock-description": "输入您为此浏览器设置的密码。",
+        "passcode-wrong": "密码错误",
+        "passcode-attempts": "剩余尝试次数: {{count}}",
+        "passcode-exhausted": "密码错误次数过多，密码被锁定，使用恢复短语解锁并设置新恢复短语。",
+        "use-phrase": "忘记了您的密码？",
+        "use-passcode": "返回到密码",
+        "connection-settings": "设置",
+        "resize": "调整窗口大小",
+        "retry": "重试",
+        "ticket-failed": "面板拒绝建立会话。",
+        "vault-manage": "管理密码库",
+        "export": "导出密码库",
+        "export-locked": "先解锁密码库 — — 备份只能从进入密码库后进行。",
+        "export-description": "使用您的节点密钥和地址保存加密文件。 没有恢复短语，它中的任何东西都无法读取，因此它可以安全地留在任何地方。",
+        "import": "导入密码库",
+        "import-description": "从备份文件还原密钥。请输入备份中创建的恢复短语。",
+        "import-select": "选择备份文件",
+        "import-ready": "从 {{date}} 恢复",
+        "create-new-instead": "创建新密码库",
+        "reset-really": "是的，删除所有密钥",
+        "import-invalid": "此文件不是密码库备份",
+        "import-mismatch": "恢复短语不能用于这个备份",
+        "reset": "重置密码库",
+        "reset-description": "删除密码库和其中的所有 SSH 密钥。 节点会拒绝旧的密钥，所以您必须在每个密钥上安装新的公钥。面板访问不受影响。",
+        "lost-everything": "忘记密码和恢复短语？",
+        "snippets-title": "片段",
+        "snippets-empty": "目前还没有片段",
+        "snippet-command": "命令",
+        "snippet-add": "添加片段",
+        "snippet-edit": "编辑片段",
+        "connections-title": "已保存的连接",
+        "connections-empty": "尚无保存的连接",
+        "connections-current": "当前设置"
+    },
+    "speed-limits": {
+        "batch": {
+            "users": "用户（可多选）",
+            "users-description": "可选择多位用户；输入用户名搜索，每次最多显示 100 个匹配结果。",
+            "users-error": "用户加载失败，请重新搜索。",
+            "no-users": "没有匹配的用户",
+            "automatic-ports": "将为每位用户独立创建线路并自动分配端口，共用所选节点、入站、Host、限速策略和跳跃配置。",
+            "progress": "已处理 {{completed}} / {{total}} 位 · 成功 {{success}} · 失败 {{failed}}",
+            "progress-label": "线路创建进度",
+            "success": "已创建 · :{{port}}",
+            "failed": "创建失败",
+            "creating": "创建并验证中",
+            "pending": "等待创建",
+            "retry-hint": "已保留失败的用户，成功的用户不会重复提交。请根据错误提示处理后重试；若请求中断，请先检查线路列表，服务器可能已创建线路。",
+            "create": "为 {{count}} 位用户创建并验证",
+            "done": "完成"
+        },
+        "title": "用户专属线路",
+        "common": {
+            "unlimited": "不限速",
+            "enabled": "已启用",
+            "disabled": "已禁用",
+            "dynamic": "动态"
+        },
+        "alerts": {
+            "explicit-title": "GOST 限速与公开入站兼容模式",
+            "explicit-description": "默认要求入站明确监听本机回环地址。Xray / sing-box 通配地址入站可手动开启公开入站兼容模式；原公网端口仍可绕过 GOST。不会自动修改内核监听、防火墙或原有直连线路；删除线路后，订阅恢复使用 Host 端口。",
+            "assignment-title": "限速绑定线路，而非用户身份",
+            "assignment-description": "GOST 会在 Xray 或 sing-box 验证协议凭据之前，根据外部目标端口选择对应的限速桶。若用户知道指向同一入站的其他线路端口，也可能使用该线路对应的限速桶。因此应将外部线路端口视为敏感的分配信息；此模式并不是用于隔离互不信任用户的加密级配额边界。"
+        },
+        "fields": {
+            "download": "下载",
+            "upload": "上传",
+            "ports": "端口",
+            "policy": "限速策略",
+            "runtime": "运行内核",
+            "download-mbps": "下载限速（Mbps）",
+            "upload-mbps": "上传限速（Mbps）",
+            "user": "用户",
+            "node": "节点",
+            "proxy-core-inbound": "代理内核入站",
+            "host": "Host",
+            "speed-policy": "限速策略",
+            "forward-network": "转发网络",
+            "external-port": "外部端口"
+        },
+        "policies": {
+            "title": "限速策略",
+            "new": "新建限速策略",
+            "description": "数值以 Mbps 显示，内部以 bytes/sec 存储；0 表示不限速。",
+            "unlimited-fallback": "回退为不限速",
+            "edit": "编辑限速策略",
+            "create": "新建限速策略",
+            "enabled-description": "已启用（禁用后的策略视为不限速）"
+        },
+        "routes": {
+            "title": "用户线路",
+            "description": "每条线路拥有独立的外部端口和 GOST 限速桶。",
+            "new": "新建线路",
+            "user-node": "用户 / 节点",
+            "user-fallback": "用户 #{{id}}",
+            "hy2-hopping": "HY2 端口跳跃：{{start}}–{{end}} UDP",
+            "reallocate-port": "重新分配外部端口",
+            "remove-and-restore": "删除线路并恢复使用 Host 端口",
+            "create": "新建用户 GOST 线路",
+            "edit": "编辑用户 GOST 线路",
+            "edit-description": "可修改限速策略和端口跳跃绑定。用户、节点、入站、Host 及现有标准外部端口保持不变。",
+            "save-and-verify": "保存并验证运行状态",
+            "edit-hopping-description": "选择端口池后保存，将为此线路分配跳跃端口范围；选择“仅使用标准外部端口”可关闭端口跳跃。保存成功后请更新客户端订阅。未修改的跳跃绑定不会重新分配端口。",
+            "hopping-unassigned": "当前线路尚未分配跳跃端口范围。",
+            "current-policy-unavailable": "当前绑定的限速策略不可用",
+            "current-hopping-unavailable": "当前绑定的端口跳跃配置不可用",
+            "keep-unavailable-hopping": "当前绑定的端口跳跃配置已禁用或不可用。保持此项不变不会清除绑定，也可选择仅使用标准外部端口。",
+            "invalid-hopping-selection": "请选择同一入站已启用的端口跳跃配置，或仅使用标准外部端口。",
+            "public-inbound-warning": "此入站正在公开监听，或未明确设置监听地址。请先在内核配置中将监听地址改为 127.0.0.1/::1，再创建限速线路。",
+            "hopping-available-description": "为用户分配稳定的 UDP 端口范围；不支持端口跳跃的订阅格式将使用标准外部端口。",
+            "hopping-unavailable-description": "仅当已启用的 sing-box Hysteria2 入站存在已启用的端口跳跃配置时可用。",
+            "canonical-port-only": "仅使用标准外部端口",
+            "network-derived": "根据所选代理内核入站自动确定",
+            "automatic-port": "自动分配（32000–32999）",
+            "safety-confirmation": "我确认此入站有意使用 GOST 限速模式，并且已阻止通过代理内核端口直接公开访问。",
+            "public-compatibility": "公开入站兼容模式（Xray / sing-box 0.0.0.0 或 ::）",
+            "public-compatibility-warning": "开启后，GOST 使用新分配的公网端口，经本机回环地址转发到原入站。只有经过 GOST 的连接受到限速；原公网内核端口仍可直连、绕过限速。不会自动修改内核配置或防火墙。",
+            "public-compatibility-confirmation": "我理解原公网内核端口仍可绕过 GOST 限速，并确认以公开入站兼容模式创建此线路。",
+            "create-and-verify": "创建并验证运行状态",
+            "search-placeholder": "搜索用户名、节点、Host 或端口…",
+            "filter-node": "按节点筛选",
+            "count-summary": "显示 {{shown}} / 共 {{total}} 条线路",
+            "loopback-ready-badge": "已就绪 · 回环入站 ({{address}}) 直连 GOST",
+            "public-compatibility-one-step": "开启公开入站兼容模式并确认已知风险（原公网端口未隐藏）"
+        },
+        "hopping": {
+            "title": "Hysteria2 端口跳跃",
+            "description": "为已启用的 sing-box Hysteria2 入站提供稳定的按用户 UDP 端口范围。",
+            "new": "新建端口跳跃配置",
+            "ingress-title": "节点入口要求",
+            "ingress-description": "端口跳跃会在用户独立 GOST UDP 服务之前通过 nftables 处理入口流量。Node 容器需要 NET_ADMIN 权限；如果端口跳跃入口不可用，标准 GOST 端口仍作为回退入口。",
+            "inbound": "sing-box Hysteria2 入站",
+            "pool": "端口池",
+            "allocation": "分配",
+            "allocation-value": "每用户 {{ports}} 个端口 · {{seconds}} 秒",
+            "delete-tooltip": "删除配置并释放对应的线路端口范围",
+            "edit": "编辑端口跳跃配置",
+            "create": "新建端口跳跃配置",
+            "eligible-description": "仅已启用的 sing-box Hysteria2 入站可用。",
+            "pool-start": "端口池起始端口",
+            "pool-end": "端口池结束端口",
+            "ports-per-user-description": "每位用户获得一个稳定且互不重叠的端口范围。",
+            "ports-per-user": "每用户端口数",
+            "interval-description": "在支持的客户端中输出为 hop_interval / hop-interval。",
+            "interval": "跳跃间隔（秒）",
+            "save-and-validate": "保存并验证分配",
+            "route-option": "{{start}}–{{end}} · 每用户 {{ports}} 个端口 · {{seconds}} 秒",
+            "quick-create-default": "快捷创建默认跳跃池 (UDP 20000–29999)",
+            "quick-created": "已创建默认端口跳跃池并自动选中"
+        },
+        "runtime": {
+            "checking": "检查中",
+            "confirmed": "运行状态已确认",
+            "unavailable": "不可用",
+            "health-unavailable": "无法获取 GOST 健康状态",
+            "refresh": "刷新运行状态",
+            "reload-xray": "重新加载 Xray",
+            "reload-xray-description": "仅重新构建并加载当前 Xray 配置文件，sing-box 和 GOST 保持运行。",
+            "reload-singbox": "重新加载 sing-box",
+            "reload-singbox-description": "仅重新构建并加载当前 sing-box 配置文件，Xray 和 GOST 保持运行。",
+            "sync-gost": "同步 GOST",
+            "sync-gost-description": "根据 Backend 期望状态重新协调 GOST 转发、限速文件和端口跳跃入口。",
+            "node-bar-title": "节点 GOST 运行状态："
+        },
+        "notifications": {
+            "invalid-pool-title": "端口池无效",
+            "invalid-pool-message": "端口池必须至少能够容纳一个完整的用户端口分配范围。",
+            "loopback-required-title": "必须监听回环地址",
+            "loopback-required-message": "所选 Xray 入站必须明确监听 127.0.0.1 或 ::1。"
+        },
+        "api": {
+            "get-policies-error": "获取限速策略失败",
+            "policy-created": "限速策略已创建",
+            "policy-updated": "限速策略已更新并同步",
+            "policy-removed": "限速策略已删除；受影响的线路现已恢复为不限速",
+            "get-routes-error": "获取用户线路失败",
+            "create-route-error": "创建用户线路失败",
+            "update-route-error": "更新用户线路失败",
+            "route-updated": "用户线路已更新并同步，请更新客户端订阅以获取最新端口配置。",
+            "create-route-unknown-error": "无法完成用户线路操作，请刷新线路列表确认状态后重试。",
+            "hopping-allocation-failed": "无法分配 Hysteria2 端口跳跃范围，请检查端口池容量和端口冲突。",
+            "hopping-config-incompatible": "端口跳跃配置与当前 sing-box Hysteria2 入站不兼容。",
+            "hopping-runtime-failed": "Node Port Hopping 规则应用失败，请检查 nftables 和 NET_ADMIN 权限。",
+            "runtime-sync-failed": "Node GOST 同步失败，请检查节点连接或 TLS 配置。",
+            "get-runtime-error": "获取 GOST 运行状态失败",
+            "get-hopping-error": "获取 Hysteria2 端口跳跃配置失败",
+            "runtime-confirmed": "运行状态已确认",
+            "route-created": "仅在 GOST 接受转发配置后，用户线路才会保存。",
+            "port-reallocated": "端口已重新分配",
+            "port-reallocated-message": "订阅输出现在将使用外部端口 {{port}}。"
+        },
+        "help-toggle": "原理与说明",
+        "node-routes-shortcut": "GOST 线路",
+        "user-card": {
+            "title": "用户专属线路（限速 / HY2 跳跃）",
+            "manage": "前往管理",
+            "empty": "该用户暂未分配 GOST 限速或 Hysteria2 端口跳跃线路。"
+        }
+    },
+    "visual-config-builder": {
+        "visual": "图形化",
+        "json": "JSON",
+        "overview-only": "图形化编辑 · 最终配置仍以 JSON 为准",
+        "visual-unavailable": "图形化模式不可用",
+        "return-to-json": "返回 JSON",
+        "no-pending-changes": "当前没有待应用的图形化修改",
+        "core": "内核",
+        "inbounds": "入站",
+        "outbounds": "出站",
+        "dns-servers": "DNS 服务器",
+        "listen": "监听地址",
+        "core-port": "内核端口",
+        "core-port-optional": "内核端口（可选）",
+        "transport": "传输",
+        "security": "安全",
+        "server": "服务器",
+        "server-address": "服务器 / 地址",
+        "port": "端口",
+        "protocol-type": "协议 / 类型",
+        "protocol-template": "协议模板",
+        "tag-optional": "Tag（可选）",
+        "generated-by-preset": "由预设生成",
+        "generated-from-template": "由模板生成",
+        "preset-free-port": "使用预设生成的可用端口",
+        "minimum-client-version": "最低客户端版本",
+        "reality-target-domain": "Reality 目标域名",
+        "reality-server-name": "Reality 服务器名称",
+        "tls-domain": "TLS 域名",
+        "certificate-file": "证书文件",
+        "key-file": "密钥文件",
+        "certificate-source": "证书来源",
+        "panel-certificate": "面板证书",
+        "custom-certificate": "自定义证书路径",
+        "read-only": "只读",
+        "managed-clients": "受管理的客户端",
+        "users-managed": "用户由 Remnawave 管理。",
+        "managed-by-snippet": "由 Snippet 管理。",
+        "referenced-by": "被以下项目引用：",
+        "missing-reference": "缺失引用：{{tag}}",
+        "referenced-by-routing": "被路由规则引用",
+        "unknown-paths": "未知路径：",
+        "advanced": "高级",
+        "advanced-detected": "检测到高级配置",
+        "advanced-unsupported": "高级 / 不支持的字段",
+        "advanced-preserved": "这些字段会被保留，并继续通过 JSON 模式管理。",
+        "advanced-preserved-json": "未知字段和高级字段会被保留。未在此处显示的字段请使用 JSON 模式编辑。",
+        "no-advanced-fields": "未检测到高级字段。",
+        "singbox-profile": "sing-box 配置",
+        "visual-limited": "当前图形化编辑支持有限，JSON 模式仍完整可用。",
+        "none": "无",
+        "basic": "基本信息",
+        "edit": "编辑",
+        "duplicate": "复制",
+        "delete": "删除",
+        "cancel": "取消",
+        "create": "创建",
+        "save": "保存",
+        "apply-targeted": "应用定向修改",
+        "update-and-save": "更新引用并保存",
+        "add-inbound": "添加入站",
+        "edit-inbound": "编辑入站",
+        "add-outbound": "添加出站",
+        "add-rule": "添加规则",
+        "routing-rules": "路由规则",
+        "referenced": "已被引用",
+        "edit-outbound": "编辑出站",
+        "edit-rule": "编辑路由规则",
+        "add": "添加",
+        "invalid-preset": "所选预设无效。",
+        "invalid-template": "所选模板无效。",
+        "review-json": "在 JSON 中查看",
+        "save-validation-failed": "配置校验未通过，尚未保存。请查看校验提示并修改后重试。",
+        "saved": "配置已保存。",
+        "save-error": "配置保存失败",
+        "status": {
+            "xray-restarting": "Xray 内核（WASM）正在重启……",
+            "xray-crashed": "Xray 内核（WASM）已崩溃，无法进行验证。"
+        },
+        "errors": {
+            "json-object": "配置文件 JSON 必须是对象。",
+            "json-invalid": "图形化模式不可用。当前 JSON 包含语法错误，请修复后再切换到图形化模式。",
+            "core-type-missing": "无法确定当前配置的内核类型",
+            "core-type-missing-description": "无法确定当前配置的内核类型，请刷新页面后重试。为避免误用 Xray 校验器，当前编辑器已停止加载。",
+            "schema-unavailable": "无法加载当前内核对应的 JSON Schema，配置校验已停止。请刷新页面后重试。",
+            "inbound-tag-required": "入站 Tag 为必填项。",
+            "inbound-tag-used": "入站 Tag“{{tag}}”已被使用。",
+            "core-port-range": "内核端口必须介于 1 和 65535 之间。",
+            "outbound-tag-required": "出站 Tag 为必填项。",
+            "outbound-tag-used": "出站 Tag“{{tag}}”已被使用。",
+            "outbound-port-range": "出站端口必须介于 1 和 65535 之间。"
+        },
+        "inbound": {
+            "protocol-tab": "协议",
+            "sniffing": "嗅探",
+            "auth": "认证方式",
+            "username": "用户名",
+            "password": "密码",
+            "mixed-share-title": "Mixed 代理分享链接",
+            "mixed-share-address": "公网地址或域名",
+            "mixed-share-address-hint": "填写客户端能访问的 Node 地址，不是 0.0.0.0 监听地址。此处仅生成链接，不修改入站配置。",
+            "mixed-share-address-error": "请输入不带协议、端口、路径和凭据的域名或 IP。",
+            "mixed-share-port": "公网端口",
+            "mixed-share-port-hint": "如果 NAT 或转发端口与内核监听端口不同，请填写客户端实际连接的端口。",
+            "mixed-share-save-first": "请先保存入站修改，再重新打开，以已保存的凭据和端口复制链接。",
+            "mixed-share-open-title": "未认证的公开代理",
+            "mixed-share-open-warning": "任何能访问该端口的人都可使用代理。分享前请设置密码认证或通过防火墙限制来源。",
+            "mixed-share-open-confirm": "我了解此链接没有身份认证。",
+            "mixed-share-copy-socks": "复制 SOCKS5",
+            "mixed-share-copy-http": "复制 HTTP",
+            "mixed-share-not-subscription": "这是单节点代理链接，不是按用户生成的订阅；SOCKS5/HTTP 连接本身不加密。使用前请保存配置文件并应用到 Node。",
+            "managed-protocol-fields": "由 Remnawave 管理的用户凭据保持不变；此处未显示的协议专属字段会保留在 JSON 模式中。",
+            "header-type": "请求头类型",
+            "path": "路径",
+            "transport-core-note": "仅编辑当前 sing-box 入站已定义的传输字段，其他字段保持仅 JSON 可编辑。",
+            "reality-target": "Reality 目标 / 目的地址",
+            "maximum-client-version": "最高客户端版本",
+            "sniff-enabled": "启用嗅探",
+            "list-description": "这里只管理内核监听端口。公网 / NAT 转发端口由用户线路单独管理。",
+            "empty": "尚未配置入站。",
+            "snippet-managed": "入站由 Snippet 管理",
+            "snippet-managed-short": "此入站由 Snippet 管理。",
+            "snippet-readonly": "此入站在图形化模式中为只读，请使用 JSON 模式查看。",
+            "cannot-delete": "无法删除入站",
+            "delete-confirm": "删除入站“{{tag}}”？",
+            "delete-description": "这会从内核配置中删除该入站。",
+            "delete-warning": "公网用户线路和 Hosts 由其他功能单独管理，可能依赖此入站。",
+            "cannot-save": "无法保存入站",
+            "cannot-create": "无法创建入站",
+            "edited": "已编辑入站 {{tag}}",
+            "duplicated": "已将入站 {{from}} 复制为 {{to}}",
+            "deleted": "已删除入站 {{tag}}",
+            "reference-update": "将同时更新 {{count}} 条精确入站引用。",
+            "rename-confirm": "确认安全重命名入站？",
+            "renamed": "已将入站 {{from}} 重命名为 {{to}}，并更新 {{count}} 条引用",
+            "nat-description": "公网 / NAT 转发端口由用户线路单独管理。",
+            "transport-json-only": "除非适配器明确支持，否则传输专属字段仍需在 JSON 模式中编辑。",
+            "add-description": "新入站复用现有协议预设 / 快速部署构建器。NAT 和公网端口不属于此表单。",
+            "listen-mode": "监听模式",
+            "listen-public": "公网 (0.0.0.0)",
+            "listen-loopback": "仅本机 / GOST 跳跃 (127.0.0.1)",
+            "listen-custom": "自定义"
+        },
+        "outbound": {
+            "share-import": "协议链接一键导入",
+            "import": "导入",
+            "import-preview": "导入预览",
+            "confirm-import": "确认导入",
+            "imported": "已导入出站 {{tag}}",
+            "credential": "UUID / 用户名",
+            "password": "密码",
+            "method": "加密方式",
+            "json-warning": "JSON 编辑只会替换当前出站对象；应用前请检查高级字段和未知字段。",
+            "json-placeholder": "粘贴一个完整的出站 JSON 对象",
+            "list-description": "这里只管理内核出站对象。路由和订阅引用会受到保护。",
+            "empty": "尚未配置出站。",
+            "snippet-managed": "出站由 Snippet 管理",
+            "snippet-managed-short": "此出站由 Snippet 管理。",
+            "snippet-readonly": "此出站在图形化模式中为只读，请使用 JSON 或 Snippet 管理。",
+            "cannot-delete": "无法删除出站“{{tag}}”",
+            "delete-confirm": "删除出站“{{tag}}”？",
+            "delete-description": "这会从内核配置中删除该出站。",
+            "delete-warning": "删除前会检查路由、负载均衡器和 Observatory 引用。",
+            "cannot-save": "无法保存出站",
+            "cannot-create": "无法创建出站",
+            "created": "已创建出站 {{tag}}",
+            "deleted": "已删除出站 {{tag}}",
+            "duplicated": "已将出站 {{from}} 复制为 {{to}}",
+            "edited": "已编辑出站 {{tag}}",
+            "renamed": "已将出站 {{from}} 重命名为 {{to}}，并更新 {{count}} 条引用",
+            "sensitive-masked": "存在敏感字段，已在图形化模式中隐藏。",
+            "tag-referenced": "出站 Tag 已被引用",
+            "advanced-selector-delete": "当前配置存在 Balancer / Observatory 高级 Selector，图形化模式暂不安全删除出站，请使用 JSON 模式处理。",
+            "advanced-selector-rename": "检测到高级 Selector 引用，请使用 JSON 模式处理。",
+            "advanced-selector-title": "检测到高级 Selector 引用",
+            "rename-confirm": "确认安全重命名出站？",
+            "reference-update": "将同时更新 {{count}} 条精确路由引用。",
+            "rename-warning": "精确路由引用可以在确认后一起更新；存在高级 Selector 时禁止自动重命名。",
+            "endpoint-json-only": "这里只能编辑适配器已知的端点路径；凭据和高级传输字段仍在 JSON 中管理。",
+            "transport-json-only": "传输、mux、TLS、Reality 和 sockopt 字段在本阶段仍仅支持 JSON。",
+            "advanced-preserved": "未知字段和敏感字段会被保留，敏感值会被隐藏。",
+            "add-description": "新对象使用对应内核的出站结构。此处不会生成路由、NAT、用户线路或订阅数据。",
+            "credentials-json-only": "代理凭据和高级传输字段仍仅支持 JSON，且不会在此处自动臆造。",
+            "auto-route-inbound": "顺便为指定入站创建路由规则（可选）",
+            "auto-route-placeholder": "不自动建规则，仅导入出站"
+        },
+        "routing": {
+            "order-warning": "路由规则按从上到下顺序匹配，第一条命中的规则生效。",
+            "json-warning": "JSON 编辑只会替换当前路由规则，未知字段仍由你完整控制。",
+            "json-invalid": "路由规则 JSON 无效",
+            "list-description": "规则顺序与内核数组一致；编辑已有规则使用定向补丁。",
+            "empty": "暂无路由规则。",
+            "delete-description": "此操作只会删除内核路由规则，不会修改入站、出站或 NAT 配置。",
+            "delete-confirm": "删除路由规则 #{{index}}？",
+            "deleted": "删除路由规则 #{{index}}",
+            "duplicated": "复制路由规则 #{{index}}",
+            "created": "新增路由规则：{{label}}",
+            "edited": "编辑路由规则 #{{index}}",
+            "reordered": "调整路由规则顺序",
+            "reorder-readonly": "列表中存在由 Snippet 管理的规则，请在 JSON / Snippet 配置中调整顺序。",
+            "snippet-readonly": "此规则由 Snippet 管理，请前往 JSON / Snippet 配置修改。",
+            "attrs-json": "attrs 必须是 JSON 对象。",
+            "attrs-invalid": "高级属性格式错误",
+            "rule-name": "规则名称",
+            "rule-tag-placeholder": "可选，使用内核的 ruleTag",
+            "private-field-note": "不会写入 __visualName 等私有字段。",
+            "multi-value-description": "每行或逗号分隔，多值保持为数组",
+            "source-address": "来源地址 / source",
+            "user": "用户",
+            "target-type": "目标类型",
+            "outbound": "使用出站",
+            "balancer": "Balancer",
+            "target-mutual-exclusive": "outboundTag 与 balancerTag 互斥，图形化模式不会生成同时存在的非法组合。",
+            "advanced-preserved": "未识别字段、attrs、snippet 和其他扩展字段不会因为编辑基础条件而丢失。",
+            "attrs-json-label": "attrs（JSON 对象）",
+            "attrs-empty-placeholder": "留空表示删除 attrs",
+            "add-description": "模板只生成标准内核 JSON，不写入私有 templateType 字段。",
+            "add-to-end": "默认添加到路由规则数组底部。",
+            "basic": "基本信息",
+            "match": "匹配条件",
+            "target": "目标",
+            "advanced": "高级设置",
+            "domain": "域名",
+            "ip": "IP",
+            "source-port": "来源端口",
+            "network": "网络类型",
+            "protocol": "协议",
+            "common-template": "常用模板",
+            "optional-outbound": "使用出站（可选）",
+            "unnamed": "未命名规则",
+            "reorder-title": "路由顺序暂不可调整",
+            "balancer-label": "负载均衡器",
+            "none": "不设置",
+            "drag-sort": "拖动排序"
+        },
+        "dns": {
+            "reorder-readonly": "列表中存在 Snippet 管理的 DNS 服务器，请使用 JSON 模式调整。",
+            "singbox-readonly": "DNS Rules、FakeIP、EDNS 和复杂 server 类型保留为只读，请使用 JSON 模式修改。",
+            "tag": "Tag",
+            "tag-optional": "Tag（可选）",
+            "base-strategy": "基础 strategy",
+            "advanced-preserved": "未识别字段、FakeIP、EDNS 及其他高级 DNS 配置不会因图形化编辑而丢失。",
+            "drag-server": "拖动 DNS 服务器",
+            "address-unset": "未设置地址",
+            "object-server": "对象服务器",
+            "string-server": "字符串服务器",
+            "created": "新增 DNS 服务器：{{address}}",
+            "edited": "编辑 DNS 服务器 #{{index}}",
+            "duplicated": "复制 DNS 服务器 #{{index}}",
+            "deleted": "删除 DNS 服务器 #{{index}}",
+            "delete-confirm": "删除 DNS 服务器 #{{index}}？",
+            "delete-description": "仅删除 DNS servers 数组中的这一项，其他 DNS 高级字段会保留。",
+            "reorder-title": "DNS 顺序暂不可调整",
+            "reordered": "调整 DNS 服务器顺序",
+            "setting-edited": "编辑 DNS {{field}}",
+            "host-created": "新增域名映射：{{key}}",
+            "host-edited": "编辑域名映射：{{key}}",
+            "host-deleted": "删除域名映射：{{key}}",
+            "host-delete-confirm": "删除域名映射 {{key}}？",
+            "list-description": "DNS 服务器、域名映射与查询策略；普通编辑使用定向补丁。",
+            "add-server": "新增 DNS 服务器",
+            "edit-server": "编辑 DNS 服务器 #{{index}}",
+            "servers": "DNS 服务器",
+            "empty-servers": "暂无 DNS 服务器。",
+            "query-settings": "查询策略",
+            "client-ip": "客户端 IP",
+            "default-dns": "默认 DNS",
+            "query-strategy": "查询策略",
+            "hosts": "域名映射",
+            "add-host": "新增映射",
+            "empty-hosts": "暂无域名映射。",
+            "advanced-title": "高级配置已保留",
+            "rules-detected": "检测到 {{count}} 条 DNS 规则。",
+            "address": "地址",
+            "domains": "匹配域名",
+            "expect-ips": "期望 IP",
+            "skip-fallback": "跳过 fallback",
+            "edit-host": "编辑域名映射",
+            "domain": "域名",
+            "ip-address": "IP 地址",
+            "multi-value-description": "多个值使用逗号或换行分隔"
+        },
+        "pending-changes-badge": "有 {{count}} 项未保存修改",
+        "revert-changes": "撤销全部",
+        "view-diff": "查看 JSON 变更",
+        "diff-modal-title": "JSON 变更对比（左：已保存 · 右：当前草稿）",
+        "topology": {
+            "title": "流量拓扑总览",
+            "hint": "点击任意入站、路由规则或出站即可高亮关联链路；未被引用的出站会标记为「闲置」。",
+            "manage": "管理",
+            "clear-highlight": "清除高亮",
+            "idle-outbounds": "{{count}} 个闲置出站",
+            "loopback": "本机回环",
+            "public": "公网",
+            "rules": "条规则",
+            "default-outbound-only": "暂无自定义路由规则（全部走默认出站）",
+            "more": "更多",
+            "default": "默认",
+            "in-use": "在用 ({{count}})",
+            "idle": "闲置"
+        }
     }
-  },
-  "visual-config-builder": {
-    "visual": "图形化",
-    "json": "JSON",
-    "overview-only": "图形化编辑 · 最终配置仍以 JSON 为准",
-    "visual-unavailable": "图形化模式不可用",
-    "return-to-json": "返回 JSON",
-    "no-pending-changes": "当前没有待应用的图形化修改",
-    "core": "内核",
-    "inbounds": "入站",
-    "outbounds": "出站",
-    "dns-servers": "DNS 服务器",
-    "listen": "监听地址",
-    "core-port": "内核端口",
-    "core-port-optional": "内核端口（可选）",
-    "transport": "传输",
-    "security": "安全",
-    "server": "服务器",
-    "server-address": "服务器 / 地址",
-    "port": "端口",
-    "protocol-type": "协议 / 类型",
-    "protocol-template": "协议模板",
-    "tag-optional": "Tag（可选）",
-    "generated-by-preset": "由预设生成",
-    "generated-from-template": "由模板生成",
-    "preset-free-port": "使用预设生成的可用端口",
-    "minimum-client-version": "最低客户端版本",
-    "reality-target-domain": "Reality 目标域名",
-    "reality-server-name": "Reality 服务器名称",
-    "tls-domain": "TLS 域名",
-    "certificate-file": "证书文件",
-    "key-file": "密钥文件",
-    "certificate-source": "证书来源",
-    "panel-certificate": "面板证书",
-    "custom-certificate": "自定义证书路径",
-    "read-only": "只读",
-    "managed-clients": "受管理的客户端",
-    "users-managed": "用户由 Remnawave 管理。",
-    "managed-by-snippet": "由 Snippet 管理。",
-    "referenced-by": "被以下项目引用：",
-    "missing-reference": "缺失引用：{{tag}}",
-    "referenced-by-routing": "被路由规则引用",
-    "unknown-paths": "未知路径：",
-    "advanced": "高级",
-    "advanced-detected": "检测到高级配置",
-    "advanced-unsupported": "高级 / 不支持的字段",
-    "advanced-preserved": "这些字段会被保留，并继续通过 JSON 模式管理。",
-    "advanced-preserved-json": "未知字段和高级字段会被保留。未在此处显示的字段请使用 JSON 模式编辑。",
-    "no-advanced-fields": "未检测到高级字段。",
-    "singbox-profile": "sing-box 配置",
-    "visual-limited": "当前图形化编辑支持有限，JSON 模式仍完整可用。",
-    "none": "无",
-    "basic": "基本信息",
-    "edit": "编辑",
-    "duplicate": "复制",
-    "delete": "删除",
-    "cancel": "取消",
-    "create": "创建",
-    "save": "保存",
-    "apply-targeted": "应用定向修改",
-    "update-and-save": "更新引用并保存",
-    "add-inbound": "添加入站",
-    "edit-inbound": "编辑入站",
-    "add-outbound": "添加出站",
-    "add-rule": "添加规则",
-    "routing-rules": "路由规则",
-    "referenced": "已被引用",
-    "edit-outbound": "编辑出站",
-    "edit-rule": "编辑路由规则",
-    "add": "添加",
-    "invalid-preset": "所选预设无效。",
-    "invalid-template": "所选模板无效。",
-    "review-json": "在 JSON 中查看",
-    "save-validation-failed": "配置校验未通过，尚未保存。请查看校验提示并修改后重试。",
-    "saved": "配置已保存。",
-    "save-error": "配置保存失败",
-    "status": {
-      "xray-restarting": "Xray 内核（WASM）正在重启……",
-      "xray-crashed": "Xray 内核（WASM）已崩溃，无法进行验证。"
-    },
-    "errors": {
-      "json-object": "配置文件 JSON 必须是对象。",
-      "json-invalid": "图形化模式不可用。当前 JSON 包含语法错误，请修复后再切换到图形化模式。",
-      "core-type-missing": "无法确定当前配置的内核类型",
-      "core-type-missing-description": "无法确定当前配置的内核类型，请刷新页面后重试。为避免误用 Xray 校验器，当前编辑器已停止加载。",
-      "schema-unavailable": "无法加载当前内核对应的 JSON Schema，配置校验已停止。请刷新页面后重试。",
-      "inbound-tag-required": "入站 Tag 为必填项。",
-      "inbound-tag-used": "入站 Tag“{{tag}}”已被使用。",
-      "core-port-range": "内核端口必须介于 1 和 65535 之间。",
-      "outbound-tag-required": "出站 Tag 为必填项。",
-      "outbound-tag-used": "出站 Tag“{{tag}}”已被使用。",
-      "outbound-port-range": "出站端口必须介于 1 和 65535 之间。"
-    },
-    "inbound": {
-      "protocol-tab": "协议",
-      "sniffing": "嗅探",
-      "auth": "认证方式",
-      "username": "用户名",
-      "password": "密码",
-      "mixed-share-title": "Mixed 代理分享链接",
-      "mixed-share-address": "公网地址或域名",
-      "mixed-share-address-hint": "填写客户端能访问的 Node 地址，不是 0.0.0.0 监听地址。此处仅生成链接，不修改入站配置。",
-      "mixed-share-address-error": "请输入不带协议、端口、路径和凭据的域名或 IP。",
-      "mixed-share-port": "公网端口",
-      "mixed-share-port-hint": "如果 NAT 或转发端口与内核监听端口不同，请填写客户端实际连接的端口。",
-      "mixed-share-save-first": "请先保存入站修改，再重新打开，以已保存的凭据和端口复制链接。",
-      "mixed-share-open-title": "未认证的公开代理",
-      "mixed-share-open-warning": "任何能访问该端口的人都可使用代理。分享前请设置密码认证或通过防火墙限制来源。",
-      "mixed-share-open-confirm": "我了解此链接没有身份认证。",
-      "mixed-share-copy-socks": "复制 SOCKS5",
-      "mixed-share-copy-http": "复制 HTTP",
-      "mixed-share-not-subscription": "这是单节点代理链接，不是按用户生成的订阅；SOCKS5/HTTP 连接本身不加密。使用前请保存配置文件并应用到 Node。",
-      "managed-protocol-fields": "由 Remnawave 管理的用户凭据保持不变；此处未显示的协议专属字段会保留在 JSON 模式中。",
-      "header-type": "请求头类型",
-      "path": "路径",
-      "transport-core-note": "仅编辑当前 sing-box 入站已定义的传输字段，其他字段保持仅 JSON 可编辑。",
-      "reality-target": "Reality 目标 / 目的地址",
-      "maximum-client-version": "最高客户端版本",
-      "sniff-enabled": "启用嗅探",
-      "list-description": "这里只管理内核监听端口。公网 / NAT 转发端口由用户线路单独管理。",
-      "empty": "尚未配置入站。",
-      "snippet-managed": "入站由 Snippet 管理",
-      "snippet-managed-short": "此入站由 Snippet 管理。",
-      "snippet-readonly": "此入站在图形化模式中为只读，请使用 JSON 模式查看。",
-      "cannot-delete": "无法删除入站",
-      "delete-confirm": "删除入站“{{tag}}”？",
-      "delete-description": "这会从内核配置中删除该入站。",
-      "delete-warning": "公网用户线路和 Hosts 由其他功能单独管理，可能依赖此入站。",
-      "cannot-save": "无法保存入站",
-      "cannot-create": "无法创建入站",
-      "edited": "已编辑入站 {{tag}}",
-      "duplicated": "已将入站 {{from}} 复制为 {{to}}",
-      "deleted": "已删除入站 {{tag}}",
-      "reference-update": "将同时更新 {{count}} 条精确入站引用。",
-      "rename-confirm": "确认安全重命名入站？",
-      "renamed": "已将入站 {{from}} 重命名为 {{to}}，并更新 {{count}} 条引用",
-      "nat-description": "公网 / NAT 转发端口由用户线路单独管理。",
-      "transport-json-only": "除非适配器明确支持，否则传输专属字段仍需在 JSON 模式中编辑。",
-      "add-description": "新入站复用现有协议预设 / 快速部署构建器。NAT 和公网端口不属于此表单。"
-    },
-    "outbound": {
-      "share-import": "协议链接一键导入",
-      "import": "导入",
-      "import-preview": "导入预览",
-      "confirm-import": "确认导入",
-      "imported": "已导入出站 {{tag}}",
-      "credential": "UUID / 用户名",
-      "password": "密码",
-      "method": "加密方式",
-      "json-warning": "JSON 编辑只会替换当前出站对象；应用前请检查高级字段和未知字段。",
-      "json-placeholder": "粘贴一个完整的出站 JSON 对象",
-      "list-description": "这里只管理内核出站对象。路由和订阅引用会受到保护。",
-      "empty": "尚未配置出站。",
-      "snippet-managed": "出站由 Snippet 管理",
-      "snippet-managed-short": "此出站由 Snippet 管理。",
-      "snippet-readonly": "此出站在图形化模式中为只读，请使用 JSON 或 Snippet 管理。",
-      "cannot-delete": "无法删除出站“{{tag}}”",
-      "delete-confirm": "删除出站“{{tag}}”？",
-      "delete-description": "这会从内核配置中删除该出站。",
-      "delete-warning": "删除前会检查路由、负载均衡器和 Observatory 引用。",
-      "cannot-save": "无法保存出站",
-      "cannot-create": "无法创建出站",
-      "created": "已创建出站 {{tag}}",
-      "deleted": "已删除出站 {{tag}}",
-      "duplicated": "已将出站 {{from}} 复制为 {{to}}",
-      "edited": "已编辑出站 {{tag}}",
-      "renamed": "已将出站 {{from}} 重命名为 {{to}}，并更新 {{count}} 条引用",
-      "sensitive-masked": "存在敏感字段，已在图形化模式中隐藏。",
-      "tag-referenced": "出站 Tag 已被引用",
-      "advanced-selector-delete": "当前配置存在 Balancer / Observatory 高级 Selector，图形化模式暂不安全删除出站，请使用 JSON 模式处理。",
-      "advanced-selector-rename": "检测到高级 Selector 引用，请使用 JSON 模式处理。",
-      "advanced-selector-title": "检测到高级 Selector 引用",
-      "rename-confirm": "确认安全重命名出站？",
-      "reference-update": "将同时更新 {{count}} 条精确路由引用。",
-      "rename-warning": "精确路由引用可以在确认后一起更新；存在高级 Selector 时禁止自动重命名。",
-      "endpoint-json-only": "这里只能编辑适配器已知的端点路径；凭据和高级传输字段仍在 JSON 中管理。",
-      "transport-json-only": "传输、mux、TLS、Reality 和 sockopt 字段在本阶段仍仅支持 JSON。",
-      "advanced-preserved": "未知字段和敏感字段会被保留，敏感值会被隐藏。",
-      "add-description": "新对象使用对应内核的出站结构。此处不会生成路由、NAT、用户线路或订阅数据。",
-      "credentials-json-only": "代理凭据和高级传输字段仍仅支持 JSON，且不会在此处自动臆造。"
-    },
-    "routing": {
-      "order-warning": "路由规则按从上到下顺序匹配，第一条命中的规则生效。",
-      "json-warning": "JSON 编辑只会替换当前路由规则，未知字段仍由你完整控制。",
-      "json-invalid": "路由规则 JSON 无效",
-      "list-description": "规则顺序与内核数组一致；编辑已有规则使用定向补丁。",
-      "empty": "暂无路由规则。",
-      "delete-description": "此操作只会删除内核路由规则，不会修改入站、出站或 NAT 配置。",
-      "delete-confirm": "删除路由规则 #{{index}}？",
-      "deleted": "删除路由规则 #{{index}}",
-      "duplicated": "复制路由规则 #{{index}}",
-      "created": "新增路由规则：{{label}}",
-      "edited": "编辑路由规则 #{{index}}",
-      "reordered": "调整路由规则顺序",
-      "reorder-readonly": "列表中存在由 Snippet 管理的规则，请在 JSON / Snippet 配置中调整顺序。",
-      "snippet-readonly": "此规则由 Snippet 管理，请前往 JSON / Snippet 配置修改。",
-      "attrs-json": "attrs 必须是 JSON 对象。",
-      "attrs-invalid": "高级属性格式错误",
-      "rule-name": "规则名称",
-      "rule-tag-placeholder": "可选，使用内核的 ruleTag",
-      "private-field-note": "不会写入 __visualName 等私有字段。",
-      "multi-value-description": "每行或逗号分隔，多值保持为数组",
-      "source-address": "来源地址 / source",
-      "user": "用户",
-      "target-type": "目标类型",
-      "outbound": "使用出站",
-      "balancer": "Balancer",
-      "target-mutual-exclusive": "outboundTag 与 balancerTag 互斥，图形化模式不会生成同时存在的非法组合。",
-      "advanced-preserved": "未识别字段、attrs、snippet 和其他扩展字段不会因为编辑基础条件而丢失。",
-      "attrs-json-label": "attrs（JSON 对象）",
-      "attrs-empty-placeholder": "留空表示删除 attrs",
-      "add-description": "模板只生成标准内核 JSON，不写入私有 templateType 字段。",
-      "add-to-end": "默认添加到路由规则数组底部。",
-      "basic": "基本信息",
-      "match": "匹配条件",
-      "target": "目标",
-      "advanced": "高级设置",
-      "domain": "域名",
-      "ip": "IP",
-      "source-port": "来源端口",
-      "network": "网络类型",
-      "protocol": "协议",
-      "common-template": "常用模板",
-      "optional-outbound": "使用出站（可选）",
-      "unnamed": "未命名规则",
-      "reorder-title": "路由顺序暂不可调整",
-      "balancer-label": "负载均衡器",
-      "none": "不设置",
-      "drag-sort": "拖动排序"
-    },
-    "dns": {
-      "reorder-readonly": "列表中存在 Snippet 管理的 DNS 服务器，请使用 JSON 模式调整。",
-      "singbox-readonly": "DNS Rules、FakeIP、EDNS 和复杂 server 类型保留为只读，请使用 JSON 模式修改。",
-      "tag": "Tag",
-      "tag-optional": "Tag（可选）",
-      "base-strategy": "基础 strategy",
-      "advanced-preserved": "未识别字段、FakeIP、EDNS 及其他高级 DNS 配置不会因图形化编辑而丢失。",
-      "drag-server": "拖动 DNS 服务器",
-      "address-unset": "未设置地址",
-      "object-server": "对象服务器",
-      "string-server": "字符串服务器",
-      "created": "新增 DNS 服务器：{{address}}",
-      "edited": "编辑 DNS 服务器 #{{index}}",
-      "duplicated": "复制 DNS 服务器 #{{index}}",
-      "deleted": "删除 DNS 服务器 #{{index}}",
-      "delete-confirm": "删除 DNS 服务器 #{{index}}？",
-      "delete-description": "仅删除 DNS servers 数组中的这一项，其他 DNS 高级字段会保留。",
-      "reorder-title": "DNS 顺序暂不可调整",
-      "reordered": "调整 DNS 服务器顺序",
-      "setting-edited": "编辑 DNS {{field}}",
-      "host-created": "新增域名映射：{{key}}",
-      "host-edited": "编辑域名映射：{{key}}",
-      "host-deleted": "删除域名映射：{{key}}",
-      "host-delete-confirm": "删除域名映射 {{key}}？",
-      "list-description": "DNS 服务器、域名映射与查询策略；普通编辑使用定向补丁。",
-      "add-server": "新增 DNS 服务器",
-      "edit-server": "编辑 DNS 服务器 #{{index}}",
-      "servers": "DNS 服务器",
-      "empty-servers": "暂无 DNS 服务器。",
-      "query-settings": "查询策略",
-      "client-ip": "客户端 IP",
-      "default-dns": "默认 DNS",
-      "query-strategy": "查询策略",
-      "hosts": "域名映射",
-      "add-host": "新增映射",
-      "empty-hosts": "暂无域名映射。",
-      "advanced-title": "高级配置已保留",
-      "rules-detected": "检测到 {{count}} 条 DNS 规则。",
-      "address": "地址",
-      "domains": "匹配域名",
-      "expect-ips": "期望 IP",
-      "skip-fallback": "跳过 fallback",
-      "edit-host": "编辑域名映射",
-      "domain": "域名",
-      "ip-address": "IP 地址",
-      "multi-value-description": "多个值使用逗号或换行分隔"
-    }
-  }
 }

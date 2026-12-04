@@ -8,6 +8,7 @@ import {
     ActionIcon,
     Badge,
     Box,
+    Button,
     Divider,
     Group,
     Loader,
@@ -30,10 +31,21 @@ import {
     PiUsersDuotone,
     PiWarningCircle
 } from 'react-icons/pi'
-import { TbJson, TbPower, TbWifi, TbWifiOff } from 'react-icons/tb'
+import {
+    TbGauge,
+    TbJson,
+    TbPower,
+    TbRocket,
+    TbRoute,
+    TbWifi,
+    TbWifiOff
+} from 'react-icons/tb'
+import { useNavigate } from 'react-router'
 
+import { showModal } from '@shared/_modals/show-modal'
 import { queryClient } from '@shared/api'
 import { QueryKeys, useDisableNode, useEnableNode, useGetNodeMetadata } from '@shared/api/hooks'
+import { ROUTES } from '@shared/constants'
 import { Logo } from '@shared/ui'
 import { XrayLogo } from '@shared/ui/logos'
 import { BaseOverlayHeader } from '@shared/ui/overlays/base-overlay-header'
@@ -55,7 +67,12 @@ type RuntimeHealth = {
 }
 
 interface IProps {
-    node: GetNodeCommand.Response['response'] & { runtimeHealth?: RuntimeHealth | null }
+    node: GetNodeCommand.Response['response'] & {
+        configProfile: GetNodeCommand.Response['response']['configProfile'] & {
+            activeSingBoxConfigProfileUuid?: string | null
+        }
+        runtimeHealth?: RuntimeHealth | null
+    }
 }
 
 const runtimeColor: Record<RuntimeStatus, string> = {
@@ -69,6 +86,7 @@ export const NodeDetailsCardWidget = memo((props: IProps) => {
     const { node } = props
 
     const { t } = useTranslation()
+    const navigate = useNavigate()
 
     const mutationParams = {
         route: {
@@ -91,10 +109,10 @@ export const NodeDetailsCardWidget = memo((props: IProps) => {
     const { mutate: enableNode, isPending: isEnableNodePending } = useEnableNode(mutationParams)
 
     const isConfigMissing = useMemo(() => {
-        return (
-            node.configProfile.activeConfigProfileUuid === null ||
-            node.configProfile.activeInbounds.length === 0
-        )
+        const hasProfile =
+            node.configProfile.activeConfigProfileUuid !== null ||
+            Boolean(node.configProfile.activeSingBoxConfigProfileUuid)
+        return !hasProfile || node.configProfile.activeInbounds.length === 0
     }, [node.configProfile])
 
     const { IconComponent, themeIconColor } = useMemo(() => {
@@ -336,6 +354,46 @@ export const NodeDetailsCardWidget = memo((props: IProps) => {
                         <GetNodeUsersUsageFeature nodeUuid={node.uuid} />
                         <GetActiveSessionsOnNodeFeature nodeUuid={node.uuid} />
                     </Group>
+                </Group>
+            </SectionCard.Section>
+
+            <SectionCard.Section>
+                <Group gap="xs" grow>
+                    <Button
+                        color="teal"
+                        leftSection={<TbRocket size={15} />}
+                        onClick={() =>
+                            showModal('nodes_quickDeployNodeModal', { initialNodeUuid: node.uuid })
+                        }
+                        size="xs"
+                        variant="light"
+                    >
+                        {t('quick-deploy.short-action')}
+                    </Button>
+                    <Button
+                        color="orange"
+                        leftSection={<TbRoute size={15} />}
+                        onClick={() =>
+                            showModal('nodes_relayNodeModal', { initialNodeUuid: node.uuid })
+                        }
+                        size="xs"
+                        variant="light"
+                    >
+                        {t('relay.short-action')}
+                    </Button>
+                    <Button
+                        color="cyan"
+                        leftSection={<TbGauge size={15} />}
+                        onClick={() =>
+                            navigate(
+                                `${ROUTES.DASHBOARD.MANAGEMENT.SPEED_LIMITS}?nodeUuid=${encodeURIComponent(node.uuid)}`
+                            )
+                        }
+                        size="xs"
+                        variant="light"
+                    >
+                        {t('speed-limits.node-routes-shortcut')}
+                    </Button>
                 </Group>
             </SectionCard.Section>
 

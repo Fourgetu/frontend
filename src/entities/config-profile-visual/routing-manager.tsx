@@ -16,6 +16,7 @@ import {
     Button,
     Card,
     Divider,
+    Drawer,
     Group,
     Modal,
     MultiSelect,
@@ -486,11 +487,11 @@ export function RoutingVisualManager({
                 </Stack>
             </DragDropProvider>
 
-            <Modal
-                centered
+            <Drawer
                 onClose={() => setEditorOpen(false)}
                 opened={editorOpen}
-                size="xl"
+                position="right"
+                size="lg"
                 title={`${t('visual-config-builder.edit-rule')}${editorRule ? ` #${editorRule.index + 1}` : ''}`}
             >
                 {editorRule && editorDraft && (
@@ -788,7 +789,7 @@ export function RoutingVisualManager({
                         </Group>
                     </Stack>
                 )}
-            </Modal>
+            </Drawer>
 
             <Modal
                 centered

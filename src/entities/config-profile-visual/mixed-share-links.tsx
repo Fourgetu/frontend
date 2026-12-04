@@ -1,6 +1,6 @@
 import type { InboundEditorDraft } from './inbound-editor.ts'
 
-import { Alert, Button, Checkbox, Group, NumberInput, Stack, Text, TextInput } from '@mantine/core'
+import { Alert, Badge, Button, Checkbox, Group, NumberInput, Stack, Text, TextInput } from '@mantine/core'
 import { useClipboard } from '@mantine/hooks'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -11,11 +11,12 @@ import { buildMixedShareLink, resolveMixedShareAddress } from './mixed-share-lin
 interface Props {
     draft: InboundEditorDraft
     saved: InboundEditorDraft
+    suggestedAddresses?: { label: string; value: string }[]
 }
 
-export function MixedShareLinks({ draft, saved }: Props) {
+export function MixedShareLinks({ draft, saved, suggestedAddresses = [] }: Props) {
     const { t } = useTranslation()
-    const [address, setAddress] = useState('')
+    const [address, setAddress] = useState(() => suggestedAddresses[0]?.value ?? '')
     const [publicPort, setPublicPort] = useState<number | string>(Number(saved.port))
     const [acknowledged, setAcknowledged] = useState(false)
     const socks = useClipboard({ timeout: 1500 })
@@ -53,6 +54,22 @@ export function MixedShareLinks({ draft, saved }: Props) {
                 placeholder="proxy.example.com"
                 value={address}
             />
+            {suggestedAddresses.length > 0 && (
+                <Group gap={6}>
+                    {suggestedAddresses.map((item) => (
+                        <Badge
+                            color={address === item.value ? 'teal' : 'gray'}
+                            key={item.value}
+                            onClick={() => setAddress(item.value)}
+                            size="sm"
+                            style={{ cursor: 'pointer' }}
+                            variant={address === item.value ? 'filled' : 'light'}
+                        >
+                            {item.label}: {item.value}
+                        </Badge>
+                    ))}
+                </Group>
+            )}
             <NumberInput
                 description={t('visual-config-builder.inbound.mixed-share-port-hint')}
                 label={t('visual-config-builder.inbound.mixed-share-port')}

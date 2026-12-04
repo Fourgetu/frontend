@@ -853,3 +853,122 @@ export const mergeRelayIntoConfig = (input: {
         routing: routingResult.action
     }
 }
+
+export interface ExistingRelayEntry {
+    address?: string
+    inboundTags: string[]
+    outboundTag: string
+    port?: number
+    protocol?: string
+    ruleIndex: number
+}
+
+const DIRECT_OR_BLOCK_PROTOCOLS = new Set(['freedom', 'blackhole', 'direct', 'block'])
+
+const extractOutboundEndpoint = (
+    outbound: Record<string, unknown>
+): { address?: string; port?: number; protocol?: string } => {
+    const protocol = typeof outbound.protocol === 'string' ? outbound.protocol : undefined
+    const settings =
+        outbound.settings && typeof outbound.settings === 'object' && !Array.isArray(outbound.settings)
+            ? (outbound.settings as Record<string, unknown>)
+            : undefined
+    const firstList =
+        (Array.isArray(settings?.vnext) ? settings.vnext : undefined) ??
+        (Array.isArray(settings?.servers) ? settings.servers : undefined)
+    const first =
+        firstList?.[0] && typeof firstList[0] === 'object' && !Array.isArray(firstList[0])
+            ? (firstList[0] as Record<string, unknown>)
+            : settings
+    const address = typeof first?.address === 'string' ? first.address : undefined
+    const port = typeof first?.port === 'number' ? first.port : undefined
+    return { address, port, protocol }
+}
+
+export const extractExistingRelays = (config: unknown): ExistingRelayEntry[] => {
+    if (!config || typeof config !== 'object' || Array.isArray(config)) return []
+    const record = config as Record<string, unknown>
+    const outbounds = Array.isArray(record.outbounds) ? record.outbounds : []
+    const outboundByTag = new Map<string, Record<string, unknown>>()
+    for (const item of outbounds) {
+        if (item && typeof item === 'object' && !Array.isArray(item)) {
+            const obj = item as Record<string, unknown>
+            if (typeof obj.tag === 'string') outboundByTag.set(obj.tag, obj)
+        }
+    }
+    const routing =
+        record.routing && typeof record.routing === 'object' && !Array.isArray(record.routing)
+            ? (record.routing as Record<string, unknown>)
+            : undefined
+    const rules = Array.isArray(routing?.rules) ? routing.rules : []
+
+    const entries: ExistingRelayEntry[] = []
+    for (let index = 0; index < rules.length; index += 1) {
+        const value = rules[index]
+        if (!value || typeof value !== 'object' || Array.isArray(value)) continue
+        const rule = value as Record<string, unknown>
+        const inboundTags = Array.isArray(rule.inboundTag)
+            ? rule.inboundTag.filter((item): item is string => typeof item === 'string')
+            : []
+        const outboundTag = typeof rule.outboundTag === 'string' ? rule.outboundTag : undefined
+        if (inboundTags.length === 0 || !outboundTag) continue
+        if (isBlockRule(rule)) continue
+        const outbound = outboundByTag.get(outboundTag)
+        const endpoint = outbound ? extractOutboundEndpoint(outbound) : {}
+        if (endpoint.protocol && DIRECT_OR_BLOCK_PROTOCOLS.has(endpoint.protocol.toLowerCase())) {
+            continue
+        }
+        entries.push({
+            ruleIndex: index,
+            inboundTags,
+            outboundTag,
+            ...endpoint
+        })
+    }
+    return entries
+}
+
+export const removeRelayFromConfig = (
+    config: Record<string, unknown>,
+    ruleIndex: number,
+    removeUnusedOutbound = true
+): Record<string, unknown> => {
+    const routing =
+        config.routing && typeof config.routing === 'object' && !Array.isArray(config.routing)
+            ? (config.routing as Record<string, unknown>)
+            : undefined
+    const rules = Array.isArray(routing?.rules) ? [...routing.rules] : []
+    const removedRule = rules[ruleIndex]
+    if (!removedRule || typeof removedRule !== 'object' || Array.isArray(removedRule)) {
+        return config
+    }
+    const removedOutboundTag = (removedRule as Record<string, unknown>).outboundTag
+    const nextRules = rules.filter((_, index) => index !== ruleIndex)
+
+    let nextOutbounds = Array.isArray(config.outbounds) ? [...config.outbounds] : []
+    if (removeUnusedOutbound && typeof removedOutboundTag === 'string') {
+        const stillReferenced = nextRules.some(
+            (item) =>
+                item &&
+                typeof item === 'object' &&
+                !Array.isArray(item) &&
+                (item as Record<string, unknown>).outboundTag === removedOutboundTag
+        )
+        if (!stillReferenced) {
+            nextOutbounds = nextOutbounds.filter((item, index) => {
+                if (index === 0) return true
+                if (!item || typeof item !== 'object' || Array.isArray(item)) return true
+                return (item as Record<string, unknown>).tag !== removedOutboundTag
+            })
+        }
+    }
+
+    return {
+        ...config,
+        outbounds: nextOutbounds,
+        routing: {
+            ...routing,
+            rules: nextRules
+        }
+    }
+}

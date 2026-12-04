@@ -22,10 +22,12 @@ import {
     Card,
     Checkbox,
     Divider,
+    Drawer,
     Group,
     Modal,
     NumberInput,
     PasswordInput,
+    SegmentedControl,
     Select,
     SimpleGrid,
     Stack,
@@ -64,6 +66,7 @@ type InboundManagerProps = {
     config: JsonObject
     document: VisualDocument
     onConfigChange: (config: JsonObject, description: string) => void
+    suggestedAddresses?: { label: string; value: string }[]
 }
 
 type AddDraft = {
@@ -127,7 +130,8 @@ export function InboundVisualManager({
     coreType,
     config,
     document,
-    onConfigChange
+    onConfigChange,
+    suggestedAddresses = []
 }: InboundManagerProps) {
     const { t } = useTranslation()
     const { data: panelTlsCertificate } = useGetPanelTlsCertificate()
@@ -407,6 +411,7 @@ export function InboundVisualManager({
             ...current,
             presetId,
             tag: '',
+            listen: coreType === 'singbox' ? '127.0.0.1' : '0.0.0.0',
             port: '',
             tlsDomain:
                 isPanelCertificatePair(current.certificateFile, current.keyFile) &&
@@ -602,10 +607,10 @@ export function InboundVisualManager({
                 )}
             </Stack>
 
-            <Modal
-                centered
+            <Drawer
                 onClose={() => setEditorOpen(false)}
                 opened={editorOpen}
+                position="right"
                 size="lg"
                 title={`${t('visual-config-builder.edit-inbound')}${editorInbound ? ` · ${editorInbound.tag}` : ''}`}
             >
@@ -626,21 +631,29 @@ export function InboundVisualManager({
                                 <Tabs.Tab value="basic">
                                     {t('visual-config-builder.basic')}
                                 </Tabs.Tab>
-                                <Tabs.Tab value="protocol">
-                                    {t('visual-config-builder.inbound.protocol-tab')}
-                                </Tabs.Tab>
-                                <Tabs.Tab value="transport">
-                                    {t('visual-config-builder.transport')}
-                                </Tabs.Tab>
+                                {editorDraft.protocol === 'mixed' && (
+                                    <Tabs.Tab value="protocol">
+                                        {t('visual-config-builder.inbound.protocol-tab')}
+                                    </Tabs.Tab>
+                                )}
+                                {coreType === 'xray' && (
+                                    <Tabs.Tab value="transport">
+                                        {t('visual-config-builder.transport')}
+                                    </Tabs.Tab>
+                                )}
                                 <Tabs.Tab value="security">
                                     {t('visual-config-builder.security')}
                                 </Tabs.Tab>
                                 <Tabs.Tab value="sniffing">
                                     {t('visual-config-builder.inbound.sniffing')}
                                 </Tabs.Tab>
-                                <Tabs.Tab value="advanced">
-                                    {t('visual-config-builder.advanced')}
-                                </Tabs.Tab>
+                                {document.unknownFields.some((path) =>
+                                    path.startsWith(`inbounds[${editorInbound.index}]`)
+                                ) && (
+                                    <Tabs.Tab value="advanced">
+                                        {t('visual-config-builder.advanced')}
+                                    </Tabs.Tab>
+                                )}
                             </Tabs.List>
                             <Tabs.Panel pt="md" value="basic">
                                 <Stack>
@@ -655,37 +668,87 @@ export function InboundVisualManager({
                                             })
                                         }
                                     />
-                                    <TextInput
-                                        label={t('visual-config-builder.core')}
-                                        value={coreType === 'xray' ? 'Xray' : 'sing-box'}
-                                        readOnly
-                                    />
-                                    <TextInput
-                                        label={t('visual-config-builder.protocol-type')}
-                                        value={editorDraft.protocol}
-                                        readOnly
-                                    />
-                                    <TextInput
-                                        disabled={editorSnippetManaged}
-                                        label={t('visual-config-builder.listen')}
-                                        value={editorDraft.listen}
-                                        onChange={(event) =>
-                                            setEditorDraft({
-                                                ...editorDraft,
-                                                listen: event.currentTarget.value
-                                            })
-                                        }
-                                    />
-                                    <NumberInput
-                                        disabled={editorSnippetManaged}
-                                        label={t('visual-config-builder.core-port')}
-                                        value={editorDraft.port}
-                                        onChange={(value) =>
-                                            setEditorDraft({ ...editorDraft, port: String(value) })
-                                        }
-                                        min={1}
-                                        max={65_535}
-                                    />
+                                    <SimpleGrid cols={2}>
+                                        <TextInput
+                                            label={t('visual-config-builder.core')}
+                                            value={coreType === 'xray' ? 'Xray' : 'sing-box'}
+                                            readOnly
+                                        />
+                                        <TextInput
+                                            label={t('visual-config-builder.protocol-type')}
+                                            value={editorDraft.protocol}
+                                            readOnly
+                                        />
+                                    </SimpleGrid>
+                                    <Stack gap={6}>
+                                        <Text fw={500} size="sm">
+                                            {t('visual-config-builder.inbound.listen-mode')}
+                                        </Text>
+                                        <SegmentedControl
+                                            data={[
+                                                {
+                                                    label: t(
+                                                        'visual-config-builder.inbound.listen-public'
+                                                    ),
+                                                    value: '0.0.0.0'
+                                                },
+                                                {
+                                                    label: t(
+                                                        'visual-config-builder.inbound.listen-loopback'
+                                                    ),
+                                                    value: '127.0.0.1'
+                                                },
+                                                {
+                                                    label: t(
+                                                        'visual-config-builder.inbound.listen-custom'
+                                                    ),
+                                                    value: 'custom'
+                                                }
+                                            ]}
+                                            disabled={editorSnippetManaged}
+                                            fullWidth
+                                            onChange={(value) => {
+                                                if (value === '0.0.0.0' || value === '127.0.0.1') {
+                                                    setEditorDraft({
+                                                        ...editorDraft,
+                                                        listen: value
+                                                    })
+                                                }
+                                            }}
+                                            value={
+                                                editorDraft.listen === '0.0.0.0' ||
+                                                editorDraft.listen === '127.0.0.1'
+                                                    ? editorDraft.listen
+                                                    : 'custom'
+                                            }
+                                        />
+                                    </Stack>
+                                    <SimpleGrid cols={2}>
+                                        <TextInput
+                                            disabled={editorSnippetManaged}
+                                            label={t('visual-config-builder.listen')}
+                                            value={editorDraft.listen}
+                                            onChange={(event) =>
+                                                setEditorDraft({
+                                                    ...editorDraft,
+                                                    listen: event.currentTarget.value
+                                                })
+                                            }
+                                        />
+                                        <NumberInput
+                                            disabled={editorSnippetManaged}
+                                            label={t('visual-config-builder.core-port')}
+                                            value={editorDraft.port}
+                                            onChange={(value) =>
+                                                setEditorDraft({
+                                                    ...editorDraft,
+                                                    port: String(value)
+                                                })
+                                            }
+                                            min={1}
+                                            max={65_535}
+                                        />
+                                    </SimpleGrid>
                                     <Text c="dimmed" size="xs">
                                         {t('visual-config-builder.inbound.nat-description')}
                                     </Text>
@@ -1451,6 +1514,7 @@ export function InboundVisualManager({
                                         coreType,
                                         REALITY_MIN_CLIENT_VERSION_COMPAT
                                     )}
+                                    suggestedAddresses={suggestedAddresses}
                                 />
                             </>
                         )}
@@ -1476,7 +1540,7 @@ export function InboundVisualManager({
                         </Group>
                     </Stack>
                 )}
-            </Modal>
+            </Drawer>
 
             <Modal
                 centered
@@ -1493,7 +1557,17 @@ export function InboundVisualManager({
                         label={t('visual-config-builder.protocol-template')}
                         data={getPresetOptions(coreType)}
                         value={addDraft.presetId}
-                        onChange={(value) => setAddDraft({ ...addDraft, presetId: value ?? '' })}
+                        onChange={(value) => {
+                            const nextPreset = value ?? ''
+                            setAddDraft({
+                                ...addDraft,
+                                presetId: nextPreset,
+                                listen:
+                                    nextPreset === 'singbox-hysteria2'
+                                        ? '127.0.0.1'
+                                        : addDraft.listen
+                            })
+                        }}
                     />
                     <TextInput
                         label={t('visual-config-builder.tag-optional')}
@@ -1503,21 +1577,43 @@ export function InboundVisualManager({
                         }
                         placeholder={t('visual-config-builder.generated-by-preset')}
                     />
-                    <TextInput
-                        label={t('visual-config-builder.listen')}
-                        value={addDraft.listen}
-                        onChange={(event) =>
-                            setAddDraft({ ...addDraft, listen: event.currentTarget.value })
-                        }
-                    />
-                    <NumberInput
-                        label={t('visual-config-builder.core-port-optional')}
-                        value={addDraft.port}
-                        onChange={(value) => setAddDraft({ ...addDraft, port: String(value) })}
-                        min={1}
-                        max={65_535}
-                        placeholder={t('visual-config-builder.preset-free-port')}
-                    />
+                    <Stack gap={6}>
+                        <Text fw={500} size="sm">
+                            {t('visual-config-builder.inbound.listen-mode')}
+                        </Text>
+                        <SegmentedControl
+                            data={[
+                                {
+                                    label: t('visual-config-builder.inbound.listen-public'),
+                                    value: '0.0.0.0'
+                                },
+                                {
+                                    label: t('visual-config-builder.inbound.listen-loopback'),
+                                    value: '127.0.0.1'
+                                }
+                            ]}
+                            fullWidth
+                            onChange={(value) => setAddDraft({ ...addDraft, listen: value })}
+                            value={addDraft.listen === '127.0.0.1' ? '127.0.0.1' : '0.0.0.0'}
+                        />
+                    </Stack>
+                    <SimpleGrid cols={2}>
+                        <TextInput
+                            label={t('visual-config-builder.listen')}
+                            value={addDraft.listen}
+                            onChange={(event) =>
+                                setAddDraft({ ...addDraft, listen: event.currentTarget.value })
+                            }
+                        />
+                        <NumberInput
+                            label={t('visual-config-builder.core-port-optional')}
+                            value={addDraft.port}
+                            onChange={(value) => setAddDraft({ ...addDraft, port: String(value) })}
+                            min={1}
+                            max={65_535}
+                            placeholder={t('visual-config-builder.preset-free-port')}
+                        />
+                    </SimpleGrid>
                     {addDraft.presetId.includes('shadowsocks-2022') && (
                         <Ss2022MethodSelect
                             value={addDraft.ss2022Method}

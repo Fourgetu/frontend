@@ -1,4 +1,4 @@
-import { ActionIcon, ActionIconGroup, Group, Stack, Tooltip } from '@mantine/core'
+import { ActionIcon, ActionIconGroup, Button, Group, Stack, Tooltip } from '@mantine/core'
 import { modals } from '@mantine/modals'
 import { spotlight } from '@mantine/spotlight'
 import { useTranslation } from 'react-i18next'
@@ -184,30 +184,24 @@ export const NodesHeaderActionButtonsFeature = (props: IProps) => {
                     </ActionIcon>
                 </Tooltip>
             </ActionIconGroup>
-            <ActionIconGroup>
-                <Tooltip label={t('quick-deploy.title')} withArrow>
-                    <ActionIcon
-                        color="teal"
-                        onClick={() => showModal('nodes_quickDeployNodeModal')}
-                        size="input-md"
-                        variant="soft"
-                    >
-                        <TbRocket size="24px" />
-                    </ActionIcon>
-                </Tooltip>
-            </ActionIconGroup>
-            <ActionIconGroup>
-                <Tooltip label={t('relay.title')} withArrow>
-                    <ActionIcon
-                        color="orange"
-                        onClick={() => showModal('nodes_relayNodeModal')}
-                        size="input-md"
-                        variant="soft"
-                    >
-                        <TbRoute size="24px" />
-                    </ActionIcon>
-                </Tooltip>
-            </ActionIconGroup>
+            <Button
+                color="teal"
+                leftSection={<TbRocket size={18} />}
+                onClick={() => showModal('nodes_quickDeployNodeModal', {})}
+                size="sm"
+                variant="light"
+            >
+                {t('quick-deploy.short-action')}
+            </Button>
+            <Button
+                color="orange"
+                leftSection={<TbRoute size={18} />}
+                onClick={() => showModal('nodes_relayNodeModal', {})}
+                size="sm"
+                variant="light"
+            >
+                {t('relay.short-action')}
+            </Button>
             <ActionIconGroup>
                 <Tooltip label={t('common.action.create')} withArrow>
                     <ActionIcon

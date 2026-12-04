@@ -4,22 +4,28 @@ import {
     Badge,
     Button,
     Card,
+    Checkbox,
     Divider,
     Group,
     Modal,
-    Progress,
     Select,
     SimpleGrid,
     Stack,
-    Stepper,
+    Tabs,
     Text,
     Textarea,
     ThemeIcon
 } from '@mantine/core'
 import { notifications } from '@mantine/notifications'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { TbAlertTriangle, TbArrowLeft, TbArrowRight, TbRoute } from 'react-icons/tb'
+import {
+    TbAlertTriangle,
+    TbArrowRight,
+    TbArrowsExchange,
+    TbRoute,
+    TbTrash
+} from 'react-icons/tb'
 
 import { useNiceMantineModal } from '@shared/_modals/use-nice-modal'
 import { queryClient } from '@shared/api'
@@ -36,12 +42,19 @@ import { relayApi } from './api/relay-api.ts'
 import {
     createRelayPreview,
     executeRelayDeployment,
+    extractExistingRelays,
     parseRelayUri,
+    removeRelayFromConfig,
+    type ExistingRelayEntry,
     type RelayDeploymentPlan,
     type RelayDeploymentResult,
     type RelayStepResult,
     type RelayTarget
 } from './model'
+
+interface RelayNodeModalProps {
+    initialNodeUuid?: string
+}
 
 const statusColor: Record<RelayStepResult['status'], string> = {
     created: 'teal',
@@ -84,7 +97,8 @@ const ActionBadge = ({ action }: { action: 'create' | 'reuse' }) => {
     )
 }
 
-export const RelayNodeModal = NiceModal.create(() => {
+export const RelayNodeModal = NiceModal.create<RelayNodeModalProps>((props) => {
+    const { initialNodeUuid } = props ?? {}
     const { t } = useTranslation()
     const modal = useModal()
     const { modalProps, hide } = useNiceMantineModal({
@@ -101,44 +115,81 @@ export const RelayNodeModal = NiceModal.create(() => {
     const { data: profilesResponse, isLoading: profilesLoading } = useGetConfigProfiles()
     const profiles = profilesResponse?.configProfiles
 
-    const [activeStep, setActiveStep] = useState(0)
+    const [activeTab, setActiveTab] = useState<'create' | 'existing'>('create')
     const [nodeUuid, setNodeUuid] = useState('')
     const [inboundUuid, setInboundUuid] = useState('')
     const [uri, setUri] = useState('')
     const [target, setTarget] = useState<RelayTarget>()
     const [parseError, setParseError] = useState('')
-    const [plan, setPlan] = useState<RelayDeploymentPlan>()
+    const [replaceExisting, setReplaceExisting] = useState(false)
     const [result, setResult] = useState<RelayDeploymentResult>()
     const [isDeploying, setIsDeploying] = useState(false)
+    const [removingRuleIndex, setRemovingRuleIndex] = useState<number | null>(null)
+    const initializedRef = useRef(false)
 
     const selectedNode = nodes?.find((node) => node.uuid === nodeUuid)
     const selectedProfile = profiles?.find(
         (profile) => profile.uuid === selectedNode?.configProfile.activeConfigProfileUuid
     )
-    const activeInbounds = selectedNode?.configProfile.activeInbounds ?? []
+    const activeInbounds = useMemo(() => {
+        const all = selectedNode?.configProfile.activeInbounds ?? []
+        if (!selectedProfile) return all
+        return all.filter((inbound) => inbound.profileUuid === selectedProfile.uuid)
+    }, [selectedNode, selectedProfile])
     const selectedInbound = activeInbounds.find((item) => item.uuid === inboundUuid)
 
-    const resetPlan = () => {
-        setPlan(undefined)
-        setResult(undefined)
-    }
+    const existingRelays = useMemo(
+        () => (selectedProfile ? extractExistingRelays(selectedProfile.config) : []),
+        [selectedProfile]
+    )
+
+    const matchingExistingRelay = useMemo(
+        () =>
+            selectedInbound
+                ? existingRelays.find((entry) => entry.inboundTags.includes(selectedInbound.tag))
+                : undefined,
+        [existingRelays, selectedInbound]
+    )
+
+    useEffect(() => {
+        if (initializedRef.current || !nodes || !profiles) return
+        const candidate =
+            (initialNodeUuid ? nodes.find((node) => node.uuid === initialNodeUuid) : undefined) ??
+            (nodes.length === 1 ? nodes[0] : undefined)
+        if (!candidate) return
+        initializedRef.current = true
+        setNodeUuid(candidate.uuid)
+        const profileUuid = candidate.configProfile.activeConfigProfileUuid
+        const firstInbound = candidate.configProfile.activeInbounds.find(
+            (inbound) => !profileUuid || inbound.profileUuid === profileUuid
+        )
+        if (firstInbound) setInboundUuid(firstInbound.uuid)
+    }, [initialNodeUuid, nodes, profiles])
 
     const selectNode = (value: string | null) => {
-        setNodeUuid(value ?? '')
-        setInboundUuid('')
-        resetPlan()
+        const nextUuid = value ?? ''
+        setNodeUuid(nextUuid)
+        setResult(undefined)
+        setReplaceExisting(false)
+        const node = nodes?.find((item) => item.uuid === nextUuid)
+        const profileUuid = node?.configProfile.activeConfigProfileUuid
+        const firstInbound = node?.configProfile.activeInbounds.find(
+            (inbound) => !profileUuid || inbound.profileUuid === profileUuid
+        )
+        setInboundUuid(firstInbound?.uuid ?? '')
     }
 
     const selectInbound = (value: string | null) => {
         setInboundUuid(value ?? '')
-        resetPlan()
+        setResult(undefined)
+        setReplaceExisting(false)
     }
 
     const handleUriChange = (value: string) => {
         setUri(value)
         setTarget(undefined)
         setParseError('')
-        resetPlan()
+        setResult(undefined)
         if (!value.trim()) return
         try {
             setTarget(parseRelayUri(value))
@@ -147,43 +198,81 @@ export const RelayNodeModal = NiceModal.create(() => {
         }
     }
 
-    const createPreview = () => {
-        if (!selectedNode || !selectedProfile || !selectedInbound || !target) return
+    const { livePlan, previewError } = useMemo<{
+        livePlan?: RelayDeploymentPlan
+        previewError?: string
+    }>(() => {
+        if (!selectedNode || !selectedProfile || !selectedInbound || !target) return {}
         try {
-            setPlan(
-                createRelayPreview({
-                    entryInboundUuid: selectedInbound.uuid,
-                    node: selectedNode,
-                    profile: selectedProfile,
-                    target
-                })
-            )
-            setActiveStep(3)
-        } catch (error) {
-            notifications.show({
-                color: 'red',
-                title: t('relay.preview-failed'),
-                message: error instanceof Error ? error.message : t('relay.preview-failed')
+            const effectiveProfile =
+                replaceExisting &&
+                matchingExistingRelay &&
+                selectedProfile.config &&
+                typeof selectedProfile.config === 'object' &&
+                !Array.isArray(selectedProfile.config)
+                    ? {
+                          ...selectedProfile,
+                          config: removeRelayFromConfig(
+                              selectedProfile.config as Record<string, unknown>,
+                              matchingExistingRelay.ruleIndex,
+                              true
+                          )
+                      }
+                    : selectedProfile
+            const nextPlan = createRelayPreview({
+                entryInboundUuid: selectedInbound.uuid,
+                node: selectedNode,
+                profile: effectiveProfile,
+                target
             })
+            return { livePlan: nextPlan }
+        } catch (error) {
+            return {
+                previewError: error instanceof Error ? error.message : t('relay.preview-failed')
+            }
         }
-    }
+    }, [matchingExistingRelay, replaceExisting, selectedInbound, selectedNode, selectedProfile, t, target])
 
     const deploy = async () => {
-        if (!plan) return
+        if (!livePlan || !selectedProfile) return
         setIsDeploying(true)
         try {
-            const deploymentResult = await executeRelayDeployment(plan, relayApi)
-            if (deploymentResult.outcome === 'review-required' && deploymentResult.refreshedPlan) {
-                setPlan(deploymentResult.refreshedPlan)
-                notifications.show({
-                    color: 'yellow',
-                    title: t('relay.profile-changed'),
-                    message: t('relay.review-refreshed-preview')
+            if (replaceExisting && matchingExistingRelay) {
+                const cleaned = removeRelayFromConfig(
+                    selectedProfile.config as Record<string, unknown>,
+                    matchingExistingRelay.ruleIndex,
+                    true
+                )
+                const refreshed = await relayApi.updateProfile({
+                    uuid: selectedProfile.uuid,
+                    config: cleaned
                 })
-                return
+                const replacedPlan = createRelayPreview({
+                    entryInboundUuid: livePlan.entryInbound.uuid,
+                    node: livePlan.entryNode,
+                    profile: refreshed,
+                    target: livePlan.target
+                })
+                const deploymentResult = await executeRelayDeployment(replacedPlan, relayApi)
+                setResult(deploymentResult)
+            } else {
+                const deploymentResult = await executeRelayDeployment(livePlan, relayApi)
+                if (
+                    deploymentResult.outcome === 'review-required' &&
+                    deploymentResult.refreshedPlan
+                ) {
+                    notifications.show({
+                        color: 'yellow',
+                        title: t('relay.profile-changed'),
+                        message: t('relay.review-refreshed-preview')
+                    })
+                    await queryClient.refetchQueries({
+                        queryKey: configProfilesQueryKeys.getConfigProfiles.queryKey
+                    })
+                    return
+                }
+                setResult(deploymentResult)
             }
-            setResult(deploymentResult)
-            setActiveStep(4)
             await Promise.all([
                 queryClient.refetchQueries({ queryKey: QueryKeys.nodes.getAllNodes.queryKey }),
                 queryClient.refetchQueries({
@@ -201,19 +290,52 @@ export const RelayNodeModal = NiceModal.create(() => {
         }
     }
 
-    const next = () => {
-        if (activeStep === 0 && (!selectedNode || !selectedProfile)) return
-        if (activeStep === 1 && !selectedInbound) return
-        if (activeStep === 2) {
-            createPreview()
+    const handleRemoveRelay = async (entry: ExistingRelayEntry) => {
+        if (!selectedProfile || !selectedProfile.config || typeof selectedProfile.config !== 'object') {
             return
         }
-        setActiveStep((step) => Math.min(step + 1, 3))
+        setRemovingRuleIndex(entry.ruleIndex)
+        try {
+            const nextConfig = removeRelayFromConfig(
+                selectedProfile.config as Record<string, unknown>,
+                entry.ruleIndex,
+                true
+            )
+            await relayApi.updateProfile({
+                uuid: selectedProfile.uuid,
+                config: nextConfig
+            })
+            notifications.show({
+                color: 'teal',
+                title: t('common.message.success'),
+                message: t('relay.existing.removed', { outbound: entry.outboundTag })
+            })
+            await Promise.all([
+                queryClient.refetchQueries({ queryKey: QueryKeys.nodes.getAllNodes.queryKey }),
+                queryClient.refetchQueries({
+                    queryKey: configProfilesQueryKeys.getConfigProfiles.queryKey
+                })
+            ])
+        } catch (error) {
+            notifications.show({
+                color: 'red',
+                title: t('common.message.error'),
+                message: error instanceof Error ? error.message : String(error)
+            })
+        } finally {
+            setRemovingRuleIndex(null)
+        }
+    }
+
+    const startReplaceRelay = (entry: ExistingRelayEntry) => {
+        const inbound = activeInbounds.find((item) => entry.inboundTags.includes(item.tag))
+        if (inbound) setInboundUuid(inbound.uuid)
+        setReplaceExisting(true)
+        setResult(undefined)
+        setActiveTab('create')
     }
 
     const isLoading = nodesLoading || profilesLoading
-    const currentProfileName = selectedProfile?.name ?? t('relay.no-profile')
-    const selectedTarget = useMemo(() => plan?.targetSummary, [plan])
 
     return (
         <Modal
@@ -233,259 +355,278 @@ export const RelayNodeModal = NiceModal.create(() => {
             {isLoading || !nodes || !profiles ? (
                 <LoadingScreen />
             ) : (
-                <Stack gap="lg">
-                    <Stepper active={Math.min(activeStep, 4)} onStepClick={setActiveStep}>
-                        <Stepper.Step label={t('relay.steps.node')} />
-                        <Stepper.Step label={t('relay.steps.inbound')} />
-                        <Stepper.Step label={t('relay.steps.target')} />
-                        <Stepper.Step label={t('relay.steps.preview')} />
-                        <Stepper.Completed>{t('relay.steps.result')}</Stepper.Completed>
-                    </Stepper>
+                <Stack gap="md">
+                    <SimpleGrid cols={{ base: 1, sm: 2 }}>
+                        <Select
+                            data={nodes.map((node) => ({
+                                label: `${node.name} · ${node.address} · ${
+                                    node.isConnected ? t('relay.online') : t('relay.offline')
+                                }`,
+                                value: node.uuid
+                            }))}
+                            label={t('relay.node')}
+                            onChange={selectNode}
+                            placeholder={t('relay.select-node')}
+                            searchable
+                            value={nodeUuid}
+                        />
+                        <Select
+                            data={activeInbounds.map((inbound) => ({
+                                label: `${inbound.tag} · ${inbound.type} · :${inbound.port ?? '—'}`,
+                                value: inbound.uuid
+                            }))}
+                            disabled={!selectedProfile || activeInbounds.length === 0}
+                            label={t('relay.entry-inbound')}
+                            onChange={selectInbound}
+                            placeholder={t('relay.select-inbound')}
+                            searchable
+                            value={inboundUuid}
+                        />
+                    </SimpleGrid>
 
-                    {activeStep === 0 && (
-                        <Stack>
-                            <Text fw={600}>{t('relay.select-entry-node')}</Text>
-                            <Select
-                                data={nodes.map((node) => ({
-                                    label: `${node.name} · ${node.address} · ${
-                                        node.isConnected ? t('relay.online') : t('relay.offline')
-                                    }`,
-                                    value: node.uuid
-                                }))}
-                                label={t('relay.node')}
-                                onChange={selectNode}
-                                placeholder={t('relay.select-node')}
-                                searchable
-                                value={nodeUuid}
-                            />
-                            {selectedNode && (
-                                <Card padding="sm" withBorder>
-                                    <Group justify="space-between">
-                                        <Stack gap={2}>
-                                            <Text fw={600} size="sm">
-                                                {selectedNode.name}
+                    {selectedNode && !selectedProfile && (
+                        <Alert color="yellow" icon={<TbAlertTriangle />}>
+                            {t('relay.node-has-no-profile')}
+                        </Alert>
+                    )}
+
+                    <Tabs
+                        onChange={(value) => value && setActiveTab(value as 'create' | 'existing')}
+                        value={activeTab}
+                    >
+                        <Tabs.List mb="md">
+                            <Tabs.Tab value="create">{t('relay.tabs.configure')}</Tabs.Tab>
+                            <Tabs.Tab
+                                rightSection={
+                                    <Badge color="teal" size="xs" variant="light">
+                                        {existingRelays.length}
+                                    </Badge>
+                                }
+                                value="existing"
+                            >
+                                {t('relay.tabs.existing')}
+                            </Tabs.Tab>
+                        </Tabs.List>
+
+                        <Tabs.Panel value="create">
+                            <Stack gap="md">
+                                <Textarea
+                                    autosize
+                                    description={t('relay.supported-protocols')}
+                                    error={parseError || undefined}
+                                    label={t('relay.target-uri')}
+                                    minRows={3}
+                                    onChange={(event) => handleUriChange(event.currentTarget.value)}
+                                    placeholder="vless://… / trojan://… / ss://… / socks://… / https://…"
+                                    value={uri}
+                                />
+
+                                {matchingExistingRelay && (
+                                    <Alert color="orange" icon={<TbAlertTriangle />}>
+                                        <Stack gap="xs">
+                                            <Text size="sm">
+                                                {t('relay.existing.inbound-already-relayed', {
+                                                    inbound: selectedInbound?.tag,
+                                                    outbound: matchingExistingRelay.outboundTag
+                                                })}
                                             </Text>
+                                            <Checkbox
+                                                checked={replaceExisting}
+                                                label={t('relay.existing.replace-checkbox')}
+                                                onChange={(event) =>
+                                                    setReplaceExisting(event.currentTarget.checked)
+                                                }
+                                            />
+                                        </Stack>
+                                    </Alert>
+                                )}
+
+                                {previewError && !matchingExistingRelay && (
+                                    <Alert color="red">{previewError}</Alert>
+                                )}
+
+                                {livePlan && (
+                                    <Card padding="sm" radius="md" withBorder>
+                                        <Stack gap="xs">
+                                            <Group justify="space-between">
+                                                <Text fw={600} size="sm">
+                                                    {t('relay.live-chain-preview')}
+                                                </Text>
+                                                <Group gap="xs">
+                                                    <Badge color="blue" variant="light">
+                                                        {livePlan.targetSummary.protocol.toUpperCase()}
+                                                    </Badge>
+                                                    <ActionBadge action={livePlan.outboundAction} />
+                                                </Group>
+                                            </Group>
+                                            <Group gap="xs" wrap="wrap">
+                                                <Badge color="gray" variant="light">
+                                                    {t('relay.chain-client')}
+                                                </Badge>
+                                                <TbArrowRight size={14} />
+                                                <Badge color="teal" variant="light">
+                                                    {livePlan.entryNode.name} ·{' '}
+                                                    {livePlan.entryInbound.tag}:
+                                                    {livePlan.entryInbound.port ?? '—'}
+                                                </Badge>
+                                                <TbArrowRight size={14} />
+                                                <Badge color="indigo" variant="light">
+                                                    {livePlan.targetSummary.address}:
+                                                    {livePlan.targetSummary.port} (
+                                                    {livePlan.targetSummary.network}/
+                                                    {livePlan.targetSummary.security})
+                                                </Badge>
+                                            </Group>
                                             <Text c="dimmed" size="xs">
-                                                {selectedNode.address}
+                                                {t('relay.credentials-hidden')} ·{' '}
+                                                {t('relay.runtime-warning')}
                                             </Text>
                                         </Stack>
-                                        <Badge color={selectedNode.isConnected ? 'teal' : 'gray'}>
-                                            {selectedNode.isConnected
-                                                ? t('relay.online')
-                                                : t('relay.offline')}
-                                        </Badge>
-                                    </Group>
-                                    <Divider my="sm" />
-                                    <Text size="sm">
-                                        {t('relay.config-profile')}: {currentProfileName}
-                                    </Text>
-                                </Card>
-                            )}
-                            {selectedNode && !selectedProfile && (
-                                <Alert color="yellow" icon={<TbAlertTriangle />}>
-                                    {t('relay.node-has-no-profile')}
-                                </Alert>
-                            )}
-                        </Stack>
-                    )}
-
-                    {activeStep === 1 && (
-                        <Stack>
-                            <Text fw={600}>{t('relay.select-entry-inbound')}</Text>
-                            <Select
-                                data={activeInbounds.map((inbound) => ({
-                                    label: `${inbound.tag} · ${inbound.type} · ${inbound.port ?? '—'}`,
-                                    value: inbound.uuid
-                                }))}
-                                label={t('relay.entry-inbound')}
-                                onChange={selectInbound}
-                                placeholder={t('relay.select-inbound')}
-                                searchable
-                                value={inboundUuid}
-                            />
-                            {selectedInbound && (
-                                <Card padding="sm" withBorder>
-                                    <SimpleGrid cols={{ base: 1, sm: 4 }}>
-                                        <Text size="sm">{selectedInbound.tag}</Text>
-                                        <Text size="sm">{selectedInbound.type}</Text>
-                                        <Text size="sm">{selectedInbound.network ?? '—'}</Text>
-                                        <Text size="sm">{selectedInbound.security ?? '—'}</Text>
-                                    </SimpleGrid>
-                                </Card>
-                            )}
-                            {activeInbounds.length === 0 && (
-                                <Alert color="yellow">{t('relay.no-active-inbounds')}</Alert>
-                            )}
-                        </Stack>
-                    )}
-
-                    {activeStep === 2 && (
-                        <Stack>
-                            <Text fw={600}>{t('relay.paste-target')}</Text>
-                            <Textarea
-                                autosize
-                                description={t('relay.supported-protocols')}
-                                error={parseError || undefined}
-                                label={t('relay.target-uri')}
-                                minRows={4}
-                                onChange={(event) => handleUriChange(event.currentTarget.value)}
-                                placeholder="vless://… / trojan://… / ss://… / socks://… / https://…"
-                                value={uri}
-                            />
-                            {target && (
-                                <Card padding="sm" withBorder>
-                                    <Group justify="space-between">
-                                        <Text fw={600}>{t('relay.parsed-target')}</Text>
-                                        <Badge color="teal">{target.protocol.toUpperCase()}</Badge>
-                                    </Group>
-                                    <Divider my="sm" />
-                                    <SimpleGrid cols={{ base: 2, sm: 4 }}>
-                                        <Text size="sm">{target.address}</Text>
-                                        <Text size="sm">{target.port}</Text>
-                                        <Text size="sm">{target.network}</Text>
-                                        <Text size="sm">{target.security}</Text>
-                                    </SimpleGrid>
-                                    <Text c="dimmed" mt="sm" size="xs">
-                                        {t('relay.credentials-hidden')}
-                                    </Text>
-                                </Card>
-                            )}
-                        </Stack>
-                    )}
-
-                    {activeStep === 3 && plan && selectedTarget && (
-                        <Stack>
-                            <Text fw={600}>{t('relay.preview')}</Text>
-                            <Alert color="blue">{t('relay.preview-chain')}</Alert>
-                            <SimpleGrid cols={{ base: 1, sm: 2 }}>
-                                <Card padding="sm" withBorder>
-                                    <Text c="dimmed" size="xs">
-                                        {t('relay.node')}
-                                    </Text>
-                                    <Text fw={600}>{plan.entryNode.name}</Text>
-                                    <Text size="sm">{plan.entryNode.address}</Text>
-                                </Card>
-                                <Card padding="sm" withBorder>
-                                    <Text c="dimmed" size="xs">
-                                        {t('relay.config-profile')}
-                                    </Text>
-                                    <Text fw={600}>{plan.profile.name}</Text>
-                                    <Text size="sm">{plan.entryInbound.tag}</Text>
-                                </Card>
-                            </SimpleGrid>
-                            <Card padding="sm" withBorder>
-                                <SimpleGrid cols={{ base: 2, sm: 4 }}>
-                                    <Text size="sm">{selectedTarget.protocol.toUpperCase()}</Text>
-                                    <Text size="sm">
-                                        {selectedTarget.address}:{selectedTarget.port}
-                                    </Text>
-                                    <Text size="sm">{selectedTarget.network}</Text>
-                                    <Text size="sm">{selectedTarget.security}</Text>
-                                </SimpleGrid>
-                                {selectedTarget.serverName && (
-                                    <Text c="dimmed" size="xs">
-                                        SNI: {selectedTarget.serverName}
-                                    </Text>
+                                    </Card>
                                 )}
-                                {selectedTarget.fingerprint && (
-                                    <Text c="dimmed" size="xs">
-                                        Fingerprint: {selectedTarget.fingerprint}
-                                    </Text>
+
+                                {result && (
+                                    <Stack gap="xs">
+                                        <Divider />
+                                        <Group>
+                                            <ThemeIcon
+                                                color={
+                                                    result.outcome === 'failed' ? 'red' : 'teal'
+                                                }
+                                                radius="xl"
+                                            >
+                                                <TbRoute />
+                                            </ThemeIcon>
+                                            <Stack gap={0}>
+                                                <Text fw={700} size="sm">
+                                                    {t(`relay.outcome.${result.outcome}`)}
+                                                </Text>
+                                                <Text c="dimmed" size="xs">
+                                                    {t('relay.manual-e2e')}
+                                                </Text>
+                                            </Stack>
+                                        </Group>
+                                        <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="xs">
+                                            <ResultRow
+                                                label={t('relay.result.outbound')}
+                                                result={result.outbound}
+                                            />
+                                            <ResultRow
+                                                label={t('relay.result.routing')}
+                                                result={result.routing}
+                                            />
+                                            <ResultRow
+                                                label={t('relay.result.profile')}
+                                                result={result.configProfile}
+                                            />
+                                            <ResultRow
+                                                label={t('relay.result.reload')}
+                                                result={result.nodeReload}
+                                            />
+                                            <ResultRow
+                                                label={t('relay.result.runtime')}
+                                                result={result.nodeRuntime}
+                                            />
+                                            <ResultRow
+                                                label={t('relay.result.connectivity')}
+                                                result={result.connectivity}
+                                            />
+                                        </SimpleGrid>
+                                    </Stack>
                                 )}
-                            </Card>
-                            <Group justify="space-between">
-                                <Text size="sm">{t('relay.outbound')}</Text>
-                                <ActionBadge action={plan.outboundAction} />
-                            </Group>
-                            <Group justify="space-between">
-                                <Text size="sm">{t('relay.routing-rule')}</Text>
-                                <ActionBadge action={plan.routingAction} />
-                            </Group>
-                            <Alert color="yellow" icon={<TbAlertTriangle />}>
-                                {t('relay.runtime-warning')}
-                            </Alert>
-                        </Stack>
-                    )}
 
-                    {activeStep === 4 && result && (
-                        <Stack>
-                            <Group>
-                                <ThemeIcon
-                                    color={result.outcome === 'failed' ? 'red' : 'yellow'}
-                                    radius="xl"
-                                >
-                                    <TbRoute />
-                                </ThemeIcon>
-                                <Stack gap={0}>
-                                    <Text fw={700}>{t(`relay.outcome.${result.outcome}`)}</Text>
-                                    <Text c="dimmed" size="sm">
-                                        {t('relay.result-help')}
-                                    </Text>
-                                </Stack>
-                            </Group>
-                            <ResultRow
-                                label={t('relay.result.outbound')}
-                                result={result.outbound}
-                            />
-                            <ResultRow label={t('relay.result.routing')} result={result.routing} />
-                            <ResultRow
-                                label={t('relay.result.profile')}
-                                result={result.configProfile}
-                            />
-                            <ResultRow
-                                label={t('relay.result.reload')}
-                                result={result.nodeReload}
-                            />
-                            <ResultRow
-                                label={t('relay.result.runtime')}
-                                result={result.nodeRuntime}
-                            />
-                            <ResultRow
-                                label={t('relay.result.connectivity')}
-                                result={result.connectivity}
-                            />
-                            <Alert color="blue">{t('relay.manual-e2e')}</Alert>
-                        </Stack>
-                    )}
+                                <Group justify="flex-end">
+                                    <Button onClick={hide} variant="default">
+                                        {t('common.action.close')}
+                                    </Button>
+                                    <Button
+                                        disabled={!livePlan || isDeploying}
+                                        loading={isDeploying}
+                                        onClick={deploy}
+                                    >
+                                        {replaceExisting
+                                            ? t('relay.existing.replace-submit')
+                                            : t('relay.confirm')}
+                                    </Button>
+                                </Group>
+                            </Stack>
+                        </Tabs.Panel>
 
-                    <Group justify="space-between">
-                        {activeStep > 0 && activeStep < 4 ? (
-                            <Button
-                                disabled={isDeploying}
-                                leftSection={<TbArrowLeft />}
-                                onClick={() => setActiveStep((step) => step - 1)}
-                                variant="default"
-                            >
-                                {t('relay.back')}
-                            </Button>
-                        ) : (
-                            <div />
-                        )}
-                        {activeStep < 3 && (
-                            <Button
-                                disabled={
-                                    (activeStep === 0 && (!selectedNode || !selectedProfile)) ||
-                                    (activeStep === 1 && !selectedInbound) ||
-                                    (activeStep === 2 && !target)
-                                }
-                                onClick={next}
-                                rightSection={<TbArrowRight />}
-                            >
-                                {activeStep === 2
-                                    ? t('relay.generate-preview')
-                                    : t('common.action.next')}
-                            </Button>
-                        )}
-                        {activeStep === 3 && (
-                            <Button loading={isDeploying} onClick={deploy}>
-                                {t('relay.confirm')}
-                            </Button>
-                        )}
-                        {activeStep === 4 && (
-                            <Button onClick={hide}>{t('common.action.close')}</Button>
-                        )}
-                    </Group>
-                    {activeStep < 4 && <Progress color="teal" value={(activeStep / 4) * 100} />}
+                        <Tabs.Panel value="existing">
+                            <Stack gap="sm">
+                                {existingRelays.length === 0 ? (
+                                    <Alert color="gray">{t('relay.existing.empty')}</Alert>
+                                ) : (
+                                    existingRelays.map((entry) => (
+                                        <Card
+                                            key={`${entry.ruleIndex}-${entry.outboundTag}`}
+                                            padding="sm"
+                                            radius="md"
+                                            withBorder
+                                        >
+                                            <Group justify="space-between" wrap="wrap">
+                                                <Stack gap={4}>
+                                                    <Group gap="xs" wrap="wrap">
+                                                        {entry.inboundTags.map((tag) => (
+                                                            <Badge
+                                                                color="teal"
+                                                                key={tag}
+                                                                variant="light"
+                                                            >
+                                                                {tag}
+                                                            </Badge>
+                                                        ))}
+                                                        <TbArrowRight size={14} />
+                                                        <Badge color="indigo" variant="light">
+                                                            {entry.outboundTag}
+                                                        </Badge>
+                                                        {entry.protocol && (
+                                                            <Badge color="gray" variant="outline">
+                                                                {entry.protocol.toUpperCase()}
+                                                            </Badge>
+                                                        )}
+                                                    </Group>
+                                                    {entry.address && (
+                                                        <Text c="dimmed" ff="monospace" size="xs">
+                                                            {entry.address}
+                                                            {entry.port ? `:${entry.port}` : ''}
+                                                        </Text>
+                                                    )}
+                                                </Stack>
+                                                <Group gap="xs">
+                                                    <Button
+                                                        leftSection={<TbArrowsExchange size={15} />}
+                                                        onClick={() => startReplaceRelay(entry)}
+                                                        size="xs"
+                                                        variant="light"
+                                                    >
+                                                        {t('relay.existing.replace')}
+                                                    </Button>
+                                                    <Button
+                                                        color="red"
+                                                        leftSection={<TbTrash size={15} />}
+                                                        loading={
+                                                            removingRuleIndex === entry.ruleIndex
+                                                        }
+                                                        onClick={() => void handleRemoveRelay(entry)}
+                                                        size="xs"
+                                                        variant="subtle"
+                                                    >
+                                                        {t('relay.existing.remove')}
+                                                    </Button>
+                                                </Group>
+                                            </Group>
+                                        </Card>
+                                    ))
+                                )}
+                                <Group justify="flex-end">
+                                    <Button onClick={hide} variant="default">
+                                        {t('common.action.close')}
+                                    </Button>
+                                </Group>
+                            </Stack>
+                        </Tabs.Panel>
+                    </Tabs>
                 </Stack>
             )}
         </Modal>

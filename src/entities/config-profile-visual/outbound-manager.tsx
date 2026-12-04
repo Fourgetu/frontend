@@ -12,6 +12,7 @@ import {
     Button,
     Card,
     Divider,
+    Drawer,
     Group,
     Modal,
     NumberInput,
@@ -98,6 +99,7 @@ export function OutboundVisualManager({
     const [addJson, setAddJson] = useState('')
     const [addJsonDirty, setAddJsonDirty] = useState(false)
     const [shareLink, setShareLink] = useState('')
+    const [shareRouteInboundTag, setShareRouteInboundTag] = useState<string | null>(null)
     const [sharePreview, setSharePreview] = useState<{
         link: NormalizedOutboundLink
         outbound: JsonObject
@@ -139,6 +141,7 @@ export function OutboundVisualManager({
             port: ''
         }))
         setShareLink('')
+        setShareRouteInboundTag(null)
         setSharePreview(undefined)
         setShareError('')
         setAddJson('')
@@ -373,9 +376,15 @@ export function OutboundVisualManager({
         }
     }
 
-    const previewShareImport = () => {
+    const handleShareLinkChange = (value: string) => {
+        setShareLink(value)
+        if (!value.trim()) {
+            setSharePreview(undefined)
+            setShareError('')
+            return
+        }
         try {
-            const link = parseShareLink(shareLink)
+            const link = parseShareLink(value)
             const tags = new Set(outbounds.map((item) => item.tag))
             const base = suggestedShareLinkTag(link)
             let tag = base
@@ -397,14 +406,40 @@ export function OutboundVisualManager({
             setShareError(errors.map(localizeError).join(' '))
             return
         }
+        const outboundTag = String(sharePreview.outbound.tag)
+        const operations: VisualPatchOperation[] = [
+            { op: 'set', path: ['outbounds'], value: [...current, sharePreview.outbound] }
+        ]
+        let nextConfig = applyVisualPatch(config, { operations })
+        if (shareRouteInboundTag) {
+            const routeRootKey = coreType === 'singbox' ? 'route' : 'routing'
+            const existingRoot =
+                nextConfig[routeRootKey] &&
+                typeof nextConfig[routeRootKey] === 'object' &&
+                !Array.isArray(nextConfig[routeRootKey])
+                    ? (nextConfig[routeRootKey] as JsonObject)
+                    : {}
+            const existingRules = Array.isArray(existingRoot.rules) ? existingRoot.rules : []
+            const newRule: JsonObject =
+                coreType === 'singbox'
+                    ? { inbound: [shareRouteInboundTag], outbound: outboundTag }
+                    : {
+                          type: 'field',
+                          inboundTag: [shareRouteInboundTag],
+                          outboundTag
+                      }
+            nextConfig = {
+                ...nextConfig,
+                [routeRootKey]: {
+                    ...existingRoot,
+                    rules: [newRule, ...existingRules]
+                }
+            }
+        }
         onConfigChange(
-            applyVisualPatch(config, {
-                operations: [
-                    { op: 'set', path: ['outbounds'], value: [...current, sharePreview.outbound] }
-                ]
-            }),
+            nextConfig,
             t('visual-config-builder.outbound.imported', {
-                tag: String(sharePreview.outbound.tag)
+                tag: outboundTag
             })
         )
         setAddOpen(false)
@@ -447,9 +482,19 @@ export function OutboundVisualManager({
                                                 {t('visual-config-builder.read-only')}
                                             </Badge>
                                         )}
-                                        {references.length > 0 && (
-                                            <Badge color="yellow">
-                                                {t('visual-config-builder.referenced')}
+                                        {references.length > 0 ? (
+                                            <Badge color="teal" variant="light">
+                                                {t('visual-config-builder.topology.in-use', {
+                                                    count: references.length
+                                                })}
+                                            </Badge>
+                                        ) : outbound.index === 0 ? (
+                                            <Badge color="blue" variant="light">
+                                                {t('visual-config-builder.topology.default')}
+                                            </Badge>
+                                        ) : (
+                                            <Badge color="gray" variant="outline">
+                                                {t('visual-config-builder.topology.idle')}
                                             </Badge>
                                         )}
                                     </Group>
@@ -525,10 +570,10 @@ export function OutboundVisualManager({
                 )}
             </Stack>
 
-            <Modal
-                centered
+            <Drawer
                 onClose={() => setEditorOpen(false)}
                 opened={editorOpen}
+                position="right"
                 size="lg"
                 title={`${t('visual-config-builder.edit-outbound')}${editorOutbound ? ` · ${editorOutbound.tag}` : ''}`}
             >
@@ -766,7 +811,7 @@ export function OutboundVisualManager({
                         </Group>
                     </Stack>
                 )}
-            </Modal>
+            </Drawer>
 
             <Modal
                 centered
@@ -783,33 +828,48 @@ export function OutboundVisualManager({
                         <Text fw={600} size="sm">
                             {t('visual-config-builder.outbound.share-import')}
                         </Text>
-                        <Group align="flex-end" wrap="nowrap">
-                            <TextInput
-                                flex={1}
-                                placeholder="vless:// / vmess:// / trojan:// / ss:// / hysteria2:// / hy2:// / tuic://"
-                                value={shareLink}
-                                onChange={(event) => setShareLink(event.currentTarget.value)}
-                            />
-                            <Button onClick={previewShareImport} variant="light">
-                                {t('visual-config-builder.outbound.import')}
-                            </Button>
-                        </Group>
+                        <TextInput
+                            placeholder="vless:// / vmess:// / trojan:// / ss:// / hysteria2:// / hy2:// / tuic://"
+                            value={shareLink}
+                            onChange={(event) => handleShareLinkChange(event.currentTarget.value)}
+                        />
                         {shareError && <Alert color="red">{shareError}</Alert>}
                         {sharePreview && (
                             <Alert
-                                color="blue"
+                                color="teal"
                                 title={t('visual-config-builder.outbound.import-preview')}
                             >
-                                <Text size="sm">
-                                    {sharePreview.link.protocol} · {sharePreview.link.address}:
-                                    {sharePreview.link.port} · {sharePreview.link.security}
-                                </Text>
-                                <Text c="dimmed" size="xs">
-                                    {String(sharePreview.outbound.tag)}
-                                </Text>
-                                <Button mt="sm" onClick={confirmShareImport} size="xs">
-                                    {t('visual-config-builder.outbound.confirm-import')}
-                                </Button>
+                                <Stack gap="xs">
+                                    <Text size="sm">
+                                        {sharePreview.link.protocol.toUpperCase()} ·{' '}
+                                        {sharePreview.link.address}:{sharePreview.link.port} ·{' '}
+                                        {sharePreview.link.security}
+                                    </Text>
+                                    <Text c="dimmed" size="xs">
+                                        Tag: {String(sharePreview.outbound.tag)}
+                                    </Text>
+                                    {document.references.inboundTags.length > 0 && (
+                                        <Select
+                                            clearable
+                                            data={document.references.inboundTags.map((tag) => ({
+                                                label: tag,
+                                                value: tag
+                                            }))}
+                                            label={t(
+                                                'visual-config-builder.outbound.auto-route-inbound'
+                                            )}
+                                            onChange={setShareRouteInboundTag}
+                                            placeholder={t(
+                                                'visual-config-builder.outbound.auto-route-placeholder'
+                                            )}
+                                            size="xs"
+                                            value={shareRouteInboundTag}
+                                        />
+                                    )}
+                                    <Button onClick={confirmShareImport} size="xs">
+                                        {t('visual-config-builder.outbound.confirm-import')}
+                                    </Button>
+                                </Stack>
                             </Alert>
                         )}
                     </Stack>

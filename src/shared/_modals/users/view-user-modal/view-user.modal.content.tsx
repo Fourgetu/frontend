@@ -1,3 +1,4 @@
+import { UserRoutesSummaryCard } from '@features/dashboard/speed-limits/components/user-routes-summary-card'
 import { DeleteUserFeature } from '@features/ui/dashboard/users/delete-user'
 import { ResetUsageUserFeature } from '@features/ui/dashboard/users/reset-usage-user'
 import { RevokeSubscriptionUserFeature } from '@features/ui/dashboard/users/revoke-subscription-user'
@@ -238,6 +239,7 @@ export const ViewUserModalContent = (props: IProps) => {
                         internalSquads={internalSquads}
                         motionWrapper={MotionWrapper}
                     />
+                    <UserRoutesSummaryCard userId={user.id} username={user.username} />
                     <ContactInformationCard
                         cardVariants={cardVariants}
                         form={form}
@@ -299,6 +301,7 @@ export const ViewUserModalContent = (props: IProps) => {
                             internalSquads={internalSquads}
                             motionWrapper={MotionWrapper}
                         />
+                        <UserRoutesSummaryCard userId={user.id} username={user.username} />
                     </MotionStack>
                 </Group>
             )}

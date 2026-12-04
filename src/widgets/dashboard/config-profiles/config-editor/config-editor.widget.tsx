@@ -17,21 +17,22 @@ import {
     Code,
     Group,
     Loader,
+    Modal,
     Paper,
     SegmentedControl,
-    SimpleGrid,
     Stack,
-    Text,
-    Title
+    Tabs,
+    Text
 } from '@mantine/core'
 import { modals } from '@mantine/modals'
-import { useMonaco } from '@monaco-editor/react'
+import { DiffEditor, useMonaco } from '@monaco-editor/react'
 import clsx from 'clsx'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { TbAlertTriangle } from 'react-icons/tb'
+import { TbAlertTriangle, TbArrowBackUp, TbGitCompare } from 'react-icons/tb'
 import { useBlocker } from 'react-router'
 
+import { useGetNodes } from '@shared/api/hooks'
 import { usePseudoFullscreen, useViewportFillHeight } from '@shared/hooks'
 import { CodeEditor, editorClasses, EditorFooter, EditorStatusBar } from '@shared/ui/code-editor'
 import { FullscreenToggleButton, fullscreenClasses } from '@shared/ui/fullscreen-toggle-button'
@@ -42,13 +43,16 @@ import { preventBackScroll } from '@shared/utils/misc'
 import {
     parseConfigProfile,
     type JsonObject,
-    type VisualDocument,
-    type VisualSummary
+    type VisualDocument
 } from '@entities/config-profile-visual'
 import { DnsVisualManager } from '@entities/config-profile-visual/dns-manager.tsx'
 import { InboundVisualManager } from '@entities/config-profile-visual/inbound-manager.tsx'
 import { OutboundVisualManager } from '@entities/config-profile-visual/outbound-manager.tsx'
 import { RoutingVisualManager } from '@entities/config-profile-visual/routing-manager.tsx'
+import {
+    TrafficTopologyStrip,
+    type VisualTabKey
+} from '@entities/config-profile-visual/traffic-topology-strip.tsx'
 
 import styles from './ConfigEditor.module.css'
 import { IProps } from './interfaces'
@@ -83,9 +87,29 @@ export function ConfigEditorWidget(props: IProps) {
             : null
     )
     const [visualChangeDescription, setVisualChangeDescription] = useState('')
+    const [visualChangeCount, setVisualChangeCount] = useState(0)
+    const [activeVisualTab, setActiveVisualTab] = useState<VisualTabKey>('inbounds')
+    const [diffModalOpen, setDiffModalOpen] = useState(false)
     const [originalValue, setOriginalValue] = useState<string>(
         JSON.stringify(configProfile.config, null, 2) || ''
     )
+
+    const { data: nodes } = useGetNodes()
+    const suggestedNodeAddresses = useMemo(() => {
+        if (!nodes) return []
+        const bound = nodes.filter(
+            (node) =>
+                node.configProfile.activeConfigProfileUuid === configProfile.uuid ||
+                node.configProfile.activeSingBoxConfigProfileUuid === configProfile.uuid
+        )
+        const candidates = bound.length > 0 ? bound : nodes
+        const seen = new Set<string>()
+        return candidates.flatMap((node) => {
+            if (!node.address || seen.has(node.address)) return []
+            seen.add(node.address)
+            return [{ label: node.name, value: node.address }]
+        })
+    }, [configProfile.uuid, nodes])
 
     const editorRef = useRef<editor.IStandaloneCodeEditor | null>(null)
     const wasWasmRestarting = useRef(false)
@@ -283,7 +307,20 @@ export function ConfigEditorWidget(props: IProps) {
         setVisualConfig(nextConfig)
         setVisualDocument(parseConfigProfile(nextConfig, coreType))
         setVisualChangeDescription(description)
-        setHasUnsavedChanges(JSON.stringify(nextConfig, null, 2) !== originalValue)
+        const changed = JSON.stringify(nextConfig, null, 2) !== originalValue
+        setHasUnsavedChanges(changed)
+        setVisualChangeCount((count) => (changed ? count + 1 : 0))
+        setResult('')
+    }
+
+    const handleRevertVisualChanges = () => {
+        const draft = createVisualDraft(originalValue, coreType)
+        setJsonValue(originalValue)
+        setVisualConfig(draft?.config ?? null)
+        setVisualDocument(draft?.document ?? null)
+        setVisualChangeDescription('')
+        setVisualChangeCount(0)
+        setHasUnsavedChanges(false)
         setResult('')
     }
 
@@ -339,6 +376,7 @@ export function ConfigEditorWidget(props: IProps) {
         setVisualConfig(draft?.config ?? null)
         setVisualDocument(draft?.document ?? null)
         setVisualChangeDescription('')
+        setVisualChangeCount(0)
     }
 
     const statusBar = (result || isWasmRestarting || isWasmCrashed) && (
@@ -367,42 +405,6 @@ export function ConfigEditorWidget(props: IProps) {
         </EditorStatusBar>
     )
 
-    const renderSummary = (label: string, summary: VisualSummary) => (
-        <Card key={label} withBorder padding="md" radius="md">
-            <Group justify="space-between" mb="xs">
-                <Text fw={600}>{label}</Text>
-                <Badge variant="light" size="lg">
-                    {summary.count}
-                </Badge>
-            </Group>
-            {summary.items.length > 0 ? (
-                <Stack gap={4}>
-                    {summary.items.slice(0, 6).map((item) => (
-                        <Group gap="xs" justify="space-between" key={item.id} wrap="nowrap">
-                            <Text size="sm" truncate>
-                                {item.label}
-                            </Text>
-                            {item.detail && (
-                                <Badge color={item.readOnly ? 'gray' : 'blue'} variant="dot">
-                                    {item.detail}
-                                </Badge>
-                            )}
-                        </Group>
-                    ))}
-                    {summary.items.length > 6 && (
-                        <Text c="dimmed" size="xs">
-                            +{summary.items.length - 6} more
-                        </Text>
-                    )}
-                </Stack>
-            ) : (
-                <Text c="dimmed" size="sm">
-                    {t('visual-config-builder.none')}
-                </Text>
-            )}
-        </Card>
-    )
-
     const visualOverview = visualDocument && (
         <Stack className={styles.visualOverview} gap="md" p="md">
             {visualDocument.visualEditingLimited && (
@@ -410,70 +412,139 @@ export function ConfigEditorWidget(props: IProps) {
                     {t('visual-config-builder.visual-limited')}
                 </Alert>
             )}
-            <Card withBorder padding="md" radius="md">
-                <Group justify="space-between">
-                    <div>
-                        <Text c="dimmed" size="sm">
-                            {t('visual-config-builder.core')}
-                        </Text>
-                        <Title order={3}>
-                            {visualDocument.coreType === 'xray' ? 'Xray' : 'sing-box'}
-                        </Title>
-                    </div>
-                    <Badge color={visualDocument.coreType === 'xray' ? 'blue' : 'grape'} size="lg">
-                        {visualDocument.coreType}
-                    </Badge>
-                </Group>
-            </Card>
-            <InboundVisualManager
-                config={visualConfig ?? visualDocument.rawSnapshot}
-                coreType={visualDocument.coreType}
+            <TrafficTopologyStrip
                 document={visualDocument}
-                onConfigChange={handleVisualChange}
+                onNavigateTab={setActiveVisualTab}
             />
-            <OutboundVisualManager
-                config={visualConfig ?? visualDocument.rawSnapshot}
-                coreType={visualDocument.coreType}
-                document={visualDocument}
-                onConfigChange={handleVisualChange}
-            />
-            <RoutingVisualManager
-                config={visualConfig ?? visualDocument.rawSnapshot}
-                coreType={visualDocument.coreType}
-                document={visualDocument}
-                onConfigChange={handleVisualChange}
-            />
-            <DnsVisualManager
-                config={visualConfig ?? visualDocument.rawSnapshot}
-                coreType={visualDocument.coreType}
-                document={visualDocument}
-                onConfigChange={handleVisualChange}
-            />
-            <SimpleGrid cols={{ base: 1, sm: 2 }}>
-                {renderSummary(t('visual-config-builder.dns-servers'), visualDocument.dns)}
-            </SimpleGrid>
-            <Card withBorder padding="md" radius="md">
-                <Group justify="space-between" mb="xs">
-                    <Text fw={600}>{t('visual-config-builder.advanced-unsupported')}</Text>
-                    <Badge color={visualDocument.unsupportedPaths.length ? 'orange' : 'teal'}>
-                        {visualDocument.unsupportedPaths.length}
-                    </Badge>
-                </Group>
-                {visualDocument.unsupportedPaths.length ? (
-                    <Stack gap={3}>
-                        <Text c="dimmed" size="sm">
-                            {t('visual-config-builder.advanced-preserved')}
-                        </Text>
-                        {visualDocument.unsupportedPaths.slice(0, 12).map((path) => (
-                            <Code key={path}>{path}</Code>
-                        ))}
-                    </Stack>
-                ) : (
-                    <Text c="dimmed" size="sm">
-                        {t('visual-config-builder.no-advanced-fields')}
-                    </Text>
-                )}
-            </Card>
+            <Tabs
+                keepMounted={false}
+                onChange={(value) => value && setActiveVisualTab(value as VisualTabKey)}
+                value={activeVisualTab}
+                variant="outline"
+            >
+                <Tabs.List mb="md">
+                    <Tabs.Tab
+                        rightSection={
+                            <Badge color="teal" size="xs" variant="light">
+                                {visualDocument.inboundDetails.length}
+                            </Badge>
+                        }
+                        value="inbounds"
+                    >
+                        {t('visual-config-builder.inbounds')}
+                    </Tabs.Tab>
+                    <Tabs.Tab
+                        rightSection={
+                            <Badge color="indigo" size="xs" variant="light">
+                                {visualDocument.outboundDetails.length}
+                            </Badge>
+                        }
+                        value="outbounds"
+                    >
+                        {t('visual-config-builder.outbounds')}
+                    </Tabs.Tab>
+                    <Tabs.Tab
+                        rightSection={
+                            <Badge color="cyan" size="xs" variant="light">
+                                {visualDocument.routingDetails.length}
+                            </Badge>
+                        }
+                        value="routing"
+                    >
+                        {t('visual-config-builder.routing-rules')}
+                    </Tabs.Tab>
+                    <Tabs.Tab
+                        rightSection={
+                            <Badge color="blue" size="xs" variant="light">
+                                {visualDocument.dnsDetails.servers.length}
+                            </Badge>
+                        }
+                        value="dns"
+                    >
+                        DNS
+                    </Tabs.Tab>
+                    <Tabs.Tab
+                        rightSection={
+                            <Badge
+                                color={visualDocument.unsupportedPaths.length ? 'orange' : 'gray'}
+                                size="xs"
+                                variant="light"
+                            >
+                                {visualDocument.unsupportedPaths.length}
+                            </Badge>
+                        }
+                        value="advanced"
+                    >
+                        {t('visual-config-builder.advanced-unsupported')}
+                    </Tabs.Tab>
+                </Tabs.List>
+
+                <Tabs.Panel value="inbounds">
+                    <InboundVisualManager
+                        config={visualConfig ?? visualDocument.rawSnapshot}
+                        coreType={visualDocument.coreType}
+                        document={visualDocument}
+                        onConfigChange={handleVisualChange}
+                        suggestedAddresses={suggestedNodeAddresses}
+                    />
+                </Tabs.Panel>
+
+                <Tabs.Panel value="outbounds">
+                    <OutboundVisualManager
+                        config={visualConfig ?? visualDocument.rawSnapshot}
+                        coreType={visualDocument.coreType}
+                        document={visualDocument}
+                        onConfigChange={handleVisualChange}
+                    />
+                </Tabs.Panel>
+
+                <Tabs.Panel value="routing">
+                    <RoutingVisualManager
+                        config={visualConfig ?? visualDocument.rawSnapshot}
+                        coreType={visualDocument.coreType}
+                        document={visualDocument}
+                        onConfigChange={handleVisualChange}
+                    />
+                </Tabs.Panel>
+
+                <Tabs.Panel value="dns">
+                    <DnsVisualManager
+                        config={visualConfig ?? visualDocument.rawSnapshot}
+                        coreType={visualDocument.coreType}
+                        document={visualDocument}
+                        onConfigChange={handleVisualChange}
+                    />
+                </Tabs.Panel>
+
+                <Tabs.Panel value="advanced">
+                    <Card padding="md" radius="md" withBorder>
+                        <Group justify="space-between" mb="xs">
+                            <Text fw={600}>
+                                {t('visual-config-builder.advanced-unsupported')}
+                            </Text>
+                            <Badge
+                                color={visualDocument.unsupportedPaths.length ? 'orange' : 'teal'}
+                            >
+                                {visualDocument.unsupportedPaths.length}
+                            </Badge>
+                        </Group>
+                        {visualDocument.unsupportedPaths.length ? (
+                            <Stack gap={3}>
+                                <Text c="dimmed" size="sm">
+                                    {t('visual-config-builder.advanced-preserved')}
+                                </Text>
+                                {visualDocument.unsupportedPaths.slice(0, 24).map((path) => (
+                                    <Code key={path}>{path}</Code>
+                                ))}
+                            </Stack>
+                        ) : (
+                            <Text c="dimmed" size="sm">
+                                {t('visual-config-builder.no-advanced-fields')}
+                            </Text>
+                        )}
+                    </Card>
+                </Tabs.Panel>
+            </Tabs>
         </Stack>
     )
 
@@ -597,20 +668,52 @@ export function ConfigEditorWidget(props: IProps) {
                 <EditorFooter className={styles.visualFooter} ref={footerRef}>
                     <Stack gap="xs" style={{ width: '100%' }}>
                         {statusBar}
-                        <Group justify="space-between">
-                            <Text c="dimmed" size="sm">
-                                {visualChangeDescription ||
-                                    t(
-                                        hasUnsavedChanges
-                                            ? 'config-editor.widget.unsaved-changes'
-                                            : 'visual-config-builder.no-pending-changes'
-                                    )}
-                            </Text>
-                            <Group>
+                        <Group justify="space-between" wrap="wrap">
+                            <Group gap="xs">
+                                {hasUnsavedChanges && (
+                                    <Badge color="orange" variant="filled">
+                                        {t('visual-config-builder.pending-changes-badge', {
+                                            count: Math.max(1, visualChangeCount)
+                                        })}
+                                    </Badge>
+                                )}
+                                <Text c={hasUnsavedChanges ? undefined : 'dimmed'} size="sm">
+                                    {visualChangeDescription ||
+                                        t(
+                                            hasUnsavedChanges
+                                                ? 'config-editor.widget.unsaved-changes'
+                                                : 'visual-config-builder.no-pending-changes'
+                                        )}
+                                </Text>
+                            </Group>
+                            <Group gap="xs">
+                                {hasUnsavedChanges && (
+                                    <>
+                                        <Button
+                                            color="gray"
+                                            disabled={isVisualSaving}
+                                            leftSection={<TbArrowBackUp size={15} />}
+                                            onClick={handleRevertVisualChanges}
+                                            size="sm"
+                                            variant="subtle"
+                                        >
+                                            {t('visual-config-builder.revert-changes')}
+                                        </Button>
+                                        <Button
+                                            disabled={isVisualSaving}
+                                            leftSection={<TbGitCompare size={15} />}
+                                            onClick={() => setDiffModalOpen(true)}
+                                            size="sm"
+                                            variant="light"
+                                        >
+                                            {t('visual-config-builder.view-diff')}
+                                        </Button>
+                                    </>
+                                )}
                                 <Button
                                     disabled={isVisualSaving}
                                     onClick={() => handleModeChange('json')}
-                                    variant="light"
+                                    variant="default"
                                 >
                                     {t('visual-config-builder.review-json')}
                                 </Button>
@@ -642,6 +745,30 @@ export function ConfigEditorWidget(props: IProps) {
                     </Stack>
                 </EditorFooter>
             )}
+
+            <Modal
+                centered
+                onClose={() => setDiffModalOpen(false)}
+                opened={diffModalOpen}
+                size="90%"
+                title={t('visual-config-builder.diff-modal-title')}
+            >
+                <Box h="68vh">
+                    <DiffEditor
+                        height="100%"
+                        language="json"
+                        modified={JSON.stringify(visualConfig ?? configProfile.config, null, 2)}
+                        options={{
+                            readOnly: true,
+                            minimap: { enabled: false },
+                            renderSideBySide: true,
+                            scrollBeyondLastLine: false
+                        }}
+                        original={originalValue}
+                        theme="vs-dark"
+                    />
+                </Box>
+            </Modal>
 
             {!isFullscreen && mode === 'json' && (
                 <EditorFooter ref={footerRef}>
